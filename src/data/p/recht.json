@@ -7,9 +7,12 @@
     "am_mindestalter": 15,
     "am_inland_bis_alter": 16,
     "helm_ab_kmh": 20,
-    "verkehrsjahr_beginn": "03-01"
+    "verkehrsjahr_beginn": "03-01",
+    "kennzeichen_haftpflicht_ab": 9.6,
+    "kennzeichen_ab_fahreralter": 23
   },
   "sources": {
+    "huk_spedelec": { "url": "https://www.huk.de/fahrzeuge/kfz-versicherung/s-pedelec-versicherung.html", "label": { "de": "HUK-Coburg: S-Pedelec-Versicherung, Verkehrsjahr 2026/2027 (Haftpflicht ab 9,60 €, gelesen am 12.12.2026)", "en": "HUK-Coburg: S-pedelec insurance, traffic year 2026/2027 (liability from €9.60, read 12/12/2026)" } },
     "stvg_1": { "url": "https://www.gesetze-im-internet.de/stvg/__1.html", "label": { "de": "§ 1 Abs. 3 StVG: Landfahrzeuge mit elektrischer Trethilfe sind keine Kraftfahrzeuge", "en": "Section 1(3) Road Traffic Act: pedal vehicles with electric assistance are not motor vehicles" } },
     "fev_6": { "url": "https://www.gesetze-im-internet.de/fev_2010/__6.html", "label": { "de": "§ 6 FeV: Fahrerlaubnisklassen AM und B", "en": "Section 6 Driving Licence Regulations: licence classes AM and B" } },
     "fev_10": { "url": "https://www.gesetze-im-internet.de/fev_2010/__10.html", "label": { "de": "§ 10 FeV: Mindestalter, Klasse AM", "en": "Section 10 Driving Licence Regulations: minimum age, class AM" } },

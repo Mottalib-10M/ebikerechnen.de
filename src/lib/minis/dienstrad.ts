@@ -21,11 +21,12 @@ export default (l: L): MiniSpec => ({
     const lohnt = r.ersparnis > 0;
     return {
       head: [T(l, 'Ihr Nettogehalt sinkt im Monat um', 'Your net pay falls each month by'), eur(r.monat, l)],
-      reponse: eur(r.monat, l),
+      reponse: lohnt ? T(l, `Lohnt sich: ${eur(r.ersparnis, l)} günstiger als der Kauf`, `Worth it: ${eur(r.ersparnis, l)} cheaper than buying`) : T(l, `Lohnt sich nicht: ${eur(-r.ersparnis, l)} teurer als der Kauf`, `Not worth it: ${eur(-r.ersparnis, l)} more than buying`),
+      ton: lohnt ? 'favorable' : 'defavorable',
       rows: [
+        [T(l, `Übernahme am Ende (${pct(v.uebernahme, l, 0)} der UVP)`, `Buy-out at the end (${pct(v.uebernahme, l, 0)} of the list price)`), eur(r.uebernahme, l)],
         [T(l, `Gesamt über ${num(r.laufzeit, l)} Monate, mit Übernahme`, `Total over ${num(r.laufzeit, l)} months, with buy-out`), eur(r.leasingGesamt, l)],
-        [T(l, 'Barkauf zur UVP', 'Cash purchase at list price'), eur(r.kauf, l)],
-        [lohnt ? T(l, 'Ersparnis gegenüber dem Kauf', 'Saving compared with buying') : T(l, 'Mehrkosten gegenüber dem Kauf', 'Extra cost compared with buying'), `${eur(Math.abs(r.ersparnis), l)} (${pct(Math.abs(r.ersparnisProzent), l, 0)})`],
+        [T(l, 'Barkauf zur UVP', 'Cash purchase at list price'), `${eur(r.kauf, l)} (${lohnt ? T(l, 'Ersparnis', 'saving') : T(l, 'Mehrkosten', 'extra cost')} ${pct(Math.abs(r.ersparnisProzent), l, 0)})`],
       ],
       alert: r.renteMonat >= 0.01 ? T(l, `Rente: rund ${eur(r.renteMonat, l, 2)} weniger im Monat, ein Leben lang (zum Rentenwert ab 1. Juli 2026).`, `Pension: about ${eur(r.renteMonat, l, 2)} less per month for life (at the pension value from 1 July 2026).`) : undefined,
       details: [
@@ -33,7 +34,6 @@ export default (l: L): MiniSpec => ({
         [T(l, 'Geldwerter Vorteil (1 % eines Viertels der UVP)', 'Taxable benefit (1% of a quarter of the list price)'), eur(r.vorteil, l, 2)],
         [T(l, 'Weniger Lohnsteuer, Soli, Kirchensteuer', 'Less wage tax, solidarity surcharge, church tax'), eur(r.steuerWeniger, l, 2)],
         [T(l, 'Weniger Sozialabgaben', 'Less social contributions'), eur(r.svWeniger, l, 2)],
-        [T(l, 'Übernahme am Ende', 'Buy-out at the end'), eur(r.uebernahme, l)],
         [T(l, 'Weniger rentenversichertes Entgelt', 'Less pensionable pay'), eur(r.rvWeniger, l)],
       ],
       sources: T(l, `Gleich lautende Ländererlasse vom 9. Januar 2020 (Viertel der UVP, auf volle ${num(P.dienstrad.abrundung, l)} € abgerundet); § 32a, § 39b EStG 2026; Beitragssätze und Bemessungsgrenzen 2026; Rentenwert ${eur(P.energie.rentenwert, l, 2)}, Durchschnittsentgelt ${eur(P.energie.durchschnittsentgelt_2026, l)} (vorläufig 2026).`, `State tax decrees of 9 January 2020 (a quarter of the list price, rounded down to the full ${num(P.dienstrad.abrundung, l)} euros); sections 32a and 39b Income Tax Act 2026; 2026 contribution rates and ceilings; pension value ${eur(P.energie.rentenwert, l, 2)}, average pay ${eur(P.energie.durchschnittsentgelt_2026, l)} (provisional 2026).`),

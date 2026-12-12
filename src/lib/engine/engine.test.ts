@@ -107,7 +107,7 @@ describe('Kosten', () => {
   it('Strom im Jahr, 0 km = 0 €', () => { expect(stromJahr(0, 625, 90).euro).toBe(0); expect(stromJahr(900, 600, 90).ladungen).toBe(10); });
   it('Finanzierung ohne Zins = Preis / Monate', () => expect(finanzierung(3600, 0, 0, 36).rate).toBe(100));
   it('Finanzierung mit Zins kostet mehr', () => expect(finanzierung(3600, 0, 6, 36).zinsen).toBeGreaterThan(0));
-  it('Gebraucht', () => { const g = gebrauchtVergleich({ neu: 4000, gebraucht: 2000, alter: 3, nutzungJahre: 8, akkuErsatz: 700, akkuNoetig: true }); expect(g.abschlag).toBe(50); expect(g.gebrauchtGesamt).toBe(2700); expect(g.restJahre).toBe(5); });
+  it('Gebraucht', () => { const g = gebrauchtVergleich({ neu: 4000, gebraucht: 2000, alter: 3, nutzungJahre: 8, akkuErsatz: 700, akkuNoetig: true }); expect(g.abschlag).toBe(50); expect(g.gebrauchtGesamt).toBe(2700); expect(g.restJahre).toBe(5); expect(g.hoechstpreis).toBe(1800); expect(gebrauchtVergleich({ neu: 3000, gebraucht: 1500, alter: 4, nutzungJahre: 6, akkuErsatz: 700, akkuNoetig: true }).hoechstpreis).toBe(300); });
   it('Zeitwert', () => { expect(zeitwert(1000, 10, 2)).toBeCloseTo(810, 6); expect(zeitwert(1000, 10, 0)).toBe(1000); });
   it('Gesamtkosten pro km', () => { const g = gesamtkosten({ preis: 4000, jahre: 5, restwert: 1000, wartung: 100, kmJahr: 2000, wh: 500, kmLadung: 100 }); expect(g.proKm).toBeGreaterThan(0.3); });
 });

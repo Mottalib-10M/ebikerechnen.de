@@ -12,20 +12,24 @@ export default (l: L): MiniSpec => ({
     { id: 'alter', label: T(l, 'Alter des Gebrauchten', 'Age of the used bike'), def: EX['gebraucht.alter'], unit: T(l, 'Jahre', 'years'), max: 20, decisif: true },
     { id: 'akku', label: T(l, 'Einen neuen Akku mit einrechnen?', 'Include a new battery in the sum?'), def: 1, options: ouiNon(l), decisif: true, help: T(l, 'Bei einem Rad, das schon einige Jahre alt ist, sicherer mit Ja.', 'For a bike that is already a few years old, Yes is the safer choice.') },
     { id: 'akkuPreis', label: T(l, 'Preis eines Ersatzakkus', 'Price of a replacement battery'), def: EX.akku_ersatz, unit: '€', max: 3000, avance: true, help: T(l, 'Beim Händler oder Hersteller für genau dieses Modell erfragen.', 'Ask the dealer or manufacturer for this exact model.') },
-    { id: 'jahre', label: T(l, 'Gesamte Nutzungsdauer, die Sie erwarten', 'Total service life you expect'), def: EX.jahre, unit: T(l, 'Jahre', 'years'), max: 20, avance: true },
+    { id: 'jahre', label: T(l, 'Gesamte Nutzungsdauer, die Sie erwarten', 'Total service life you expect'), def: EX.jahre, unit: T(l, 'Jahre', 'years'), max: 20, decisif: true, help: T(l, 'Annahme: so lange hält ein E-Bike insgesamt. Davon hängt ab, wie viele Jahre das Gebrauchte noch fährt.', 'Assumption: how long an e-bike lasts in total. It sets how many years the used bike has left.') },
   ],
   run: (v) => {
     const g = gebrauchtVergleich({ neu: v.neu, gebraucht: v.gebraucht, alter: v.alter, nutzungJahre: v.jahre, akkuErsatz: v.akkuPreis, akkuNoetig: v.akku === 1 });
     const besser = g.proJahrGebraucht < g.proJahrNeu;
     return {
       verdict: true,
-      reponse: besser ? T(l, 'Ja, günstiger pro Jahr als neu', 'Yes, cheaper per year than new') : T(l, 'Nein, neu ist pro Jahr günstiger', 'No, new is cheaper per year'),
+      reponse: besser ? T(l, `Ja, pro Jahr Nutzung günstiger als neu`, `Yes, cheaper per year of use than new`) : T(l, `Nein, pro Jahr Nutzung ist neu günstiger`, `No, new is cheaper per year of use`),
       ton: besser ? 'favorable' : 'defavorable',
-      head: [T(l, 'Gebraucht pro verbleibendem Jahr', 'Used, per remaining year'), eur(g.proJahrGebraucht, l)],
-      rows: [[T(l, 'Neu pro Jahr', 'New, per year'), eur(g.proJahrNeu, l)], [v.akku === 1 ? T(l, 'Gebraucht insgesamt, mit neuem Akku', 'Used in total, with a new battery') : T(l, 'Gebraucht insgesamt, ohne neuen Akku', 'Used in total, without a new battery'), eur(g.gebrauchtGesamt, l)], [T(l, 'Abschlag gegenüber neu', 'Discount compared with new'), pct(g.abschlag, l, 0)]],
-      note: T(l, `Angenommen: ein E-Bike hält ${num(v.jahre, l)} Jahre. Bei ${num(v.alter, l)} Jahren Alter bleiben ${num(g.restJahre, l)} Jahre (änderbar unter „Genauer rechnen“).`, `Assumed: an e-bike lasts ${num(v.jahre, l)} years. At ${num(v.alter, l)} years old, ${num(g.restJahre, l)} years remain (change it under “Refine the result”).`),
+      head: [T(l, `Gebraucht pro Jahr (${eur(g.gebrauchtGesamt, l)} für ${num(g.restJahre, l)} verbleibende Jahre)`, `Used, per year (${eur(g.gebrauchtGesamt, l)} for ${num(g.restJahre, l)} remaining years)`), eur(g.proJahrGebraucht, l)],
+      rows: [
+        [T(l, `Neu pro Jahr (${eur(v.neu, l)} für ${num(v.jahre, l)} Jahre)`, `New, per year (${eur(v.neu, l)} for ${num(v.jahre, l)} years)`), eur(g.proJahrNeu, l)],
+        [T(l, 'Gebraucht lohnt sich bis zu einem Preis von', 'Used pays off up to a price of'), g.hoechstpreis > 0 ? eur(g.hoechstpreis, l) : T(l, 'zu keinem Preis', 'at no price')],
+        [v.akku === 1 ? T(l, 'Darin: neuer Akku', 'Included: new battery') : T(l, 'Abschlag gegenüber neu', 'Discount compared with new'), v.akku === 1 ? eur(v.akkuPreis, l) : pct(g.abschlag, l, 0)],
+      ],
+      note: T(l, `Neu kostet mehr, hält aber länger: Verglichen wird, was ein Jahr Fahren kostet.`, `New costs more but lasts longer: the comparison is the cost of one year of riding.`),
       ensuite: besser ? { texte: T(l, 'Lassen Sie sich Rechnung, Akku-Diagnose und Rahmennummer zeigen.', 'Ask to see the invoice, a battery diagnosis and the frame number.'), lien: vers(l, 'e-bike-akku', 'Was der Akku kostet', 'What the battery costs') }
-        : { texte: T(l, 'Verhandeln Sie den Preis oder lassen Sie den Akku beim Händler auslesen, bevor Sie zahlen.', 'Negotiate the price or have the battery read out by a dealer before you pay.'), lien: vers(l, 'e-bike-akku', 'Was der Akku kostet', 'What the battery costs') },
+        : { texte: g.hoechstpreis > 0 ? T(l, `Bieten Sie höchstens ${eur(g.hoechstpreis, l)} und lassen Sie den Akku beim Händler auslesen, bevor Sie zahlen.`, `Offer at most ${eur(g.hoechstpreis, l)} and have the battery read out by a dealer before you pay.`) : T(l, 'Bei diesem Alter lohnt sich ein neues Rad mehr.', 'At this age a new bike is the better buy.'), lien: vers(l, 'e-bike-akku', 'Was der Akku kostet', 'What the battery costs') },
     };
   },
 });

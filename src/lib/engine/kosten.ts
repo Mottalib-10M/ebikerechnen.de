@@ -33,7 +33,10 @@ export function gebrauchtVergleich(o: { neu: number; gebraucht: number; alter: n
   const abschlag = o.neu > 0 ? ((o.neu - o.gebraucht) / o.neu) * 100 : 0;
   const restJahre = Math.max(1, o.nutzungJahre - o.alter);
   const gebrauchtGesamt = o.gebraucht + (o.akkuNoetig ? o.akkuErsatz : 0);
-  return { abschlag, restJahre, gebrauchtGesamt, proJahrGebraucht: gebrauchtGesamt / restJahre, proJahrNeu: o.neu / Math.max(1, o.nutzungJahre) };
+  const proJahrNeu = o.neu / Math.max(1, o.nutzungJahre);
+  // Höchstpreis, bei dem das Gebrauchte pro verbleibendem Jahr so viel kostet wie neu (auf 10 € abgerundet, 0 = zu keinem Preis).
+  const hoechstpreis = Math.max(0, Math.floor((proJahrNeu * restJahre - (o.akkuNoetig ? o.akkuErsatz : 0)) / 10) * 10);
+  return { abschlag, restJahre, gebrauchtGesamt, proJahrGebraucht: gebrauchtGesamt / restJahre, proJahrNeu, hoechstpreis };
 }
 
 /** Zeitwert nach n Jahren bei einem jährlichen Wertverlust in Prozent (Ihre Annahme). */

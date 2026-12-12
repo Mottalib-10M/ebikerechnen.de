@@ -24,7 +24,7 @@ const pflichten = (H: Helpers) => {
 };
 export default defineGuide({
   id: 's-pedelec', group: 'regeln', order: 20, mini: 'spedelec',
-  sources: ['fev_6', 'fev_10', 'fzv_3', 'fzv_4', 'fzv_52', 'stvo_21a', 'stvo_2', 'stvo_39', 'erlass_fahrrad_2020'],
+  sources: ['fev_6', 'fev_10', 'fzv_3', 'fzv_4', 'fzv_52', 'stvo_21a', 'stvo_2', 'stvo_39', 'erlass_fahrrad_2020', 'huk_spedelec'],
   related: ['pedelec', 'e-bike-versicherung', 'dienstrad-rechner', 'e-bike-akku'],
   de: {
     slug: 's-pedelec', nav: 'S-Pedelec', card: 'Führerschein, Alter, Kennzeichen, Helm und Radweg: was für 45 km/h gilt.',
