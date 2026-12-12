@@ -11,7 +11,7 @@ export default (l: L): MiniSpec => ({
   inputs: [
     BRUTTO_IN(l), STKL_IN(l), UPE_IN(l),
     { id: 'rate', label: T(l, 'Monatliche Leasingrate laut Angebot', 'Monthly lease rate from your offer'), def: EX.rate, unit: '€', max: 2000, decisif: true, help: T(l, 'Mit Versicherung, wenn sie in der Rate steckt.', 'Including insurance if it is part of the rate.') },
-    { id: 'zuschuss', label: T(l, 'Zuschuss des Arbeitgebers im Monat', 'Employer contribution per month'), def: EX.zuschuss, unit: '€', max: 2000 },
+    { id: 'zuschuss', label: T(l, 'Zuschuss des Arbeitgebers im Monat', 'Employer contribution per month'), def: EX.zuschuss, unit: '€', max: 2000, avance: true },
     { id: 'uebernahme', label: T(l, 'Übernahmepreis am Ende', 'Buy-out price at the end'), def: EX.uebernahme, unit: '%', max: 100, help: T(l, 'In Prozent der UVP, steht im Angebot oder in den Bedingungen des Anbieters.', 'As a percentage of the list price, found in the offer or the provider’s terms.') },
     { id: 'laufzeit', label: T(l, 'Laufzeit', 'Term'), def: EX.laufzeit, unit: T(l, 'Monate', 'months'), max: 72, avance: true },
     KINDER_IN(l), KIRCHE_IN(l), KVZ_IN(l), SACHSEN_IN(l),

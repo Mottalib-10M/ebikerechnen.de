@@ -1,0 +1,11 @@
+
+> ebikerechnen.de@0.1.0 check:navigateur
+> $HOME/Documents/GitHub/_trame/avec-verrou-playwright.sh sh -c 'node scripts/check-layout.mjs . && node scripts/check-url-propre.mjs . && node scripts/check-premier-ecran.mjs . && node scripts/check-nombres.mjs . && node scripts/check-contraste.mjs . && node scripts/check-saisie.mjs . && node scripts/check-rendu.mjs .'
+
+check-layout: 68 pages × 4 largeurs, 0 défaut(s)
+check-url-propre: 68 page(s) du sitemap, 0 défaut(s)
+check-premier-ecran : 0 page(s) fautive(s) sur 64 page(s) à simulateur (68 pages lues)
+  40 page(s), 0 champ(s) mal formaté(s)
+check-contraste: 68 page(s), 2 texte(s) sous le seuil
+  /de/dienstrad-rechner/ — span « Arbeitsort in Sachsen: » : 1.78:1 < 4.5 (rgb(51, 65, 85) sur rgb(20, 20, 20), 16 px) [block pl-2]
+  /de/dienstrad-rechner/ — span « Nein » : 1.03:1 < 4.5 (rgb(15, 23, 42) sur rgb(20, 20, 20), 16 px) [font-semibold text-navy-900]
