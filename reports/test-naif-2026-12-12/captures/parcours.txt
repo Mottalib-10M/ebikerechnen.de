@@ -1,0 +1,22 @@
+01 / → /de/
+02 menu ☰ ouvert (rubriques dépliées)
+01 même page, replis ouverts (« 01-accueil-replis-… »)
+03 /de/dienstrad-rechner/
+03 même page, replis ouverts (« 03-de-dienstrad-rechner-replis-… »)
+04 /de/s-pedelec/
+04 même page, replis ouverts (« 04-de-s-pedelec-replis-… »)
+05 /de/kalkhoff-entice-3/
+05 même page, replis ouverts (« 05-de-kalkhoff-entice-3-replis-… »)
+06 /de/lastenrad/
+06 même page, replis ouverts (« 06-de-lastenrad-replis-… »)
+07 /de/e-bike-gebraucht/
+07 même page, replis ouverts (« 07-de-e-bike-gebraucht-replis-… »)
+-- téléphone neuf : mémoire vide, les gestes qui suivent sont tapés de zéro
+08 /de/dienstrad-rechner/ (gestes : taper=#outil-dienstrad-brutto=3600 · taper=#outil-dienstrad-upe=3299 · taper=#outil-dienstrad-rate=92)
+08 même page, replis ouverts (« 08-de-dienstrad-rechner-3600-3299-92-replis-… »)
+-- téléphone neuf : mémoire vide, les gestes qui suivent sont tapés de zéro
+09 /de/s-pedelec/ (gestes : taper=#outil-spedelec-alter=24 · cliquer=[data-choix="2"])
+09 même page, replis ouverts (« 09-de-s-pedelec-24-2-replis-… »)
+-- téléphone neuf : mémoire vide, les gestes qui suivent sont tapés de zéro
+10 /de/e-bike-gebraucht/ (gestes : taper=#outil-gebraucht-gebraucht=1500 · taper=#outil-gebraucht-neu=3000 · taper=#outil-gebraucht-alter=4)
+10 même page, replis ouverts (« 10-de-e-bike-gebraucht-1500-3000-4-replis-… »)

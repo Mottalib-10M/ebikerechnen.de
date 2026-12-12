@@ -19,7 +19,7 @@ export default (l: L): MiniSpec => ({
     const p = spedelecPflichten(v.alter, v.fs);
     const wechsel = naechsterKennzeichenwechsel(heute());
     const rows: Array<[string, string]> = [
-      [T(l, 'Versicherungskennzeichen', 'Insurance plate'), T(l, `Pflicht, neues Kennzeichen ab ${jour(wechsel, l)}`, `required, new plate from ${jour(wechsel, l)}`)],
+      [T(l, 'Versicherungskennzeichen', 'Insurance plate'), T(l, `Pflicht; das aktuelle gilt bis zum Tag vor dem ${jour(wechsel, l)}, dann braucht es ein neues`, `required; the current plate is valid until the day before ${jour(wechsel, l)}, then you need a new one`)],
       [T(l, 'Helm', 'Helmet'), T(l, 'Pflicht (geeigneter Schutzhelm)', 'required (suitable protective helmet)')],
       [T(l, 'Radweg', 'Cycle path'), T(l, 'nicht erlaubt, Sie fahren auf der Fahrbahn', 'not allowed, you ride on the road')],
     ];
@@ -28,7 +28,7 @@ export default (l: L): MiniSpec => ({
       verdict: true,
       reponse: p.darf ? T(l, 'Ja, Sie dürfen', 'Yes, you may') : !p.altGenug ? T(l, `Nein, erst ab ${num(R.am_mindestalter, l)} Jahren`, `No, not before age ${num(R.am_mindestalter, l)}`) : T(l, 'Nein, Ihnen fehlt die Klasse AM', 'No, you need a class AM licence'),
       ton: p.darf ? 'favorable' : 'defavorable',
-      head: [p.darf ? T(l, 'Ihr Führerschein deckt Klasse AM ab', 'Your licence covers class AM') : T(l, 'Die Mofa-Prüfbescheinigung reicht nicht', 'A moped test certificate is not enough'), ''],
+      head: [p.darf ? T(l, 'Ihr Führerschein enthält Klasse AM. Das brauchen Sie noch', 'Your licence includes class AM. You still need') : T(l, 'Die Mofa-Prüfbescheinigung reicht nicht', 'A moped test certificate is not enough'), ''],
       rows,
       sources: T(l, '§ 6 Abs. 3 und § 10 FeV; § 3 Abs. 3, § 4 Abs. 3 und § 52 FZV (Verkehrsjahr ab 1. März); § 21a Abs. 2, § 2 Abs. 4 und § 39 Abs. 7 StVO.', 'Sections 6(3) and 10 Driving Licence Regulations; sections 3(3), 4(3) and 52 Vehicle Registration Regulations (traffic year from 1 March); sections 21a(2), 2(4) and 39(7) Road Traffic Regulations.'),
       ensuite: p.darf

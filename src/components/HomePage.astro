@@ -31,9 +31,9 @@ const cats = navCategories(lang);
 const V = P.exemple.valeurs;
 const ex = H.M.dienstrad({ brutto: V.brutto, stkl: V.stkl, kinder: V.kinder, kirche: V.kirche, kvzusatz: V.kvzusatz, sachsen: V.sachsen }, { upe: V.upe, rate: V.rate, zuschuss: V.zuschuss, uebernahme: V.uebernahme, laufzeit: V.laufzeit });
 const zahlen = [
-  { href: route('dienstrad-rechner', lang), titre: de ? `Dienstrad mit ${H.eur(V.upe)} UVP: was netto bleibt` : `Company bike with a ${H.eur(V.upe)} list price: net cost`, chiffre: H.eur(ex.monat), detail: de ? `statt ${H.eur(V.rate)} Rate, bei ${H.eur(V.brutto)} brutto, Klasse I` : `instead of a ${H.eur(V.rate)} rate, on ${H.eur(V.brutto)} gross, class I` },
+  { href: route('dienstrad-rechner', lang), titre: de ? `Dienstrad mit ${H.eur(V.upe)} UVP: so viel weniger netto im Monat` : `Company bike with a ${H.eur(V.upe)} list price: net cost`, chiffre: H.eur(ex.monat), detail: de ? `statt ${H.eur(V.rate)} Rate, bei ${H.eur(V.brutto)} brutto, Klasse I` : `instead of a ${H.eur(V.rate)} rate, on ${H.eur(V.brutto)} gross, class I` },
   { href: route('e-bike-akku', lang), titre: de ? 'Strom für eine Akkuladung' : 'Electricity for one battery charge', chiffre: H.eur(H.M.ladung(V.akku_wh), 2), detail: de ? `${H.num(V.akku_wh)} Wh zum Haushaltsstrompreis ${P.energie.strompreis_stand} (Destatis)` : `${H.num(V.akku_wh)} Wh at the household price, ${P.energie.strompreis_stand_en} (Destatis)` },
-  { href: route('s-pedelec', lang), titre: de ? 'Ab dieser Geschwindigkeit gelten Kennzeichen und Helmpflicht' : 'From this speed a plate and helmet are required', chiffre: `${H.num(P.recht.pedelec_abschalt_kmh)} km/h`, detail: de ? 'Unterstützung darüber: S-Pedelec, Klasse AM' : 'assistance beyond this: S-Pedelec, class AM' },
+  { href: route('s-pedelec', lang), titre: de ? 'Darüber gelten Kennzeichen und Helmpflicht (S-Pedelec)' : 'Above this, a plate and helmet are required (S-pedelec)', chiffre: `${H.num(P.recht.pedelec_abschalt_kmh)} km/h`, detail: de ? 'Unterstützung darüber: S-Pedelec, Klasse AM' : 'assistance beyond this: S-Pedelec, class AM' },
 ];
 ---
 <PageLayout title={x.title} description={x.description} lang={lang} jsonLd={jsonLd} faqs={faqs} sources={sources} hero={{ h1: x.h1, intro }}>
