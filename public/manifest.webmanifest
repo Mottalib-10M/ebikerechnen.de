@@ -1,0 +1,21 @@
+{
+ "name": "E-Bike Rechnen",
+ "short_name": "E-Bike Rechnen",
+ "description": "E-Bike 2026 in Deutschland: Dienstrad netto nach der 0,25-%-Regel, Modelle mit Datenblatt, Reichweite, Lastenrad-Förderung und Regeln für S-Pedelecs.",
+ "start_url": "/de/",
+ "display": "standalone",
+ "background_color": "#ffffff",
+ "theme_color": "#B3121B",
+ "icons": [
+  {
+   "src": "/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}
