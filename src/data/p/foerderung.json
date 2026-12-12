@@ -1,0 +1,24 @@
+{
+  "foerderung": {
+    "bafa_anteil": 25,
+    "bafa_max": 3500,
+    "bafa_zgg_min": 170,
+    "bafa_gueltig_bis": "2027-06-30",
+    "bafa_seit": "2024-10-01",
+    "bafa_kauf_frist_monate": 12,
+    "bafa_betrieb_jahre": 3,
+    "sachsen_lastenrad": 500,
+    "sachsen_lastenpedelec": 1500,
+    "stuttgart_ende": "2025-12-31",
+    "stuttgart_basis": 600,
+    "stuttgart_bonus_autofrei": 500,
+    "karlsruhe_keine_bis": 2027
+  },
+  "sources": {
+    "bafa_richtlinie": { "url": "https://www.klimaschutz.de/sites/default/files/mediathek/dokumente/240829%20ELRL_bf_fin.pdf", "label": { "de": "E-Lastenfahrrad-Richtlinie vom 29. August 2024 (Nationale Klimaschutzinitiative)", "en": "Federal e-cargo bike guideline of 29 August 2024 (National Climate Initiative)" }, "published": "2024-08-29" },
+    "foerderdatenbank_elr": { "url": "https://www.foerderdatenbank.de/FDB/Content/DE/Foerderprogramm/Bund/BMWi/e-lastenfahrrad-richtlinie.html", "label": { "de": "Förderdatenbank des Bundes: E-Lastenfahrrad-Richtlinie", "en": "Federal funding database: e-cargo bike guideline" } },
+    "sachsen_rl": { "url": "https://revosax.sachsen.de/vorschrift/19030", "label": { "de": "Sachsen: Richtlinie Lastenfahrrad (RL Lastenfahrrad), Fassung ab 1. Juli 2023", "en": "Saxony: cargo bike guideline (RL Lastenfahrrad), version from 1 July 2023" } },
+    "stuttgart": { "url": "https://www.stuttgart.de/lastenrad", "label": { "de": "Landeshauptstadt Stuttgart: Förderprogramm E-Lastenrad", "en": "City of Stuttgart: e-cargo bike programme" } },
+    "karlsruhe": { "url": "https://www.karlsruhe.de/radverkehr", "label": { "de": "Stadt Karlsruhe: Radverkehr, Lastenradförderung", "en": "City of Karlsruhe: cycling, cargo bike grants" } }
+  }
+}

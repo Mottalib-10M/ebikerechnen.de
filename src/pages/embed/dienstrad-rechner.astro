@@ -1,0 +1,29 @@
+---
+/** Page à intégrer (iframe) : Dienstrad-Rechner nu, sans navigation. noindex, hors sitemap (astro.config). `?lang=en` bascule en anglais. */
+import '../../styles/global.css';
+import MiniSim from '../../components/calc/MiniSim';
+import { SITE_URL, SITE_NAMES } from '../../data/site-config';
+import { P } from '../../lib/engine/params';
+import { displayDate } from '../../lib/format';
+import { route } from '../../i18n/routes';
+---
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dienstrad-Rechner: was das Rad netto kostet – Widget</title>
+    <meta name="robots" content="noindex" />
+    <link rel="canonical" href={SITE_URL + route('dienstrad-rechner', 'de')} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  </head>
+  <body class="bg-white p-2 text-navy-900">
+    {(['de', 'en'] as const).map((l) => (
+      <div data-langue={l} hidden={l === 'en'}>
+        <MiniSim client:load kind="dienstrad" lang={l} idPrefix={`embed-${l}`} />
+        <p class="mt-2 text-center text-xs text-navy-700"><a href={SITE_URL + route('dienstrad-rechner', l)} target="_blank" rel="noopener" class="underline">{SITE_NAMES[l]} · {l === 'de' ? 'unabhängiger Rechner, Werte gelesen am' : 'independent calculator, figures read on'} {displayDate(P.retrieved_at, l === 'de' ? 'de-DE' : 'en-GB')}</a></p>
+      </div>
+    ))}
+    <footer class="mt-1 text-center text-[10px] text-navy-600">Fotos/Photos: Wikimedia Commons, <a href="https://creativecommons.org/licenses/by/4.0/" rel="nofollow noopener">CC BY 4.0</a> / <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="nofollow noopener">CC BY-SA 4.0</a>, adaptiert von Radif Partners.</footer>
+    <script is:inline>if (new URLSearchParams(location.search).get('lang') === 'en') { document.documentElement.lang = 'en'; document.querySelectorAll('[data-langue]').forEach(function (d) { d.hidden = d.dataset.langue !== 'en'; }); }</script>
+  </body>
+</html>

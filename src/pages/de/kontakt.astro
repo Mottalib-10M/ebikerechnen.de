@@ -1,0 +1,21 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import LegalIdentity from '../../components/LegalIdentity.astro';
+import { AUTHOR_NAME, CONTACT_EMAIL } from '../../data/site-config';
+import { route } from '../../i18n/routes';
+const lang = 'de';
+---
+<PageLayout title="Kontakt – E-Bike Rechnen: einen Fehler oder ein neues Datenblatt melden" description="Dem Herausgeber von E-Bike Rechnen schreiben: einen Rechenfehler, einen geänderten Herstellerpreis oder ein Förderprogramm melden, oder den Dienstrad-Rechner einbinden." lang={lang} noindex={true} breadcrumbs={[{ label: 'Kontakt' }]} showAuthor={false} hero={{ h1: 'Kontakt', intro: 'Eine Adresse, die wir jede Woche lesen.' }}>
+  <div class="prose prose-slate max-w-none">
+    <p>Schreiben Sie an <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. Wir sind weder Händler noch Leasinganbieter: Wir können Ihnen kein Rad verkaufen, keinen Vertrag vermitteln und Ihren Arbeitgeber nicht anschreiben.</p>
+    <h2>Einen Fehler melden</h2>
+    <p>Hat ein Hersteller Preis oder Ausstattung geändert, ist ein Förderprogramm neu oder beendet, oder weicht ein Ergebnis von Ihrer Lohnabrechnung ab? Schicken Sie den Link der Quelle oder den Teilen-Link des Rechners. Bitte keine Lohnabrechnung mit Namen: Wir brauchen nur die Beträge. Wie wir korrigieren, steht in den <a href={route('editorial', lang)}>Redaktionsgrundsätzen</a>.</p>
+    <h2>Was wir nicht tun können</h2>
+    <p>Wir beraten nicht steuerlich oder rechtlich im Einzelfall. Für Ihre Lohnabrechnung ist die Personalabteilung zuständig, für den Leasingvertrag der Anbieter, für die Einkommensteuer ein Steuerberater oder Lohnsteuerhilfeverein.</p>
+    <h2>Den Dienstrad-Rechner einbinden</h2>
+    <p>Personalabteilungen, Betriebsräte, Fahrradhändler und Fahrradinitiativen binden den Rechner kostenlos per iframe ein, siehe <a href={route('widget', lang)}>Dienstrad-Rechner einbinden</a>.</p>
+    <h2>Herausgeber</h2>
+    <LegalIdentity lang={lang} />
+    <p>{AUTHOR_NAME} ist für die Inhalte von E-Bike Rechnen verantwortlich; die vollständigen Angaben stehen im <a href={route('terms', lang)}>Impressum</a>.</p>
+  </div>
+</PageLayout>

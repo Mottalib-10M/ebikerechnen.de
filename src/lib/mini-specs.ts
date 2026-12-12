@@ -1,19 +1,20 @@
-/** Mini-simulateurs du site (RECETTE §9.3) : une entrée par sujet, à remplir pour chaque site.
- *  Fourni vide par la trame (2026-11-13) pour que MiniSim compile ; un sujet inconnu lève une erreur au build. */
+/**
+ * Registre des mini-simulateurs (RECETTE §9.3) : un fichier par sujet dans `lib/minis/<kind>.ts`, chargé ici.
+ * Chaque fichier exporte `default` : (lang) => MiniSpec, et appelle le moteur du site, jamais un second calcul.
+ */
 import type { MiniSpec } from './mini-types';
-
-const SPECS: Record<string, (lang: string) => MiniSpec> = {};
-
+export type Lang = 'de' | 'en';
+type Factory = (l: Lang) => MiniSpec;
+const mods = import.meta.glob<{ default: Factory }>(['./minis/*.ts', '!./minis/_*.ts'], { eager: true });
+export const MINIS: Record<string, Factory> = Object.fromEntries(Object.entries(mods).map(([f, m]) => [f.split('/').pop()!.replace(/\.ts$/, ''), m.default]));
 /** Sujets décrits (tests/trame-2026-11-26c.test.ts : chaque spec part de params.exemple). */
-export const KINDS = () => Object.keys(SPECS);
-
-/** Une spec par sujet et langue, toujours le même objet (2026-11-27, défauts 34, 37 : un objet neuf à chaque rendu
- *  relançait l'effet de useMiniEtat). MiniSim la mémoïse aussi : un site qui garde son ancien getSpec reste couvert. */
+export const KINDS = () => Object.keys(MINIS);
+/** Même objet d'un rendu à l'autre (l'effet `[spec]` de mini-etat repartirait à chaque rendu). */
 const DEJA = new Map<string, MiniSpec>();
 export function getSpec(kind: string, lang: string): MiniSpec {
-  const f = SPECS[kind];
-  if (!f) throw new Error(`mini-specs : aucun mini-simulateur « ${kind} » — à décrire dans src/lib/mini-specs.ts`);
-  const k = `${kind}|${lang}`;
-  if (!DEJA.has(k)) DEJA.set(k, f(lang));
+  const f = MINIS[kind];
+  if (!f) throw new Error(`Mini-simulateur inconnu : ${kind} (créer src/lib/minis/${kind}.ts)`);
+  const l: Lang = lang === 'en' ? 'en' : 'de', k = `${kind}|${l}`;
+  if (!DEJA.has(k)) DEJA.set(k, f(l));
   return DEJA.get(k)!;
 }

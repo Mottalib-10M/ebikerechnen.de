@@ -1,0 +1,1396 @@
+{
+ "gelesen": "2026-12-12",
+ "marken": [
+  {
+   "key": "gazelle",
+   "name": "Gazelle",
+   "quelle": [
+    "https://www.gazelle.de/",
+    "https://www.gazelle.de/fahrraeder/ebikes"
+   ],
+   "familien": [
+    {
+     "name": "Curb",
+     "kategorie": [
+      "city"
+     ],
+     "preis_von": 2399,
+     "preis_bis": 2399,
+     "nur_ab": false,
+     "motoren": [
+      "Bosch Hub Line"
+     ],
+     "wh": [
+      360
+     ],
+     "tief": true,
+     "s45": false
+    },
+    {
+     "name": "Paris",
+     "kategorie": [
+      "city"
+     ],
+     "preis_von": 2399,
+     "preis_bis": 2699,
+     "nur_ab": false,
+     "motoren": [
+      "Bosch Active Line",
+      "Bosch Active Line Plus",
+      "Bosch Smart System"
+     ],
+     "wh": [
+      400,
+      500
+     ],
+     "tief": true,
+     "s45": false
+    },
+    {
+     "name": "Esprit",
+     "kategorie": [
+      "city"
+     ],
+     "preis_von": 2499,
+     "preis_bis": 2499,
+     "nur_ab": false,
+     "motoren": [],
+     "wh": [
+      418,
+      504
+     ],
+     "tief": true,
+     "s45": false
+    },
+    {
+     "name": "Miss Grace",
+     "kategorie": [
+      "city"
+     ],
+     "preis_von": 2699,
+     "preis_bis": 2999,
+     "nur_ab": false,
+     "motoren": [
+      "Bosch Active Line Plus",
+      "Bosch Performance Line"
+     ],
+     "wh": [
+      500
+     ],
+     "tief": true,
+     "s45": false
+    },
+    {
+     "name": "HeavyDutyNL",
+     "kategorie": [
+      "lastenrad",
+      "city"
+     ],
+     "preis_von": 2699,
+     "preis_bis": 3199,
+     "nur_ab": false,
+     "motoren": [
+      "Bosch Active Line Plus",
+      "Bosch Performance Line"
+     ],
+     "wh": [
+      500
+     ],
+     "tief": true,
+     "s45": false
+    },
+    {
+     "name": "Bloom",
+     "kategorie": [
+      "city"
+     ],
+     "preis_von": 2799,
+     "preis_bis": 3099,
+     "nur_ab": false,
+     "motoren": [
+      "Shimano EP5"
+     ],
+     "wh": [
+      630
+     ],
+     "tief": true,
+     "s45": false
+    },
+    {
+     "name": "Orange",
+     "kategorie": [
+      "trekking",
+      "city"
+     ],
+     "preis_von": 2999,
+     "preis_bis": 3299,
+     "nur_ab": false,
+     "motoren": [
+      "Bosch Smart System"
+     ],
+     "wh": [
+      400,
+      500
+     ],
+     "tief": true,
+     "s45": false
+    },
+    {
+     "name": "Arroyo",
+     "kategorie": [
+      "city"
+     ],
+     "preis_von": 2999,
+     "preis_bis": 3999,
+     "nur_ab": false,
+     "motoren": [
+      "Bosch Active Line Plus",
+      "Bosch Performance Line"
+     ],
+     "wh": [
+      540,
+      600
+     ],
+     "tief": true,
+     "s45": false
+    },
+    {
+     "name": "Chamonix",
+     "kategorie": [
+      "trekking"
+     ],
+     "preis_von": 3199,
+     "preis_bis": 3199,
+     "nur_ab": false,
+     "motoren": [
+      "Shimano EP6"
+     ],
+     "wh": [
+      630
+     ],
+     "tief": true,
+     "s45": false
+    },
+    {
+     "name": "Easyflow",
+     "kategorie": [
+      "city"
+     ],
+     "preis_von": 3399,
+     "preis_bis": 3799,
+     "nur_ab": false,
+     "motoren": [
+      "Shimano EP5",
+      "Shimano EP6"
+     ],
+     "wh": [
+      504,
+      630
+     ],
+     "tief": true,
+     "s45": false
+    },
+    {
+     "name": "Grenoble",
+     "kategorie": [
+      "trekking",
+      "city"
+     ],
+     "preis_von": 3399,
+     "preis_bis": 4299,
+     "nur_ab": false,
+     "motoren": [
+      "Bosch Active Line Plus",
+      "Bosch Performance Line"
+     ],
+     "wh": [
+      540,
+      600
+     ],
+     "tief": true,
+     "s45": false
+    },
+    {
+     "name": "Ultimate",
+     "kategorie": [
+      "trekking"
+     ],
+     "preis_von": 4199,
+     "preis_bis": 4799,
+     "nur_ab": false,
+     "motoren": [
+      "Bosch Performance Line",
+      "Bosch Performance Line PX"
+     ],
+     "wh": [
+      540,
+      600,
+      800
+     ],
+     "tief": true,
+     "s45": false
+    },
+    {
+     "name": "Avignon",
+     "kategorie": [
+      "city"
+     ],
+     "preis_von": 4799,
+     "preis_bis": 5199,
+     "nur_ab": false,
+     "motoren": [
+      "Bosch Performance Line PX"
+     ],
+     "wh": [
+      800
+     ],
+     "tief": true,
+     "s45": false
+    },
+    {
+     "name": "Eclipse",
+     "kategorie": [
+      "trekking",
+      "suv"
+     ],
+     "preis_von": 5199,
+     "preis_bis": 5999,
+     "nur_ab": false,
+     "motoren": [
+      "Bosch Performance Line CX"
+     ],
+     "wh": [
+      800
+     ],
+     "tief": true,
+     "s45": false
+    },
+    {
+     "name": "Makki",
+     "kategorie": [
+      "lastenrad",
+      "city"
+     ],
+     "preis_von": 4999,
+     "preis_bis": 6699,
+     "nur_ab": false,
+     "motoren": [
+      "Bosch Smart System"
+     ],
+     "wh": [
+      400,
+      545,
+      800
+     ],
+     "tief": true,
+     "s45": false
+    },
+    {
+     "name": "Cabby",
+     "kategorie": [
+      "lastenrad"
+     ],
+     "preis_von": 5699,
+     "preis_bis": 5699,
+     "nur_ab": false,
+     "motoren": [
+      "Bosch Performance Line CX"
+     ],
+     "wh": [
+      800
+     ],
+     "tief": true,
+     "s45": false
+    }
+   ]
+  },
+  {
+   "key": "haibike",
+   "name": "Haibike",
+   "quelle": [
+    "https://www.haibike.com/de-de/collections/e-bikes?page=1",
+    "https://www.haibike.com/de-de/collections/e-bikes?page=2",
+    "https://www.haibike.com/de-de/collections/hardtail-trekking-e-bikes"
+   ],
+   "familien": [
+    {
+     "name": "TREKKING (3-9)",
+     "kategorie": [
+      "trekking"
+     ],
+     "preis_von": 2999,
+     "preis_bis": 4999,
+     "nur_ab": false,
+     "motoren": [
+      "Bosch Performance Line",
+      "Bosch Performance Line PX",
+      "Bosch Performance Line CX",
+      "Yamaha PW-S2",
+      "Yamaha PW-X3"
+     ],
+     "wh": [
+      500,
+      540,
+      600,
+      720,
+      800
+     ],
+     "tief": true,
+     "s45": false
+    },
+    {
+     "name": "ADVENTR",
+     "kategorie": [
+      "trekking",
+      "suv"
+     ],
+     "preis_von": 4499,
+     "preis_bis": 6499,
+     "nur_ab": false,
+     "motoren": [
+      "Bosch Performance Line PX",
+      "Bosch Performance Line CX",
+      "Yamaha PW-S2",
+      "Yamaha PW-X3"
+     ],
+     "wh": [
+      600,
+      720,
+      800
+     ],
+     "tief": true,
+     "s45": false
+    },
+    {
+     "name": "ALLTRACK",
+     "kategorie": [
+      "emtb"
+     ],
+     "preis_von": 2999,
+     "preis_bis": 4799,
+     "nur_ab": false,
+     "motoren": [
+      "Bosch Performance Line PX",
+      "Bosch Performance Line CX"
+     ],
+     "wh": [
+      500,
+      600,
+      800
+     ],
+     "tief": null,
+     "s45": false
+    },
+    {
+     "name": "ALLTRAIL",
+     "kategorie": [
+      "emtb"
+     ],
+     "preis_von": 3999,
+     "preis_bis": 6299,
+     "nur_ab": false,
+     "motoren": [
+      "Bosch Performance Line CX",
+      "Yamaha PW-S2"
+     ],
+     "wh": [
+      600,
+      720,
+      800
+     ],
+     "tief": null,
+     "s45": false
+    },
+    {
+     "name": "ALLMTN",
+     "kategorie": [
+      "emtb"
+     ],
+     "preis_von": 4499,
+     "preis_bis": 5999,
+     "nur_ab": false,
+     "motoren": [
+      "Bosch Performance Line CX",
+      "Yamaha PW-X3"
+     ],
+     "wh": [
+      720,
+      800
+     ],
+     "tief": null,
+     "s45": false
+    },
+    {
+     "name": "ALLMTN CF",
+     "kategorie": [
+      "emtb"
+     ],
+     "preis_von": 6999,
+     "preis_bis": 9000,
+     "nur_ab": false,
+     "motoren": [
+      "Bosch Performance Line CX",
+      "Pinion E1.12"
+     ],
+     "wh": [
+      800
+     ],
+     "tief": false,
+     "s45": false
+    },
+    {
+     "name": "NDURO",
+     "kategorie": [
+      "emtb"
+     ],
+     "preis_von": 5999,
+     "preis_bis": 7499,
+     "nur_ab": false,
+     "motoren": [
+      "Yamaha PW-X3"
+     ],
+     "wh": [
+      720
+     ],
+     "tief": false,
+     "s45": false
+    },
+    {
+     "name": "HYBE",
+     "kategorie": [
+      "emtb"
+     ],
+     "preis_von": 7499,
+     "preis_bis": 11000,
+     "nur_ab": false,
+     "motoren": [
+      "Bosch Performance Line CX",
+      "Yamaha PW-XM"
+     ],
+     "wh": [
+      720,
+      800
+     ],
+     "tief": false,
+     "s45": false
+    },
+    {
+     "name": "LYKE CF",
+     "kategorie": [
+      "emtb"
+     ],
+     "preis_von": 6999,
+     "preis_bis": 13000,
+     "nur_ab": false,
+     "motoren": [
+      "Fazua Ride 60"
+     ],
+     "wh": [
+      480
+     ],
+     "tief": false,
+     "s45": false
+    }
+   ]
+  },
+  {
+   "key": "cube",
+   "name": "Cube",
+   "quelle": [
+    "https://www.cube.eu/de-de/",
+    "https://www.cube.eu/de-de/e-bikes/trekking/tour/kathmandu-hybrid?order=price-asc|price-desc",
+    "https://www.cube.eu/de-de/e-bikes/trekking/tour/touring-hybrid"
+   ],
+   "familien": [
+    {
+     "name": "Kathmandu Hybrid",
+     "kategorie": [
+      "trekking"
+     ],
+     "preis_von": 3199,
+     "preis_bis": 5999,
+     "nur_ab": false,
+     "motoren": [
+      "Bosch Performance Line CX",
+      "Bosch Performance Line SX"
+     ],
+     "wh": [
+      400,
+      800
+     ],
+     "tief": true,
+     "s45": true
+    },
+    {
+     "name": "Touring Hybrid",
+     "kategorie": [
+      "trekking"
+     ],
+     "preis_von": 2599,
+     "preis_bis": 3399,
+     "nur_ab": false,
+     "motoren": [
+      "Bosch Performance Line",
+      "Bosch Performance Line PX"
+     ],
+     "wh": [
+      600,
+      800
+     ],
+     "tief": true,
+     "s45": false
+    },
+    {
+     "name": "Nuride Hybrid",
+     "kategorie": [
+      "trekking",
+      "suv"
+     ],
+     "preis_von": 2699,
+     "preis_bis": 4499,
+     "nur_ab": false,
+     "motoren": [
+      "Bosch Performance Line",
+      "Bosch Performance Line CX"
+     ],
+     "wh": [
+      720,
+      800
+     ],
+     "tief": true,
+     "s45": false
+    },
+    {
+     "name": "Supreme Hybrid",
+     "kategorie": [
+      "city"
+     ],
+     "preis_von": 2599,
+     "preis_bis": 5299,
+     "nur_ab": false,
+     "motoren": [
+      "Bosch Performance Line",
+      "Bosch Performance Line CX",
+      "Bosch Performance Line PX"
+     ],
+     "wh": [
+      600
+     ],
+     "tief": null,
+     "s45": false
+    },
+    {
+     "name": "Editor Hybrid",
+     "kategorie": [
+      "city"
+     ],
+     "preis_von": 1849,
+     "preis_bis": 3099,
+     "nur_ab": false,
+     "motoren": [
+      "Bosch Hub Line",
+      "Bosch Performance Line SX"
+     ],
+     "wh": [
+      360,
+      400
+     ],
+     "tief": null,
+     "s45": false
+    },
+    {
+     "name": "Nulane Hybrid",
+     "kategorie": [
+      "city"
+     ],
+     "preis_von": 2999,
+     "preis_bis": 4199,
+     "nur_ab": false,
+     "motoren": [
+      "Bosch Performance Line SX"
+     ],
+     "wh": [
+      400
+     ],
+     "tief": false,
+     "s45": false
+    },
+    {
+     "name": "Aruba Hybrid",
+     "kategorie": [
+      "city"
+     ],
+     "preis_von": 2699,
+     "preis_bis": 2699,
+     "nur_ab": false,
+     "motoren": [],
+     "wh": [
+      600
+     ],
+     "tief": true,
+     "s45": false
+    },
+    {
+     "name": "Reaction Hybrid",
+     "kategorie": [
+      "emtb"
+     ],
+     "preis_von": 2499,
+     "preis_bis": 4799,
+     "nur_ab": false,
+     "motoren": [
+      "Bosch Performance Line",
+      "Bosch Performance Line CX"
+     ],
+     "wh": [
+      720,
+      800
+     ],
+     "tief": true,
+     "s45": false
+    },
+    {
+     "name": "Stereo Hybrid",
+     "kategorie": [
+      "emtb"
+     ],
+     "preis_von": 3699,
+     "preis_bis": 8699,
+     "nur_ab": false,
+     "motoren": [
+      "Bosch Performance Line CX",
+      "DJI Avinox M2S"
+     ],
+     "wh": [
+      800
+     ],
+     "tief": false,
+     "s45": false
+    },
+    {
+     "name": "AMS Hybrid",
+     "kategorie": [
+      "emtb"
+     ],
+     "preis_von": 4199,
+     "preis_bis": 9999,
+     "nur_ab": false,
+     "motoren": [
+      "Bosch Performance Line CX",
+      "Bosch Performance Line SX"
+     ],
+     "wh": [
+      400,
+      600
+     ],
+     "tief": false,
+     "s45": false
+    },
+    {
+     "name": "Nuroad Hybrid",
+     "kategorie": [
+      "trekking"
+     ],
+     "preis_von": 3999,
+     "preis_bis": 5999,
+     "nur_ab": false,
+     "motoren": [
+      "Bosch Performance Line SX"
+     ],
+     "wh": [
+      400
+     ],
+     "tief": false,
+     "s45": false
+    },
+    {
+     "name": "Compact Hybrid",
+     "kategorie": [
+      "city"
+     ],
+     "preis_von": 2499,
+     "preis_bis": 2799,
+     "nur_ab": false,
+     "motoren": [],
+     "wh": [
+      540
+     ],
+     "tief": null,
+     "s45": false
+    },
+    {
+     "name": "Fold Hybrid",
+     "kategorie": [
+      "klapprad"
+     ],
+     "preis_von": 2899,
+     "preis_bis": 3199,
+     "nur_ab": false,
+     "motoren": [],
+     "wh": [
+      540
+     ],
+     "tief": null,
+     "s45": false
+    },
+    {
+     "name": "Longtail Hybrid",
+     "kategorie": [
+      "lastenrad"
+     ],
+     "preis_von": 3799,
+     "preis_bis": 4799,
+     "nur_ab": false,
+     "motoren": [
+      "Bosch Cargo Line",
+      "Bosch Performance Line CX"
+     ],
+     "wh": [
+      800
+     ],
+     "tief": null,
+     "s45": false
+    },
+    {
+     "name": "Cargo Hybrid",
+     "kategorie": [
+      "lastenrad"
+     ],
+     "preis_von": 4399,
+     "preis_bis": 4999,
+     "nur_ab": false,
+     "motoren": [
+      "Bosch Cargo Line",
+      "Bosch Performance Line CX"
+     ],
+     "wh": [
+      800
+     ],
+     "tief": null,
+     "s45": false
+    },
+    {
+     "name": "Trike Hybrid (Flatbed, Cargo, Family)",
+     "kategorie": [
+      "lastenrad"
+     ],
+     "preis_von": 5799,
+     "preis_bis": 7999,
+     "nur_ab": true,
+     "motoren": [
+      "Bosch Cargo Line",
+      "Bosch Performance Line CX"
+     ],
+     "wh": [
+      750,
+      1500
+     ],
+     "tief": null,
+     "s45": false
+    }
+   ]
+  },
+  {
+   "key": "rm",
+   "name": "Riese & Müller",
+   "quelle": [
+    "https://www.r-m.de/",
+    "https://www.r-m.de/de/bikes/"
+   ],
+   "familien": [
+    {
+     "name": "Nevo5",
+     "kategorie": [
+      "trekking",
+      "city"
+     ],
+     "preis_von": 4299,
+     "preis_bis": 8399,
+     "nur_ab": false,
+     "motoren": [
+      "Bosch Performance Line",
+      "Bosch Performance Line PX",
+      "Bosch Performance Line CX",
+      "Bosch Performance Line Speed",
+      "Pinion MGU E1.12",
+      "Pinion E1.12S"
+     ],
+     "wh": [
+      540,
+      600,
+      720,
+      800
+     ],
+     "tief": true,
+     "s45": true
+    },
+    {
+     "name": "Charger5 / Charger5 Mixte",
+     "kategorie": [
+      "trekking"
+     ],
+     "preis_von": 4499,
+     "preis_bis": 8499,
+     "nur_ab": false,
+     "motoren": [
+      "Bosch Performance Line",
+      "Bosch Performance Line PX",
+      "Bosch Performance Line CX",
+      "Bosch Performance Line Speed",
+      "Pinion E1.12"
+     ],
+     "wh": [
+      540,
+      1050
+     ],
+     "tief": null,
+     "s45": true
+    },
+    {
+     "name": "Charger4 / Charger4 Mixte",
+     "kategorie": [
+      "trekking"
+     ],
+     "preis_von": 4309,
+     "preis_bis": 4309,
+     "nur_ab": true,
+     "motoren": [
+      "Bosch Smart System"
+     ],
+     "wh": [
+      625,
+      1000
+     ],
+     "tief": null,
+     "s45": null
+    },
+    {
+     "name": "Swing5 / Swing4",
+     "kategorie": [
+      "city"
+     ],
+     "preis_von": 3599,
+     "preis_bis": 3999,
+     "nur_ab": true,
+     "motoren": [
+      "Bosch Performance Line",
+      "Bosch Smart System"
+     ],
+     "wh": [
+      500
+     ],
+     "tief": null,
+     "s45": null
+    },
+    {
+     "name": "Culture / Culture Mixte",
+     "kategorie": [
+      "city"
+     ],
+     "preis_von": 4299,
+     "preis_bis": 4499,
+     "nur_ab": false,
+     "motoren": [
+      "Bosch Performance Line SX"
+     ],
+     "wh": [
+      400,
+      650
+     ],
+     "tief": null,
+     "s45": null
+    },
+    {
+     "name": "UBN (Five, Six, Seven)",
+     "kategorie": [
+      "city"
+     ],
+     "preis_von": 4699,
+     "preis_bis": 5199,
+     "nur_ab": false,
+     "motoren": [
+      "Fazua Ride 60"
+     ],
+     "wh": [
+      480
+     ],
+     "tief": null,
+     "s45": null
+    },
+    {
+     "name": "Homage5",
+     "kategorie": [
+      "suv",
+      "city"
+     ],
+     "preis_von": 7999,
+     "preis_bis": 9599,
+     "nur_ab": false,
+     "motoren": [
+      "Bosch Performance Line CX",
+      "Pinion E1.12",
+      "Pinion E1.12S"
+     ],
+     "wh": [
+      800
+     ],
+     "tief": true,
+     "s45": true
+    },
+    {
+     "name": "Delite5",
+     "kategorie": [
+      "emtb",
+      "suv"
+     ],
+     "preis_von": 7399,
+     "preis_bis": 9599,
+     "nur_ab": false,
+     "motoren": [
+      "Bosch Performance Line CX",
+      "Pinion MGU E1.12",
+      "Pinion E1.12S"
+     ],
+     "wh": [
+      800,
+      1050
+     ],
+     "tief": false,
+     "s45": true
+    },
+    {
+     "name": "Delite4",
+     "kategorie": [
+      "suv"
+     ],
+     "preis_von": 5779,
+     "preis_bis": 5779,
+     "nur_ab": true,
+     "motoren": [
+      "Bosch Smart System"
+     ],
+     "wh": [
+      750,
+      1000
+     ],
+     "tief": false,
+     "s45": null
+    },
+    {
+     "name": "Superdelite5",
+     "kategorie": [
+      "suv"
+     ],
+     "preis_von": 8599,
+     "preis_bis": 10699,
+     "nur_ab": false,
+     "motoren": [
+      "Bosch Performance Line CX",
+      "Bosch Performance Line Speed"
+     ],
+     "wh": [
+      1200
+     ],
+     "tief": false,
+     "s45": true
+    },
+    {
+     "name": "Multicharger3 / Mixte",
+     "kategorie": [
+      "lastenrad",
+      "city"
+     ],
+     "preis_von": 4999,
+     "preis_bis": 4999,
+     "nur_ab": true,
+     "motoren": [
+      "Bosch Cargo Line"
+     ],
+     "wh": [
+      625,
+      1000
+     ],
+     "tief": null,
+     "s45": null
+    },
+    {
+     "name": "Multitinker2",
+     "kategorie": [
+      "lastenrad"
+     ],
+     "preis_von": 5499,
+     "preis_bis": 6849,
+     "nur_ab": false,
+     "motoren": [
+      "Bosch Performance Line PX",
+      "Bosch Cargo Line"
+     ],
+     "wh": [
+      625
+     ],
+     "tief": null,
+     "s45": null
+    },
+    {
+     "name": "Carrie2",
+     "kategorie": [
+      "lastenrad",
+      "city"
+     ],
+     "preis_von": 6399,
+     "preis_bis": 7599,
+     "nur_ab": false,
+     "motoren": [
+      "Bosch Performance Line PX",
+      "Bosch Performance Line Speed"
+     ],
+     "wh": [
+      545,
+      800
+     ],
+     "tief": null,
+     "s45": true
+    },
+    {
+     "name": "Load5 (60, 75)",
+     "kategorie": [
+      "lastenrad"
+     ],
+     "preis_von": 5999,
+     "preis_bis": 10799,
+     "nur_ab": false,
+     "motoren": [
+      "Bosch Performance Line PX",
+      "Bosch Cargo Line",
+      "Bosch Performance Line Speed",
+      "Pinion MGU E1.12",
+      "Pinion E1.12S"
+     ],
+     "wh": [
+      540,
+      1600
+     ],
+     "tief": false,
+     "s45": true
+    },
+    {
+     "name": "Packster2 (70, 70 CT)",
+     "kategorie": [
+      "lastenrad"
+     ],
+     "preis_von": 6699,
+     "preis_bis": 7999,
+     "nur_ab": false,
+     "motoren": [
+      "Bosch Cargo Line"
+     ],
+     "wh": [
+      625,
+      1500
+     ],
+     "tief": null,
+     "s45": null
+    },
+    {
+     "name": "Transporter2 (65, 85)",
+     "kategorie": [
+      "lastenrad"
+     ],
+     "preis_von": 5499,
+     "preis_bis": 5699,
+     "nur_ab": true,
+     "motoren": [
+      "Bosch Smart System"
+     ],
+     "wh": [
+      545,
+      1450
+     ],
+     "tief": null,
+     "s45": null
+    }
+   ]
+  },
+  {
+   "key": "kalkhoff",
+   "name": "Kalkhoff",
+   "quelle": [
+    "https://www.kalkhoff-bikes.com/de_de/",
+    "https://www.kalkhoff-bikes.com/de_de/e-bikes",
+    "https://www.kalkhoff-bikes.com/de_de/e-bikes/city"
+   ],
+   "familien": [
+    {
+     "name": "Image",
+     "kategorie": [
+      "city"
+     ],
+     "preis_von": 2399,
+     "preis_bis": 5599,
+     "nur_ab": false,
+     "motoren": [
+      "Bosch Hub Line",
+      "Bosch Active Line Plus",
+      "Bosch Performance Line",
+      "Bosch Performance Line SX",
+      "Bosch Performance Line PX"
+     ],
+     "wh": [
+      360,
+      400,
+      540,
+      600,
+      800
+     ],
+     "tief": true,
+     "s45": false
+    },
+    {
+     "name": "Endeavour",
+     "kategorie": [
+      "trekking"
+     ],
+     "preis_von": 2399,
+     "preis_bis": 4899,
+     "nur_ab": false,
+     "motoren": [
+      "Bosch Hub Line",
+      "Bosch Performance Line",
+      "Bosch Performance Line SX",
+      "Bosch Performance Line PX",
+      "Bosch Performance Line CX"
+     ],
+     "wh": [
+      360,
+      400,
+      540,
+      600,
+      800
+     ],
+     "tief": true,
+     "s45": false
+    },
+    {
+     "name": "Entice",
+     "kategorie": [
+      "suv"
+     ],
+     "preis_von": 3299,
+     "preis_bis": 6399,
+     "nur_ab": false,
+     "motoren": [
+      "Bosch Performance Line SX",
+      "Bosch Performance Line CX"
+     ],
+     "wh": [
+      400,
+      540,
+      600,
+      720,
+      800
+     ],
+     "tief": true,
+     "s45": false
+    }
+   ]
+  }
+ ],
+ "bosch": [
+  {
+   "name": "Hub Line",
+   "code": "BDU306Y",
+   "nm": 45,
+   "unterstuetzung": 0,
+   "kmh": 25,
+   "gewicht": 2.3
+  },
+  {
+   "name": "Active Line",
+   "code": "BDU332Y",
+   "nm": 40,
+   "unterstuetzung": 340,
+   "kmh": 25,
+   "gewicht": 2.9
+  },
+  {
+   "name": "Active Line Plus",
+   "code": "BDU344Y",
+   "nm": 60,
+   "unterstuetzung": 340,
+   "kmh": 25,
+   "gewicht": 2.7
+  },
+  {
+   "name": "Active Line Plus",
+   "code": "BDU334Y",
+   "nm": 50,
+   "unterstuetzung": 340,
+   "kmh": 25,
+   "gewicht": 3.2
+  },
+  {
+   "name": "Performance Line",
+   "code": "BDU346Y",
+   "nm": 75,
+   "unterstuetzung": 340,
+   "kmh": 25,
+   "gewicht": 2.8
+  },
+  {
+   "name": "Performance Line",
+   "code": "BDU336Y",
+   "nm": 75,
+   "unterstuetzung": 340,
+   "kmh": 25,
+   "gewicht": 3.2
+  },
+  {
+   "name": "Performance Line PX",
+   "code": "BDU347Y",
+   "nm": 90,
+   "unterstuetzung": 600,
+   "kmh": 25,
+   "gewicht": 2.9
+  },
+  {
+   "name": "Performance Line SX",
+   "code": "BDU314Y",
+   "nm": 60,
+   "unterstuetzung": 400,
+   "kmh": 25,
+   "gewicht": 2.0
+  },
+  {
+   "name": "Performance Line CX",
+   "code": "BDU384Y",
+   "nm": 120,
+   "unterstuetzung": 600,
+   "kmh": 25,
+   "gewicht": 2.8
+  },
+  {
+   "name": "Performance Line CX",
+   "code": "BDU374Y",
+   "nm": 85,
+   "unterstuetzung": 600,
+   "kmh": 25,
+   "gewicht": 2.9
+  },
+  {
+   "name": "Performance Line CX-R",
+   "code": "BDU386Y",
+   "nm": 120,
+   "unterstuetzung": 600,
+   "kmh": 25,
+   "gewicht": 2.7
+  },
+  {
+   "name": "Performance Line CX Race Limited Edition",
+   "code": "BDU376Y",
+   "nm": 85,
+   "unterstuetzung": 600,
+   "kmh": 25,
+   "gewicht": 2.7
+  },
+  {
+   "name": "Performance Line Speed",
+   "code": "BDU388Y",
+   "nm": 100,
+   "unterstuetzung": 400,
+   "kmh": 45,
+   "gewicht": 2.8
+  },
+  {
+   "name": "Performance Line Speed",
+   "code": "BDU378Y",
+   "nm": 85,
+   "unterstuetzung": 340,
+   "kmh": 45,
+   "gewicht": 2.9
+  },
+  {
+   "name": "Cargo Line",
+   "code": "BDU384Y",
+   "nm": 120,
+   "unterstuetzung": 600,
+   "kmh": 25,
+   "gewicht": 2.8
+  },
+  {
+   "name": "Cargo Line",
+   "code": "BDU374Y",
+   "nm": 85,
+   "unterstuetzung": 600,
+   "kmh": 25,
+   "gewicht": 2.9
+  }
+ ],
+ "sources": {
+  "marke_gazelle": {
+   "url": "https://www.gazelle.de/fahrraeder/ebikes",
+   "label": {
+    "de": "Gazelle: E-Bike-Modelle und Preise auf der deutschen Website",
+    "en": "Gazelle: e-bike models and prices on the German website"
+   },
+   "retrieved": "2026-12-12"
+  },
+  "marke_haibike": {
+   "url": "https://www.haibike.com/de-de/collections/e-bikes?page=2",
+   "label": {
+    "de": "Haibike: E-Bike-Modelle und Preise auf der deutschen Website",
+    "en": "Haibike: e-bike models and prices on the German website"
+   },
+   "retrieved": "2026-12-12"
+  },
+  "marke_cube": {
+   "url": "https://www.cube.eu/de-de/e-bikes/trekking/tour/kathmandu-hybrid?order=price-asc|price-desc",
+   "label": {
+    "de": "Cube: E-Bike-Modelle und Preise auf der deutschen Website",
+    "en": "Cube: e-bike models and prices on the German website"
+   },
+   "retrieved": "2026-12-12"
+  },
+  "marke_rm": {
+   "url": "https://www.r-m.de/de/bikes/",
+   "label": {
+    "de": "Riese & Müller: E-Bike-Modelle und Preise auf der deutschen Website",
+    "en": "Riese & Müller: e-bike models and prices on the German website"
+   },
+   "retrieved": "2026-12-12"
+  },
+  "marke_kalkhoff": {
+   "url": "https://www.kalkhoff-bikes.com/de_de/e-bikes",
+   "label": {
+    "de": "Kalkhoff: E-Bike-Modelle und Preise auf der deutschen Website",
+    "en": "Kalkhoff: e-bike models and prices on the German website"
+   },
+   "retrieved": "2026-12-12"
+  },
+  "bosch_drive_units": {
+   "url": "https://www.bosch-ebike.com/de/produkte/drive-unit",
+   "label": {
+    "de": "Bosch eBike Systems: Antriebe im Vergleich",
+    "en": "Bosch eBike Systems: drive units compared"
+   },
+   "retrieved": "2026-12-12"
+  },
+  "bosch_akkus": {
+   "url": "https://www.bosch-ebike.com/de/produkte/akkus",
+   "label": {
+    "de": "Bosch eBike Systems: Akkus",
+    "en": "Bosch eBike Systems: batteries"
+   },
+   "retrieved": "2026-12-12"
+  }
+ },
+ "bosch_powertube_wh": [
+  360,
+  500,
+  540,
+  600,
+  625,
+  720,
+  750,
+  800
+ ]
+}

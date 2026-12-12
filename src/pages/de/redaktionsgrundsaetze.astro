@@ -1,0 +1,22 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import { AUTHOR_NAME, CONTACT_EMAIL } from '../../data/site-config';
+import { route } from '../../i18n/routes';
+const lang = 'de';
+---
+<PageLayout title="Redaktionsgrundsätze – E-Bike Rechnen: Quellen, Fotos, Korrekturen" description="Woher Steuerregeln, Modellwerte und Fotos auf E-Bike Rechnen stammen, wie oft wir sie prüfen, wie wir mit Herstellern und Leasinganbietern umgehen und was bei Fehlern geschieht." lang={lang} noindex={true} breadcrumbs={[{ label: 'Redaktionsgrundsätze' }]} showAuthor={false} hero={{ h1: 'Redaktionsgrundsätze und Korrekturen', intro: 'Woher unsere Zahlen kommen und was wir tun, wenn eine falsch ist.' }}>
+  <div class="prose prose-slate max-w-none">
+    <h2>Verantwortung</h2><p>{AUTHOR_NAME} steht für jede Zahl und jede Regel auf dieser Website ein. Eine Angabe, die nicht zu ihrer Quelle passt, melden Sie an <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
+    <h2>Drei Arten von Quellen</h2>
+    <ul>
+      <li><strong>Recht und Steuer</strong>: Gesetze auf gesetze-im-internet.de, die Erlasse der Länder zur Fahrradüberlassung, Bundesregierung, Bundesgesundheitsministerium und Rentenversicherung für Beitragssätze und Grenzen. Die Lohnsteuer gleichen wir mit dem Rechner des Bundesfinanzministeriums ab.</li>
+      <li><strong>Modelle</strong>: Preise und technische Daten nur von der deutschen Website des Herstellers, mit Lesedatum. Händlerpreise und Testberichte übernehmen wir nicht.</li>
+      <li><strong>Fotos</strong>: nur unter freier Lizenz von Wikimedia Commons, mit Urheber, Lizenz und Link unter jedem Bild. Wir zeigen ein Modell nur, wenn das Foto genau dieses Modell in der aktuellen Generation zeigt.</li>
+    </ul>
+    <h2>Unabhängigkeit</h2><p>Kein Hersteller, Händler oder Leasinganbieter bezahlt für einen Platz auf dieser Website, und wir verwenden keine Partnerlinks. Wir nennen Anbieter nur, wo sie für die Erklärung nötig sind, und vergeben keine Testsiege.</p>
+    <h2>Aktualisierung</h2><p>Steuer- und Sozialwerte prüfen wir zu jedem Jahreswechsel und wenn ein Gesetz sich ändert, Modellpreise und Förderprogramme mindestens alle drei Monate. Das Lesedatum steht auf jeder Seite und unter jeder Quelle.</p>
+    <h2>Umgang mit Fehlern</h2>
+    <ol><li>Prüfung an der Quelle.</li><li>Korrektur in der Parameterdatei und ein Test, der den Fall festhält.</li><li>Neues Datum auf den betroffenen Seiten.</li></ol>
+    <p>Mehr zur Rechnung steht in der <a href={route('method', lang)}>Methodik</a>.</p>
+  </div>
+</PageLayout>

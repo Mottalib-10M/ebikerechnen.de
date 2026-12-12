@@ -1,0 +1,51 @@
+{
+  "_lisezmoi": "Lohnsteuer, Sozialversicherung und Dienstrad-Bewertung 2026. Jede Zahl gelesen am 2026-12-12 auf der genannten amtlichen Seite.",
+  "steuer": {
+    "tarif_2026": { "gfb": 12348, "z1_bis": 17799, "z1_a": 914.51, "z1_b": 1400, "z2_bis": 69878, "z2_a": 173.10, "z2_b": 2397, "z2_c": 1034.87, "z3_bis": 277825, "z3_satz": 0.42, "z3_abzug": 11135.63, "z4_satz": 0.45, "z4_abzug": 19470.38 },
+    "arbeitnehmer_pauschbetrag": 1230,
+    "sonderausgaben_pauschbetrag": 36,
+    "entlastungsbetrag_alleinerziehend": 4260,
+    "soli_freigrenze_einzel": 20350,
+    "soli_freigrenze_zusammen": 40700,
+    "soli_satz": 5.5,
+    "soli_milderung": 11.9,
+    "kirchensteuer_by_bw": 8,
+    "kirchensteuer_sonst": 9
+  },
+  "sv": {
+    "bbg_kv_monat": 5812.50,
+    "bbg_rv_monat": 8450,
+    "rv_satz": 18.6,
+    "av_satz": 2.6,
+    "kv_satz": 14.6,
+    "kv_zusatz_durchschnitt": 2.9,
+    "pv_satz": 3.6,
+    "pv_zuschlag_kinderlos": 0.6,
+    "pv_abschlag_je_kind": 0.25,
+    "pv_an_sachsen": 2.3
+  },
+  "dienstrad": {
+    "anteil_upe": 0.25,
+    "abrundung": 100,
+    "prozent_monat": 1,
+    "erstmals_ueberlassen_bis": "2030-12-31",
+    "steuerfrei_3_37_letztmals": 2030,
+    "laufzeit_monate": 36
+  },
+  "sources": {
+    "erlass_fahrrad_2020": { "url": "https://www.lfst.bayern.de/fileadmin/RESSOURCEN/INFORMATIONEN/Steuerinfos/Weitere_Themen/Elektromobilitaet/2020-01-09-gleich-lautende-erlasse-steuerliche-behandlung-der-ueberlassung-von-elektro-fahrraedern.pdf", "label": { "de": "Gleich lautende Erlasse der obersten Finanzbehörden der Länder vom 9. Januar 2020: Überlassung von (Elektro-)Fahrrädern", "en": "Identical decrees of the state tax authorities of 9 January 2020 on the provision of (electric) bicycles" }, "published": "2020-01-09" },
+    "estg_3": { "url": "https://www.gesetze-im-internet.de/estg/__3.html", "label": { "de": "§ 3 Nr. 37 EStG: steuerfreie Überlassung eines betrieblichen Fahrrads", "en": "Section 3 no. 37 Income Tax Act: tax-free provision of a company bicycle" } },
+    "estg_52": { "url": "https://www.gesetze-im-internet.de/estg/__52.html", "label": { "de": "§ 52 Abs. 4 Satz 12 und Abs. 12 EStG: Anwendung bis 2030", "en": "Section 52 Income Tax Act: application until 2030" } },
+    "estg_6": { "url": "https://www.gesetze-im-internet.de/estg/__6.html", "label": { "de": "§ 6 Abs. 1 Nr. 4 EStG: 1-%-Regel und Viertelung für Elektrofahrzeuge, betriebliche Fahrräder", "en": "Section 6(1) no. 4 Income Tax Act: 1 % rule, quarter rate for electric vehicles, company bicycles" } },
+    "estg_32a": { "url": "https://www.gesetze-im-internet.de/estg/__32a.html", "label": { "de": "§ 32a EStG: Einkommensteuertarif ab dem Veranlagungszeitraum 2026", "en": "Section 32a Income Tax Act: income tax schedule from 2026" } },
+    "estg_9a": { "url": "https://www.gesetze-im-internet.de/estg/__9a.html", "label": { "de": "§ 9a EStG: Arbeitnehmer-Pauschbetrag", "en": "Section 9a Income Tax Act: employee lump sum" } },
+    "estg_10c": { "url": "https://www.gesetze-im-internet.de/estg/__10c.html", "label": { "de": "§ 10c EStG: Sonderausgaben-Pauschbetrag", "en": "Section 10c Income Tax Act: special expenses lump sum" } },
+    "estg_24b": { "url": "https://www.gesetze-im-internet.de/estg/__24b.html", "label": { "de": "§ 24b EStG: Entlastungsbetrag für Alleinerziehende", "en": "Section 24b Income Tax Act: single-parent relief" } },
+    "solzg_3": { "url": "https://www.gesetze-im-internet.de/solzg_1995/__3.html", "label": { "de": "§ 3 SolZG: Freigrenze des Solidaritätszuschlags", "en": "Section 3 Solidarity Surcharge Act: exemption threshold" } },
+    "bbg_2026": { "url": "https://www.bundesregierung.de/breg-de/aktuelles/beitragsgemessungsgrenzen-2386514", "label": { "de": "Bundesregierung: Rechengrößen in der Sozialversicherung 2026", "en": "Federal Government: social security reference values 2026" }, "published": "2026-04-29" },
+    "bmg_beitraege": { "url": "https://www.bundesgesundheitsministerium.de/beitraege", "label": { "de": "Bundesgesundheitsministerium: Beiträge zur Krankenversicherung, durchschnittlicher Zusatzbeitrag 2026", "en": "Federal Ministry of Health: health insurance contributions, average additional rate 2026" } },
+    "bmg_pflege": { "url": "https://www.bundesgesundheitsministerium.de/service/begriffe-von-a-z/k/kinderlosenzuschlag", "label": { "de": "Bundesgesundheitsministerium: Beitragssatz der Pflegeversicherung und Kinderlosenzuschlag", "en": "Federal Ministry of Health: long-term care contribution rate and surcharge for the childless" } },
+    "drv_werte": { "url": "https://www.deutsche-rentenversicherung.de/DRV/DE/Experten/Zahlen-und-Fakten/Werte-der-Rentenversicherung/werte-der-rentenversicherung_node.html", "label": { "de": "Deutsche Rentenversicherung: Werte der Rentenversicherung (Beitragssätze)", "en": "German Pension Insurance: pension insurance values (contribution rates)" } },
+    "sgb3_341": { "url": "https://www.gesetze-im-internet.de/sgb_3/__341.html", "label": { "de": "§ 341 SGB III: Beitragssatz zur Arbeitsförderung", "en": "Section 341 Social Code III: unemployment insurance rate" } }
+  }
+}

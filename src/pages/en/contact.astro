@@ -1,0 +1,21 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import LegalIdentity from '../../components/LegalIdentity.astro';
+import { AUTHOR_NAME, CONTACT_EMAIL } from '../../data/site-config';
+import { route } from '../../i18n/routes';
+const lang = 'en';
+---
+<PageLayout title="Contact – E-Bike Rechnen: report an error or a new data sheet" description="Write to the publisher of E-Bike Rechnen: report a calculation error, a changed manufacturer price or a grant scheme, or embed the company bike calculator on your site." lang={lang} noindex={true} breadcrumbs={[{ label: 'Contact' }]} showAuthor={false} hero={{ h1: 'Contact', intro: 'One address, read every week.' }}>
+  <div class="prose prose-slate max-w-none">
+    <p>Write to <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. We are neither a dealer nor a leasing company: we cannot sell you a bike, broker a contract or contact your employer.</p>
+    <h2>Reporting an error</h2>
+    <p>Has a manufacturer changed a price or specification, has a grant scheme started or ended, or does a result differ from your payslip? Send the link to the source or the calculator’s share link. Please do not send a payslip with your name: we only need the amounts. How we correct is set out in the <a href={route('editorial', lang)}>editorial policy</a>.</p>
+    <h2>What we cannot do</h2>
+    <p>We give no individual tax or legal advice. Your HR department handles your payslip, the provider your lease, and a tax adviser or wage tax help association your income tax return.</p>
+    <h2>Embedding the company bike calculator</h2>
+    <p>HR departments, works councils, bike shops and cycling groups can embed the calculator free as an iframe, see <a href={route('widget', lang)}>embed the company bike calculator</a>.</p>
+    <h2>Publisher</h2>
+    <LegalIdentity lang={lang} />
+    <p>{AUTHOR_NAME} is responsible for the content of E-Bike Rechnen; full details are in the <a href={route('terms', lang)}>legal notice</a>.</p>
+  </div>
+</PageLayout>

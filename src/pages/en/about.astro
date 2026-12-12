@@ -1,0 +1,28 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import { AUTHOR_NAME, CONTACT_EMAIL, AUTHOR_ROLE } from '../../data/site-config';
+import { route } from '../../i18n/routes';
+import { personSchema, organizationSchema, breadcrumbSchema, profilePageSchema } from '../../lib/seo';
+import { displayDate } from '../../lib/format';
+import { P } from '../../lib/engine/params';
+const lang = 'en';
+const lu = displayDate(P.retrieved_at, 'en-GB');
+---
+<PageLayout title="E-Bike Rechnen: publisher, sources and our principles" description="Who publishes E-Bike Rechnen, where its tax rules, contribution rates, model data and photos come from, how the site is funded and what it does not do." lang={lang} jsonLd={[personSchema(lang), organizationSchema(lang), profilePageSchema({ path: route('about', lang), lang }), breadcrumbSchema([{ name: 'Home', path: route('home', lang) }, { name: 'About', path: route('about', lang) }])]} breadcrumbs={[{ label: 'About' }]} hero={{ h1: 'About E-Bike Rechnen', intro: 'E-bike calculators for Germany with nothing to sell: what a company bike costs net, what a bike can carry, what the law allows.' }}>
+  <div class="prose prose-slate max-w-none">
+    <div class="not-prose mb-6"><p class="text-lg font-semibold text-navy-900">{AUTHOR_NAME}</p><p class="text-navy-700">{AUTHOR_ROLE[lang]}</p></div>
+    <p>E-Bike Rechnen (German for “working out e-bikes”) is published by {AUTHOR_NAME}. It answers the money and rules questions that come before buying an e-bike in Germany: what a company bike really costs, which model carries you and your luggage, whether you may ride an S-Pedelec, and whether a cargo bike qualifies for a grant.</p>
+    <h2>Why this website</h2>
+    <p>Search for a company bike calculator and you land almost only on leasing providers. Their calculators show a saving but often leave out the buy-out price and the smaller pension, and lead to a sign-up. We work the same question through to the end under the law and the tax decrees, with nothing to sell, and add models with the manufacturers’ data.</p>
+    <h2>Where the figures come from</h2>
+    <p>Wage tax, solidarity surcharge and the pension and health allowance follow the {P.year} Income Tax Act; contribution rates and ceilings come from the Federal Government, the Federal Ministry of Health and the pension insurance; the company bike valuation from the identical state decrees of 9 January 2020. We checked our wage tax against the Federal Ministry of Finance calculator. Model figures come from the manufacturers’ websites, photos from Wikimedia Commons under free licences. Last checked: {lu}. The <a href={route('method', lang)}>method page</a> lists every source.</p>
+    <h2>What we are not</h2>
+    <p>{AUTHOR_NAME} is not a bike shop, a manufacturer, a leasing company or an authority. We recommend no provider and have no agreement with any.</p>
+    <h2>Funding and data</h2>
+    <p>The site is free and needs no account. It asks for no contact details and passes nothing on. The calculators run in your browser; what you type never leaves your device. If advertising ever appears, it will never sit above a calculator.</p>
+    <h2>In German too</h2>
+    <p>Every page exists in German, the language of payslips and lease contracts, and in English for people working in Germany whose employer offers a company bike.</p>
+    <h2>Write to us</h2>
+    <p>A price has changed, a grant scheme is new: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. See also the <a href={route('editorial', lang)}>editorial policy</a> and the <a href={route('terms', lang)}>legal notice</a>.</p>
+  </div>
+</PageLayout>

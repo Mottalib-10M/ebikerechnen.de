@@ -1,0 +1,535 @@
+{
+ "modelle": [
+  {
+   "id": "urban-arrow-family",
+   "marke": "Urban Arrow",
+   "name": "Urban Arrow Family",
+   "jahr": "aktuelles Modell",
+   "kategorie": [
+    "lastenrad"
+   ],
+   "seite": "urban-arrow-family",
+   "preis_ab": 4999,
+   "preis_bis": 4999,
+   "motor": "Bosch Performance Line (Smart System)",
+   "nm": 75,
+   "kmh": 25,
+   "wh": [
+    400
+   ],
+   "gewicht": 50,
+   "gewicht_info": {
+    "de": "Eigengewicht laut Hersteller-FAQ",
+    "en": "unladen weight per the manufacturer FAQ"
+   },
+   "zgg": 250,
+   "tiefeinsteiger": true,
+   "groessen": [],
+   "antrieb": {
+    "de": "Enviolo Heavy Duty, stufenlose Nabe, Kette",
+    "en": "Enviolo Heavy Duty stepless hub, chain"
+   },
+   "extra": {
+    "de": "Box für bis zu 3 Kinder, Fahrer bis 125 kg",
+    "en": "box for up to 3 children, rider up to 125 kg"
+   },
+   "quelle": "https://urbanarrow.com/de/family-fahrrader/family",
+   "gelesen": "2026-12-12",
+   "foto": {
+    "datei": "/images/modelle/urban-arrow-family.webp",
+    "breite": 1000,
+    "hoehe": 750,
+    "alt": {
+     "de": "Urban Arrow Family Lastenrad mit Kindersitz in der Box, Messestand",
+     "en": "Urban Arrow Family cargo bike with a child seat in the box, trade fair stand"
+    },
+    "autor": "Matti Blume",
+    "lizenz": "CC BY-SA 4.0",
+    "lizenzUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "seite": "https://commons.wikimedia.org/wiki/File:Urban_Arrow,_Cyclingworld_Europe_2025,_Meerbusch_%28P1045016%29.jpg",
+    "aufgenommen": "2025-03-28"
+   }
+  },
+  {
+   "id": "tern-gsd",
+   "marke": "Tern",
+   "name": "Tern GSD (3. Generation)",
+   "jahr": "3. Generation",
+   "kategorie": [
+    "lastenrad"
+   ],
+   "seite": "tern-gsd",
+   "preis_ab": 5399,
+   "preis_bis": 8999,
+   "motor": "Bosch Cargo Line",
+   "nm": 85,
+   "kmh": 25,
+   "wh": [
+    500,
+    545,
+    800
+   ],
+   "gewicht": 34.64,
+   "gewicht_info": {
+    "de": "GSD P10, laut Tern ohne Gepäckträger und Schutzbleche möglich",
+    "en": "GSD P10; per Tern may exclude rack and mudguards"
+   },
+   "zgg": 210,
+   "tiefeinsteiger": true,
+   "groessen": [
+    {
+     "name": "One Size",
+     "von": 150,
+     "bis": 200
+    }
+   ],
+   "antrieb": {
+    "de": "je nach Variante 10-Gang-Kettenschaltung, Enviolo oder Rohloff E14",
+    "en": "10-speed derailleur, Enviolo or Rohloff E14 depending on version"
+   },
+   "extra": {
+    "de": "Gepäckträger bis 100 kg, 2 Kinder, Fahrer bis 130 kg",
+    "en": "rear rack up to 100 kg, 2 children, rider up to 130 kg"
+   },
+   "quelle": "https://www.ternbicycles.com/de/bikes/473/gsd",
+   "gelesen": "2026-12-12",
+   "foto": {
+    "datei": "/images/modelle/tern-gsd.webp",
+    "breite": 744,
+    "hoehe": 466,
+    "alt": {
+     "de": "Tern GSD S10 der dritten Generation in Türkis auf der Eurobike 2025",
+     "en": "Third-generation Tern GSD S10 in turquoise at Eurobike 2025"
+    },
+    "autor": "TaipeiCyclist",
+    "lizenz": "CC BY 4.0",
+    "lizenzUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "seite": "https://commons.wikimedia.org/wiki/File:GSD_S10_at_Eurobike_2025.png",
+    "aufgenommen": "2025-07-15"
+   }
+  },
+  {
+   "id": "tern-orox",
+   "marke": "Tern",
+   "name": "Tern Orox",
+   "jahr": "1. Generation",
+   "kategorie": [
+    "trekking",
+    "lastenrad"
+   ],
+   "seite": "tern-orox",
+   "preis_ab": 6399,
+   "preis_bis": 8499,
+   "motor": "Bosch Performance Line CX",
+   "nm": 85,
+   "kmh": 25,
+   "wh": [
+    800
+   ],
+   "gewicht": 34.4,
+   "gewicht_info": {
+    "de": "Orox S12, Größe M",
+    "en": "Orox S12, size M"
+   },
+   "zgg": 210,
+   "tiefeinsteiger": false,
+   "groessen": [
+    {
+     "name": "M",
+     "von": 155,
+     "bis": 185
+    },
+    {
+     "name": "L",
+     "von": 165,
+     "bis": 195
+    }
+   ],
+   "antrieb": {
+    "de": "Shimano 1x12 oder Rohloff 14-Gang-Nabe",
+    "en": "Shimano 1x12 or Rohloff 14-speed hub"
+   },
+   "extra": {
+    "de": "Zulässiges Gesamtgewicht 180 kg im Gelände, zweiter Akku bis 1600 Wh möglich",
+    "en": "180 kg permissible total weight off-road, second battery up to 1,600 Wh"
+   },
+   "quelle": "https://www.ternbicycles.com/de/bikes/471/orox-s12-29",
+   "gelesen": "2026-12-12",
+   "foto": {
+    "datei": "/images/modelle/tern-orox.webp",
+    "breite": 1000,
+    "hoehe": 750,
+    "alt": {
+     "de": "Tern Orox mit Packtaschen auf der Eurobike 2025",
+     "en": "Tern Orox with panniers at Eurobike 2025"
+    },
+    "autor": "Matti Blume",
+    "lizenz": "CC BY-SA 4.0",
+    "lizenzUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "seite": "https://commons.wikimedia.org/wiki/File:Tern_Orox,_Eurobike_2025,_Frankfurt_am_Main_%28P1048254%29.jpg",
+    "aufgenommen": "2025-06-28"
+   }
+  },
+  {
+   "id": "kalkhoff-entice-3",
+   "marke": "Kalkhoff",
+   "name": "Kalkhoff Entice 3",
+   "jahr": "aktuelle Serie",
+   "kategorie": [
+    "trekking",
+    "suv"
+   ],
+   "seite": "kalkhoff-entice-3",
+   "preis_ab": 3299,
+   "preis_bis": 4299,
+   "motor": "Bosch Performance Line CX (Smart System)",
+   "nm": 120,
+   "kmh": 25,
+   "wh": [
+    540,
+    600
+   ],
+   "gewicht": 27.2,
+   "gewicht_info": {
+    "de": "Entice 3 Season, Diamant-Rahmen M, 540 Wh",
+    "en": "Entice 3 Season, diamond frame M, 540 Wh"
+   },
+   "zgg": 150,
+   "tiefeinsteiger": true,
+   "groessen": [
+    {
+     "name": "M",
+     "von": 160,
+     "bis": 186
+    },
+    {
+     "name": "L",
+     "von": 174,
+     "bis": 191
+    }
+   ],
+   "antrieb": {
+    "de": "Shimano Cues 9-Gang, Belt-Version mit Nexus-Nabe",
+    "en": "Shimano Cues 9-speed, belt version with Nexus hub"
+   },
+   "extra": {
+    "de": "Federgabel 100 mm, Gepäckträger 27 kg; Belt-Version 100 Nm",
+    "en": "100 mm suspension fork, 27 kg rack; belt version 100 Nm"
+   },
+   "quelle": "https://www.kalkhoff-bikes.com/de_de/entice-3-season",
+   "gelesen": "2026-12-12",
+   "foto": {
+    "datei": "/images/modelle/kalkhoff-entice-3.webp",
+    "breite": 1000,
+    "hoehe": 667,
+    "alt": {
+     "de": "Kalkhoff Entice 3 in Dunkelblau auf einem Weg in den Dünen",
+     "en": "Kalkhoff Entice 3 in dark blue on a path in the dunes"
+    },
+    "autor": "Lucia2025",
+    "lizenz": "CC BY-SA 4.0",
+    "lizenzUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "seite": "https://commons.wikimedia.org/wiki/File:Kalkhoff_E-Bike_Entice_3.jpg",
+    "aufgenommen": "2025-07-11"
+   }
+  },
+  {
+   "id": "specialized-turbo-levo-4",
+   "marke": "Specialized",
+   "name": "Specialized Turbo Levo 4",
+   "jahr": "4. Generation",
+   "kategorie": [
+    "emtb"
+   ],
+   "seite": "specialized-turbo-levo-4",
+   "preis_ab": 5499,
+   "preis_bis": 13999,
+   "motor": "Specialized 3.1",
+   "nm": 105,
+   "kmh": 25,
+   "wh": [
+    840,
+    900
+   ],
+   "gewicht": 24.54,
+   "gewicht_info": {
+    "de": "Turbo Levo 4 Comp; Alloy 26,08 kg",
+    "en": "Turbo Levo 4 Comp; Alloy 26.08 kg"
+   },
+   "zgg": 0,
+   "tiefeinsteiger": false,
+   "groessen": [],
+   "antrieb": {
+    "de": "SRAM Eagle 12-Gang",
+    "en": "SRAM Eagle 12-speed"
+   },
+   "extra": {
+    "de": "150 mm Federweg hinten, 29/27,5 Zoll gemischt; S-Works mit 111 Nm",
+    "en": "150 mm rear travel, mixed 29/27.5 inch wheels; S-Works with 111 Nm"
+   },
+   "quelle": "https://www.specialized.com/de/de/turbo-levo-4-comp/p/4263410",
+   "gelesen": "2026-12-12",
+   "foto": {
+    "datei": "/images/modelle/specialized-turbo-levo-4.webp",
+    "breite": 1000,
+    "hoehe": 750,
+    "alt": {
+     "de": "S-Works Turbo Levo 4 vollgefedertes E-MTB auf der VELO Berlin 2025",
+     "en": "S-Works Turbo Levo 4 full-suspension e-MTB at VELO Berlin 2025"
+    },
+    "autor": "Matti Blume",
+    "lizenz": "CC BY-SA 4.0",
+    "lizenzUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "seite": "https://commons.wikimedia.org/wiki/File:S-Works_Turbo_Levo_4,_VELO_2025,_Berlin_%28P1047023%29.jpg",
+    "aufgenommen": "2025-05-10"
+   }
+  },
+  {
+   "id": "specialized-turbo-tero",
+   "marke": "Specialized",
+   "name": "Specialized Turbo Tero",
+   "jahr": "aktuelle Serie",
+   "kategorie": [
+    "suv",
+    "trekking",
+    "city"
+   ],
+   "seite": "specialized-turbo-tero",
+   "preis_ab": 2799,
+   "preis_bis": 4499,
+   "motor": "Specialized 2.0E / 2.0 / 2.2",
+   "nm": 90,
+   "kmh": 25,
+   "wh": [
+    530,
+    710
+   ],
+   "gewicht": 25.6,
+   "gewicht_info": {
+    "de": "Turbo Tero 4.0 EQ",
+    "en": "Turbo Tero 4.0 EQ"
+   },
+   "zgg": 0,
+   "tiefeinsteiger": true,
+   "groessen": [],
+   "antrieb": {
+    "de": "9- oder 12-Gang-Kettenschaltung",
+    "en": "9- or 12-speed derailleur"
+   },
+   "extra": {
+    "de": "Federgabel 110 mm, Drehmoment je Version 50 bis 90 Nm",
+    "en": "110 mm suspension fork, torque 50 to 90 Nm depending on version"
+   },
+   "quelle": "https://www.specialized.com/de/de/turbo-tero-40-eq/p/4222099",
+   "gelesen": "2026-12-12",
+   "foto": {
+    "datei": "/images/modelle/specialized-turbo-tero.webp",
+    "breite": 1000,
+    "hoehe": 750,
+    "alt": {
+     "de": "Specialized Turbo Tero in Dunkelrot vor einer Mooswand",
+     "en": "Specialized Turbo Tero in dark red in front of a moss wall"
+    },
+    "autor": "Matti Blume",
+    "lizenz": "CC BY-SA 4.0",
+    "lizenzUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "seite": "https://commons.wikimedia.org/wiki/File:Specialized_Turbo_Tero,_Cycling_World_Europe_2025,_Meerbusch_%28P1045273%29.jpg",
+    "aufgenommen": "2025-03-29"
+   }
+  },
+  {
+   "id": "stromer-st5",
+   "marke": "Stromer",
+   "name": "Stromer ST5",
+   "jahr": "aktuelles Modell",
+   "kategorie": [
+    "spedelec"
+   ],
+   "seite": "stromer-st5",
+   "preis_ab": 11990,
+   "preis_bis": 11990,
+   "motor": "Stromer SYNO Sport, Hinterradnabe",
+   "nm": 48,
+   "kmh": 45,
+   "wh": [
+    983
+   ],
+   "gewicht": 0,
+   "gewicht_info": {
+    "de": "vom Hersteller nicht angegeben",
+    "en": "not stated by the manufacturer"
+   },
+   "zgg": 0,
+   "tiefeinsteiger": false,
+   "groessen": [],
+   "antrieb": {
+    "de": "Pinion C1.9 XR 9-Gang-Getriebe, Riemen",
+    "en": "Pinion C1.9 XR 9-speed gearbox, belt"
+   },
+   "extra": {
+    "de": "Fahrzeugklasse L1e-B, ABS, Reichweite laut Hersteller bis 180 km",
+    "en": "vehicle class L1e-B, ABS, range up to 180 km per the manufacturer"
+   },
+   "quelle": "https://www.stromerbike.com/de/bikes/st5",
+   "gelesen": "2026-12-12",
+   "foto": {
+    "datei": "/images/modelle/stromer-st5.webp",
+    "breite": 1000,
+    "hoehe": 750,
+    "alt": {
+     "de": "Stromer ST5 S-Pedelec in Grau an einem Messestand",
+     "en": "Stromer ST5 S-Pedelec in grey at an exhibition stand"
+    },
+    "autor": "Pokemonprime",
+    "lizenz": "CC BY 4.0",
+    "lizenzUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "seite": "https://commons.wikimedia.org/wiki/File:Stromer_ST5,_Electrify_Expo_Orlando.jpg",
+    "aufgenommen": "2024-03-16"
+   },
+   "reichweite_max": 180
+  },
+  {
+   "id": "diamant-suvea",
+   "marke": "Diamant",
+   "name": "Diamant Suvea",
+   "jahr": "aktuelle Serie",
+   "kategorie": [
+    "suv",
+    "trekking"
+   ],
+   "seite": "diamant-suvea",
+   "preis_ab": 3999,
+   "preis_bis": 4699,
+   "motor": "Bosch Performance Line CX",
+   "nm": 85,
+   "kmh": 25,
+   "wh": [
+    600,
+    800
+   ],
+   "gewicht": 28.4,
+   "gewicht_info": {
+    "de": "Suvea Trip Plus, Grundausstattung",
+    "en": "Suvea Trip Plus, standard build"
+   },
+   "zgg": 160,
+   "tiefeinsteiger": false,
+   "groessen": [
+    {
+     "name": "S-M",
+     "von": 155,
+     "bis": 177
+    },
+    {
+     "name": "L-XL",
+     "von": 173,
+     "bis": 195
+    }
+   ],
+   "antrieb": {
+    "de": "Shimano Cues 10- oder 11-Gang, Style mit Enviolo und Riemen",
+    "en": "Shimano Cues 10- or 11-speed, Style with Enviolo and belt"
+   },
+   "extra": {
+    "de": "85 Nm ab Werk, per App bis 120 Nm; Speed-Version bis 45 km/h",
+    "en": "85 Nm from the factory, up to 120 Nm via app; Speed version up to 45 km/h"
+   },
+   "quelle": "https://www.diamantrad.com/de-DE/bike/suvea-trip-plus/",
+   "gelesen": "2026-12-12",
+   "foto": {
+    "datei": "/images/modelle/diamant-suvea.webp",
+    "breite": 1000,
+    "hoehe": 800,
+    "alt": {
+     "de": "Diamant Suvea in Olivgrün mit Gepäckträger auf einem Messestand",
+     "en": "Diamant Suvea in olive green with rear rack on an exhibition stand"
+    },
+    "autor": "Matti Blume",
+    "lizenz": "CC BY-SA 4.0",
+    "lizenzUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "seite": "https://commons.wikimedia.org/wiki/File:Diamant,_Cyclingworld_Europe_2025,_Meerbusch_%28P1045100%29.jpg",
+    "aufgenommen": "2025-03-28"
+   }
+  }
+ ],
+ "bosch_foto": {
+  "datei": "/images/modelle/bosch-performance-line-cx.webp",
+  "breite": 1000,
+  "hoehe": 750,
+  "alt": {
+   "de": "Bosch Performance Line CX Mittelmotor am Rahmen eines E-Bikes",
+   "en": "Bosch Performance Line CX mid-drive motor on an e-bike frame"
+  },
+  "autor": "Matti Blume",
+  "lizenz": "CC BY-SA 4.0",
+  "lizenzUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "seite": "https://commons.wikimedia.org/wiki/File:Bosch_Performance_Line_CX,_Cycling_World_Europe_2025,_Meerbusch_%28P1045149%29.jpg",
+  "aufgenommen": "2025-03-29"
+ },
+ "sources": {
+  "hersteller_urban_arrow_family": {
+   "url": "https://urbanarrow.com/de/family-fahrrader/family",
+   "label": {
+    "de": "Urban Arrow: Datenblatt Urban Arrow Family",
+    "en": "Urban Arrow: data sheet Urban Arrow Family"
+   },
+   "retrieved": "2026-12-12"
+  },
+  "hersteller_tern_gsd": {
+   "url": "https://www.ternbicycles.com/de/bikes/473/gsd",
+   "label": {
+    "de": "Tern: Datenblatt Tern GSD (3. Generation)",
+    "en": "Tern: data sheet Tern GSD (3. Generation)"
+   },
+   "retrieved": "2026-12-12"
+  },
+  "hersteller_tern_orox": {
+   "url": "https://www.ternbicycles.com/de/bikes/471/orox-s12-29",
+   "label": {
+    "de": "Tern: Datenblatt Tern Orox",
+    "en": "Tern: data sheet Tern Orox"
+   },
+   "retrieved": "2026-12-12"
+  },
+  "hersteller_kalkhoff_entice_3": {
+   "url": "https://www.kalkhoff-bikes.com/de_de/entice-3-season",
+   "label": {
+    "de": "Kalkhoff: Datenblatt Kalkhoff Entice 3",
+    "en": "Kalkhoff: data sheet Kalkhoff Entice 3"
+   },
+   "retrieved": "2026-12-12"
+  },
+  "hersteller_specialized_turbo_levo_4": {
+   "url": "https://www.specialized.com/de/de/turbo-levo-4-comp/p/4263410",
+   "label": {
+    "de": "Specialized: Datenblatt Specialized Turbo Levo 4",
+    "en": "Specialized: data sheet Specialized Turbo Levo 4"
+   },
+   "retrieved": "2026-12-12"
+  },
+  "hersteller_specialized_turbo_tero": {
+   "url": "https://www.specialized.com/de/de/turbo-tero-40-eq/p/4222099",
+   "label": {
+    "de": "Specialized: Datenblatt Specialized Turbo Tero",
+    "en": "Specialized: data sheet Specialized Turbo Tero"
+   },
+   "retrieved": "2026-12-12"
+  },
+  "hersteller_stromer_st5": {
+   "url": "https://www.stromerbike.com/de/bikes/st5",
+   "label": {
+    "de": "Stromer: Datenblatt Stromer ST5",
+    "en": "Stromer: data sheet Stromer ST5"
+   },
+   "retrieved": "2026-12-12"
+  },
+  "hersteller_diamant_suvea": {
+   "url": "https://www.diamantrad.com/de-DE/bike/suvea-trip-plus/",
+   "label": {
+    "de": "Diamant: Datenblatt Diamant Suvea",
+    "en": "Diamant: data sheet Diamant Suvea"
+   },
+   "retrieved": "2026-12-12"
+  }
+ }
+}

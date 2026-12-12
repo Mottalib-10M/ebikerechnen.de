@@ -1,0 +1,54 @@
+---
+/** Méthode et sources (RECETTE §8.2) : d'où vient chaque chiffre, comment chaque outil calcule, la validation BMF, les limites. */
+import PageLayout from '../layouts/PageLayout.astro';
+import { route, type Locale } from '../i18n/routes';
+import { P } from '../lib/engine/params';
+import { PAGES } from '../lib/guides';
+import { helpers } from '../lib/helpers';
+import { breadcrumbSchema, webPageSchema } from '../lib/seo';
+import { CONTACT_EMAIL } from '../data/site-config';
+import grid from '../lib/engine/fixtures/bmf-2026.json';
+import { steuerJahr } from '../lib/engine/lohn';
+interface Props { lang: Locale }
+const { lang } = Astro.props;
+const de = lang === 'de';
+const H = helpers(lang);
+const title = de ? 'E-Bike Rechnen: Methodik, BMF-Abgleich und Quellen' : 'E-Bike Rechnen: method, BMF cross-check and sources';
+const description = de ? 'Wie E-Bike Rechnen Lohnsteuer, Sozialabgaben und Dienstrad-Vorteil rechnet, wie genau der Abgleich mit dem BMF-Rechner ist und was wir hier nicht rechnen.' : 'How E-Bike Rechnen works out wage tax, social contributions and the company bike benefit, how close it is to the BMF calculator, and what it leaves out.';
+const h1 = de ? 'Methodik und Quellen' : 'Method and sources';
+const path = route('method', lang);
+const sources = Object.values(P.sources).sort((a, b) => a.label[lang].localeCompare(b.label[lang], lang));
+const abw = grid.faelle.map((f) => Math.abs(steuerJahr(f.brutto, f.brutto, { brutto: f.brutto, stkl: f.stkl, kinder: f.kinder, kirche: 0, kvzusatz: 2.9, sachsen: 0 }).lohnsteuer / 12 - f.lst));
+const maxAbw = Math.max(...abw);
+---
+<PageLayout title={title} description={description} lang={lang} jsonLd={[webPageSchema({ name: h1, description, path, lang }), breadcrumbSchema([{ name: de ? 'Start' : 'Home', path: route('home', lang) }, { name: h1, path }])]} breadcrumbs={[{ label: h1 }]} hero={{ h1, intro: de ? `Gesetze, Beitragssätze und Datenblätter, gelesen am ${H.date(P.retrieved_at)}.` : `Laws, contribution rates and data sheets, read on ${H.date(P.retrieved_at)}.` }}>
+  <div class="prose prose-slate max-w-none">
+    {de ? (<>
+      <p>Jede Zahl dieser Website steht in einer Parameterdatei, mit der Adresse der Seite, auf der wir sie gelesen haben, und dem Lesedatum. Texte, Tabellen und Rechner lesen dieselbe Datei; keine Zahl ist von Hand in eine Seite geschrieben.</p>
+      <h2>Dienstrad: zwei Nettorechnungen</h2>
+      <p>Der Rechner bestimmt Ihr Netto zweimal, ohne und mit Dienstrad. Mit Dienstrad sinkt das Barbrutto um die umgewandelte Rate, und der geldwerte Vorteil kommt dazu: ein Prozent eines auf volle {H.num(P.dienstrad.abrundung)} Euro abgerundeten Viertels der Preisempfehlung. Die Differenz der beiden Nettobeträge ist Ihre monatliche Belastung. Zur Gesamtrechnung kommt der Übernahmepreis; die geringere Rente ergibt sich aus dem kleineren rentenversicherten Entgelt, geteilt durch das vorläufige Durchschnittsentgelt {P.year} von {H.eur(P.energie.durchschnittsentgelt_2026)} und multipliziert mit dem Rentenwert von {H.eur(P.energie.rentenwert, 2)}.</p>
+      <h2>Lohnsteuer und Abgleich mit dem BMF</h2>
+      <p>Die Lohnsteuer folgt dem Tarif nach § 32a EStG {P.year} mit Arbeitnehmer- und Sonderausgaben-Pauschbetrag und der Vorsorgepauschale nach § 39b EStG (Renten-, Kranken-, Pflege- und Arbeitslosenversicherung, die drei letzten zusammen bis 1.900 € im Jahr). Wir haben {H.num(grid.faelle.length)} Fälle mit dem Lohnsteuerrechner des Bundesfinanzministeriums verglichen (Steuerklassen I, II und III, {H.eur(Math.min(...grid.faelle.map((f) => f.brutto)))} bis {H.eur(Math.max(...grid.faelle.map((f) => f.brutto)))} brutto): Die größte Abweichung beträgt {H.eur(maxAbw, 2)} im Monat.</p>
+      <h2>Was wir vereinfachen</h2>
+      <p>Wir rechnen mit dem Zwölffachen des Monatslohns, ohne Einmalzahlungen und ohne individuelle Freibeträge. Kinderfreibeträge berücksichtigen wir bei Solidaritätszuschlag und Kirchensteuer nicht, Steuerklassen V und VI sowie privat Krankenversicherte rechnen wir nicht. Für den Vergleich mit und ohne Dienstrad heben sich diese Vereinfachungen weitgehend auf, weil beide Seiten gleich gerechnet werden.</p>
+      <h2>Modelle, Fotos und Förderung</h2>
+      <p>Modellwerte lesen wir auf der deutschen Website des Herstellers; was dort fehlt, steht als nicht angegeben da. Fotos stammen von Wikimedia Commons, wir prüfen Lizenz, Modell und Generation einzeln. Förderprogramme nehmen wir nur auf, wenn wir sie auf einer amtlichen Seite gelesen haben.</p>
+      <h2>Die Rechner</h2>
+    </>) : (<>
+      <p>Every figure on this website sits in a parameter file with the address of the page where we read it and the date. Text, tables and calculators read the same file; no figure is typed into a page by hand.</p>
+      <h2>Company bike: two net pay calculations</h2>
+      <p>The calculator works out your net pay twice, without and with a company bike. With the bike, cash gross pay falls by the converted rate and the taxable benefit is added: one percent of a quarter of the list price, rounded down to the full {H.num(P.dienstrad.abrundung)} euros. The difference between the two net figures is your monthly cost. The total adds the buy-out price; the pension loss comes from the lower pensionable pay, divided by the provisional {P.year} average pay of {H.eur(P.energie.durchschnittsentgelt_2026)} and multiplied by the pension value of {H.eur(P.energie.rentenwert, 2)}.</p>
+      <h2>Wage tax and the BMF cross-check</h2>
+      <p>Wage tax follows the {P.year} schedule in section 32a of the Income Tax Act with the employee and special expenses lump sums and the allowance under section 39b (pension, health, long-term care and unemployment insurance, the last three together up to €1,900 a year). We compared {H.num(grid.faelle.length)} cases with the Federal Ministry of Finance wage tax calculator (tax classes I, II and III, {H.eur(Math.min(...grid.faelle.map((f) => f.brutto)))} to {H.eur(Math.max(...grid.faelle.map((f) => f.brutto)))} gross): the largest difference is {H.eur(maxAbw, 2)} a month.</p>
+      <h2>What we simplify</h2>
+      <p>We use twelve times the monthly salary, without one-off payments or individual allowances. Child allowances are not applied to the solidarity surcharge and church tax, and we do not calculate tax classes V and VI or privately insured employees. In the comparison with and without a company bike these simplifications largely cancel out, because both sides are calculated the same way.</p>
+      <h2>Models, photos and grants</h2>
+      <p>We read model figures on the manufacturer’s German website; anything missing there is shown as not stated. Photos come from Wikimedia Commons, and we check licence, model and generation one by one. We include grant schemes only once we have read them on an official page.</p>
+      <h2>The calculators</h2>
+    </>)}
+    <ul>{PAGES.filter((p) => p.group !== 'modelle').map((p) => <li><a href={route(p.id, lang)}>{p[lang].nav}</a>: {p[lang].card}</li>)}</ul>
+    <h2>{de ? 'Alle Quellen' : 'All sources'}</h2>
+    <ul>{sources.map((s) => <li><a href={s.url} target="_blank" rel="nofollow noopener noreferrer">{s.label[lang]}</a>{s.published ? ` (${de ? 'veröffentlicht am' : 'published on'} ${H.date(s.published)})` : ` (${de ? 'ohne Veröffentlichungsdatum, gelesen am' : 'no publication date, read on'} ${H.date(s.retrieved ?? P.retrieved_at)})`}</li>)}</ul>
+    <p>{de ? 'Ein Fehler? Schreiben Sie an' : 'Found a mistake? Write to'} <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
+  </div>
+</PageLayout>

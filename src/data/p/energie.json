@@ -1,0 +1,7 @@
+{
+  "energie": { "strompreis_ct": 37.97, "strompreis_stand": "1. Halbjahr 2026", "strompreis_stand_en": "first half of 2026", "rentenwert": 42.52, "rentenwert_ab": "2026-07-01", "durchschnittsentgelt_2026": 51944 },
+  "sources": {
+    "destatis_strom": { "url": "https://www.destatis.de/DE/Themen/Wirtschaft/Preise/Erdgas-Strom-DurchschnittsPreise/_inhalt.html", "label": { "de": "Statistisches Bundesamt: Strompreise für private Haushalte, 1. Halbjahr 2026", "en": "Federal Statistical Office: household electricity prices, first half of 2026" }, "published": "2026-09-30" },
+    "drv_rentenwert": { "url": "https://www.deutsche-rentenversicherung.de/DRV/DE/Experten/Zahlen-und-Fakten/Werte-der-Rentenversicherung/werte-der-rentenversicherung_node.html", "label": { "de": "Deutsche Rentenversicherung: aktueller Rentenwert ab 1. Juli 2026", "en": "German Pension Insurance: pension value from 1 July 2026" } }
+  }
+}

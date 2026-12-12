@@ -5,6 +5,9 @@
 @theme {
   --color-navy-50: #f8fafc; --color-navy-100: #f1f5f9; --color-navy-200: #e2e8f0; --color-navy-300: #cbd5e1; --color-navy-400: #94a3b8; --color-navy-500: #64748b; --color-navy-600: #475569; --color-navy-700: #334155; --color-navy-800: #1e293b; --color-navy-900: #0f172a; --color-navy-950: #020617;
   --color-accent-50: #fdeced; --color-accent-100: #fbd5d7; --color-accent-200: #f7acb0; --color-accent-300: #f1747b; --color-accent-400: #eb3c46; --color-accent-500: #B3121B; --color-accent-600: #980f17; --color-accent-700: #7d0d13; --color-accent-800: #640a0f; --color-accent-900: #4f080c;
+  /* Charte allemande (§10.5), propre à ce site : en-tête rouge, bandeau noir, or du drapeau en filet et en bord de carte
+     (jamais de texte blanc sur l'or). */
+  --color-gold-400: #FFCE00; --color-gold-500: #F2B800; --color-schwarz: #141414;
   --color-success: #15803d; --color-warning: #b45309; --color-error: #dc2626;
   --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
   --font-serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;
@@ -138,3 +141,12 @@ main td[data-long] { text-align: left; }
 :where(form, div, fieldset):has(> .grid-rows-subgrid) { align-content: start; }
 /* Dans une grille, le cadre du formulaire s'arrête sous ses champs au lieu de s'étirer à la hauteur du résultat. */
 .grid > form:has(> .grid-rows-subgrid) { align-self: start; }
+
+/* Charte de page (§10.5) : en-tête rouge, bandeau noir, carte de l'outil blanche à bord or ; pas de dégradé ni d'ombre. */
+.carte-outil { background: #fff; color: var(--color-navy-900); border-top: 6px solid var(--color-gold-400); border-radius: .75rem; padding: 1rem; margin-top: .75rem; }
+@media (min-width: 640px) { .carte-outil { padding: 1.25rem; } }
+.carte-outil .rechner-mini { margin: 0; border: 0; padding: 0; box-shadow: none; }
+main h2 { text-decoration: none; }
+.prose h2 { border-top: none; padding-top: 0; margin-top: 1.8em; padding-bottom: .3em; border-bottom: 3px solid var(--color-accent-600); }
+.prose a { color: var(--color-accent-700); text-decoration: underline; text-decoration-color: var(--color-gold-500); text-underline-offset: 2px; }
+[data-resultat] [data-gros], .chiffre-cle { color: var(--color-accent-700); }

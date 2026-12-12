@@ -1,0 +1,23 @@
+{
+  "recht": {
+    "pedelec_leistung_w": 250,
+    "pedelec_abschalt_kmh": 25,
+    "schiebehilfe_kmh": 6,
+    "spedelec_kmh": 45,
+    "am_mindestalter": 15,
+    "am_inland_bis_alter": 16,
+    "helm_ab_kmh": 20,
+    "verkehrsjahr_beginn": "03-01"
+  },
+  "sources": {
+    "stvg_1": { "url": "https://www.gesetze-im-internet.de/stvg/__1.html", "label": { "de": "§ 1 Abs. 3 StVG: Landfahrzeuge mit elektrischer Trethilfe sind keine Kraftfahrzeuge", "en": "Section 1(3) Road Traffic Act: pedal vehicles with electric assistance are not motor vehicles" } },
+    "fev_6": { "url": "https://www.gesetze-im-internet.de/fev_2010/__6.html", "label": { "de": "§ 6 FeV: Fahrerlaubnisklassen AM und B", "en": "Section 6 Driving Licence Regulations: licence classes AM and B" } },
+    "fev_10": { "url": "https://www.gesetze-im-internet.de/fev_2010/__10.html", "label": { "de": "§ 10 FeV: Mindestalter, Klasse AM", "en": "Section 10 Driving Licence Regulations: minimum age, class AM" } },
+    "fzv_3": { "url": "https://www.gesetze-im-internet.de/fzv_2023/__3.html", "label": { "de": "§ 3 Abs. 3 FZV: zulassungsfreie Kleinkrafträder", "en": "Section 3(3) Vehicle Registration Regulations: small motorcycles exempt from registration" } },
+    "fzv_4": { "url": "https://www.gesetze-im-internet.de/fzv_2023/__4.html", "label": { "de": "§ 4 Abs. 3 FZV: Versicherungskennzeichen für zulassungsfreie Kleinkrafträder", "en": "Section 4(3) Vehicle Registration Regulations: insurance plate for small motorcycles" } },
+    "fzv_52": { "url": "https://www.gesetze-im-internet.de/fzv_2023/__52.html", "label": { "de": "§ 52 FZV: Versicherungskennzeichen und Verkehrsjahr", "en": "Section 52 Vehicle Registration Regulations: insurance plate and traffic year" } },
+    "stvo_2": { "url": "https://www.gesetze-im-internet.de/stvo_2013/__2.html", "label": { "de": "§ 2 Abs. 4 StVO: Radwege, Mofas und E-Bikes", "en": "Section 2(4) Road Traffic Regulations: cycle paths, mopeds and e-bikes" } },
+    "stvo_21a": { "url": "https://www.gesetze-im-internet.de/stvo_2013/__21a.html", "label": { "de": "§ 21a Abs. 2 StVO: Schutzhelm auf Krafträdern", "en": "Section 21a(2) Road Traffic Regulations: helmets on motorcycles" } },
+    "stvo_39": { "url": "https://www.gesetze-im-internet.de/stvo_2013/__39.html", "label": { "de": "§ 39 Abs. 7 StVO: E-Bikes im Sinne der StVO (bis 25 km/h)", "en": "Section 39(7) Road Traffic Regulations: e-bikes up to 25 km/h" } }
+  }
+}

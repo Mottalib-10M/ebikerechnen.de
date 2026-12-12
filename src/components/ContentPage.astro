@@ -1,0 +1,45 @@
+---
+/**
+ * Rendu d'une page de `src/content/` (RECETTE §5) : bandeau avec le titre, la réponse en une à trois lignes et
+ * l'outil de la page ; dessous, le bloc citable replié, puis le texte de fond dans <Fond>. FAQ, pages liées,
+ * sources et encart auteur viennent de PageLayout, la FAQ affichée et balisée depuis la même liste (§7).
+ */
+import PageLayout from '../layouts/PageLayout.astro';
+import MiniSim from './calc/MiniSim';
+import Clamp from './Clamp.astro';
+import ModellKarte from './ModellKarte.astro';
+import { route, ROUTES, type Locale } from '../i18n/routes';
+import { label } from '../i18n/nav';
+import { t } from '../i18n/ui';
+import { pageById } from '../lib/guides';
+import { helpers } from '../lib/helpers';
+import { P } from '../lib/engine/params';
+import { articleSchema, faqSchema, breadcrumbSchema, webPageSchema, webApplicationSchema } from '../lib/seo';
+import { AUTHOR_NAME } from '../data/site-config';
+import type { PageDef } from '../lib/guide-types';
+interface Props { page: PageDef; lang: Locale }
+const { page, lang } = Astro.props;
+const x = page[lang];
+const ui = t(lang);
+const de = lang === 'de';
+const path = route(page.id, lang);
+const H = helpers(lang);
+const brut = (s: string) => s.replace(/<[^>]+>/g, '');
+const intro = brut(typeof x.intro === 'function' ? x.intro(H) : x.intro);
+const resume = brut(x.resume(H));
+const faqs = x.faqs(H).map((f) => ({ q: brut(f.q), a: brut(f.a) }));
+const jsonLd = [articleSchema({ title: x.h1, description: x.description, path, lang }), webPageSchema({ name: x.h1, description: x.description, path, lang }), webApplicationSchema({ name: x.h1, description: x.description, path, lang }), breadcrumbSchema([{ name: ui.breadcrumbHome, path: route('home', lang) }, { name: x.nav, path }])];
+if (faqs.length) jsonLd.push(faqSchema(faqs, lang));
+const related = page.related.filter((id) => ROUTES.some((r) => r.id === id)).map((id) => ({ href: route(id, lang), name: label(id, lang), description: id === 'home' ? (de ? 'E-Bike finden: Einsatz, Budget, Modelle mit Datenblatt.' : 'Find an e-bike: use, budget, models with a data sheet.') : pageById(id)?.[lang].card ?? '' }));
+const sources = page.sources.map((k) => ({ name: P.sources[k].label[lang], url: P.sources[k].url }));
+---
+<PageLayout title={x.title} description={x.description} lang={lang} jsonLd={jsonLd} faqs={faqs} related={related} sources={sources} breadcrumbs={[{ label: x.nav }]} hero={{ h1: x.h1, intro }}>
+  <div slot="hero" id="outil" data-outil class="carte-outil scroll-mt-24"><MiniSim client:load kind={page.mini} lang={lang} idPrefix="outil" defaults={page.outil} locked={page.locked} /></div>
+  <article>
+    {page.modell && <ModellKarte id={page.modell} lang={lang} />}
+    <p class="mt-4 text-sm text-navy-700">{de ? 'Berechnet auf Ihrem Handy oder Computer, nichts wird gesendet. Herausgeber:' : 'Calculated on your phone or computer, nothing is sent. Site published by'} <a href={route('about', lang)} class="underline">{AUTHOR_NAME}</a>{de ? ', unabhängig von Händlern, Herstellern und Leasinganbietern.' : ', independent of dealers, manufacturers and leasing companies.'} · <a href={route('method', lang)} class="underline">{label('method', lang)}</a> · <a href={route('editorial', lang)} class="underline">{ui.editorialPolicy}</a></p>
+    {x.h2 && <h2 class="mt-6 border-b-[3px] border-accent-500 pb-1 text-xl font-bold text-navy-900">{x.h2}</h2>}
+    <Clamp text={resume} lang={lang} id={`clamp-${page.id}`} sentences={2} class="mb-3 mt-5" />
+  </article>
+  <Fragment slot="fond"><Fragment set:html={x.body(H)} /></Fragment>
+</PageLayout>

@@ -1,0 +1,72 @@
+import { defineGuide } from '../lib/guide-types';
+import type { Helpers } from '../lib/guide-types';
+/** Exemple du site, calculé par le moteur (même chiffre que l'outil). */
+const ex = (H: Helpers, brutto?: number) => {
+  const V = H.P.exemple.valeurs;
+  return H.M.dienstrad({ brutto: brutto ?? V.brutto, stkl: V.stkl, kinder: V.kinder, kirche: V.kirche, kvzusatz: V.kvzusatz, sachsen: V.sachsen }, { upe: V.upe, rate: V.rate, zuschuss: V.zuschuss, uebernahme: V.uebernahme, laufzeit: V.laufzeit });
+};
+/** Tableau : le même vélo selon le salaire (montants donnés par le moteur). */
+const tableLohn = (H: Helpers) => {
+  const de = H.lang === 'de', V = H.P.exemple.valeurs;
+  const stufen = [V.brutto * 0.6, V.brutto * 0.8, V.brutto, V.brutto * 1.5, V.brutto * 2.25];
+  return H.table(
+    de ? ['Brutto im Monat', 'Netto weniger im Monat', 'Gesamt mit Übernahme', 'Gegenüber Barkauf'] : ['Gross per month', 'Net pay falls by', 'Total with buy-out', 'Versus cash purchase'],
+    stufen.map((b) => { const r = ex(H, b); return [H.eur(b), H.eur(r.monat), H.eur(r.leasingGesamt), H.ecart(r.ersparnis, 0)]; }),
+    de ? `Rad mit ${H.eur(V.upe)} UVP, Rate ${H.eur(V.rate)}, Übernahme ${H.num(V.uebernahme)} % der UVP, Steuerklasse I, ohne Kinder und Kirchensteuer. Ein positiver Betrag ist eine Ersparnis.` : `Bike with a ${H.eur(V.upe)} list price, rate ${H.eur(V.rate)}, buy-out ${H.num(V.uebernahme)}% of the list price, tax class I, no children, no church tax. A positive amount is a saving.`,
+    ['l', 'r', 'r', 'r']);
+};
+export default defineGuide({
+  id: 'dienstrad-rechner', group: 'dienstrad', order: 10, mini: 'dienstrad',
+  sources: ['erlass_fahrrad_2020', 'estg_3', 'estg_52', 'estg_32a', 'bbg_2026', 'bmg_beitraege', 'drv_rentenwert'],
+  related: ['e-bike-leasing', 'e-bike-kaufen', 's-pedelec', 'lastenrad-foerderung'],
+  de: {
+    slug: 'dienstrad-rechner', nav: 'Dienstrad-Rechner', card: 'Was das Rad über den Arbeitgeber netto kostet, mit Übernahme und Rentenabzug.',
+    title: 'Dienstrad-Rechner 2026: Leasing netto, Übernahme und Rente',
+    description: 'Dienstrad-Rechner 2026: Was Sie das Leasing per Gehaltsumwandlung netto kostet, mit 0,25-%-Regel, Übernahmepreis, Rentenabzug und Vergleich zum Barkauf.',
+    h1: 'Dienstrad-Rechner 2026: was Sie das Rad netto kostet',
+    h2: 'Dienstrad-Leasing netto: so entsteht die Ersparnis',
+    intro: 'Der Dienstrad-Rechner zeigt, um wie viel Ihr Nettogehalt sinkt, was Sie am Ende für die Übernahme zahlen und ob das Leasing den Barkauf schlägt. Ohne Anmeldung, ohne Arbeitgeberdaten.',
+    resume: (H) => { const r = ex(H), V = H.P.exemple.valeurs; return `Beim Dienstrad-Leasing per Gehaltsumwandlung zahlt der Arbeitgeber die Leasingrate und zieht sie vom Bruttogehalt ab. Dafür versteuern Sie einen geldwerten Vorteil: Für Räder, die erstmals zwischen 2019 und Ende 2030 überlassen werden, ist das nach den gleich lautenden Erlassen der Länder vom 9. Januar 2020 ein Prozent eines auf volle ${H.num(H.P.dienstrad.abrundung)} Euro abgerundeten Viertels der Preisempfehlung. Bei ${H.eur(V.upe)} UVP sind das ${H.eur(r.vorteil)} im Monat. Weil Lohnsteuer und Sozialabgaben auf das niedrigere Brutto berechnet werden, kostet eine Rate von ${H.eur(V.rate)} eine Angestellte mit ${H.eur(V.brutto)} brutto in Steuerklasse I nur ${H.eur(r.monat)} netto. Über ${H.num(V.laufzeit)} Monate und mit einer Übernahme zu ${H.num(V.uebernahme)} % der UVP zahlt sie ${H.eur(r.leasingGesamt)}, gegenüber ${H.eur(r.kauf)} beim Barkauf. Der Preis dafür: weniger rentenversichertes Entgelt, nach heutigem Rentenwert rund ${H.eur(r.renteMonat, 2)} weniger Rente im Monat.`; },
+    faqs: (H) => [
+      { q: 'Lohnt sich ein Dienstrad auch mit kleinem Gehalt?', a: `Die Ersparnis kommt aus Steuer und Sozialabgaben, die auf die Rate nicht anfallen. Wer wenig Lohnsteuer zahlt, spart entsprechend weniger, und der Übernahmepreis am Ende kann den Vorteil aufzehren. Die Tabelle unten zeigt dasselbe Rad bei fünf Gehältern: unter rund ${H.eur(H.P.exemple.valeurs.brutto * 0.6)} brutto schrumpft der Vorsprung deutlich. Rechnen Sie Ihr eigenes Angebot im Rechner nach.` },
+      { q: 'Warum sinkt meine Rente durch das Dienstrad?', a: `Die umgewandelte Rate ist kein beitragspflichtiges Entgelt mehr, nur der kleine geldwerte Vorteil kommt dazu. Damit zahlen Sie und Ihr Arbeitgeber weniger in die Rentenversicherung, und Sie sammeln weniger Entgeltpunkte. Der Rechner rechnet die Lücke mit dem Durchschnittsentgelt ${H.P.year} und dem Rentenwert ab 1. Juli ${H.P.year} in Euro Monatsrente um. Es sind meist wenige Euro, aber lebenslang.` },
+      { q: 'Was passiert mit dem Dienstrad, wenn ich den Job wechsle?', a: 'Der Leasingvertrag läuft zwischen Arbeitgeber und Leasinggesellschaft, nicht mit Ihnen. Was beim Ausscheiden, in der Elternzeit oder bei langer Krankheit passiert, regelt der Überlassungsvertrag: oft Rückgabe, Ablösung oder Übernahme der Restraten. Lesen Sie diese Klauseln vor der Unterschrift, denn eine Ablösung kann teurer sein als der Barkauf.' },
+      { q: 'Muss ich am Ende der Laufzeit das Rad kaufen?', a: 'Nein. Sie können es meist zurückgeben, ein neues Rad leasen oder es zum Übernahmepreis kaufen, den die Leasinggesellschaft festlegt. Liegt dieser Preis unter dem Marktwert, kann ein geldwerter Vorteil entstehen; viele Anbieter versteuern ihn pauschal selbst. Tragen Sie im Rechner den Prozentsatz aus Ihrem Angebot ein, sonst ist der Vergleich mit dem Barkauf zu optimistisch.' },
+      { q: 'Wann ist das Dienstrad ganz steuerfrei?', a: `Wenn der Arbeitgeber das Rad zusätzlich zum ohnehin geschuldeten Lohn überlässt, also nicht per Gehaltsumwandlung, ist der Vorteil nach § 3 Nr. 37 EStG steuerfrei; die Regel gilt letztmals für ${H.P.dienstrad.steuerfrei_3_37_letztmals}. Für Sie kostet das Rad dann nichts. Bei Umwandlung gilt dagegen die Viertel-Regel, wie im Rechner.` },
+    ],
+    body: (H) => { const r = ex(H), V = H.P.exemple.valeurs, S = H.P.sv; return `<h2>Dieselbe Rate bei fünf Gehältern</h2>
+<p>Die Ersparnis hängt am Grenzsteuersatz und an den Beitragsbemessungsgrenzen. Über ${H.eur(S.bbg_kv_monat)} im Monat sparen Sie keine Kranken- und Pflegebeiträge mehr, über ${H.eur(S.bbg_rv_monat)} auch keine Renten- und Arbeitslosenbeiträge: dann bleibt nur der Steuereffekt, dafür entfällt der Rentenabzug.</p>
+${tableLohn(H)}
+<h2>So rechnet der Rechner</h2>
+<p>Er rechnet Ihr Netto zweimal: einmal mit dem vollen Brutto, einmal mit dem Brutto abzüglich der umgewandelten Rate und zuzüglich des geldwerten Vorteils. Lohnsteuer, Solidaritätszuschlag und Kirchensteuer folgen dem Tarif ${H.P.year} nach § 32a EStG und der Vorsorgepauschale nach § 39b EStG; wir haben die Lohnsteuer mit dem Rechner des Bundesfinanzministeriums für die Steuerklassen I, II und III abgeglichen. Die Sozialabgaben nutzen die Sätze ${H.P.year}: Rente ${H.pct(S.rv_satz)}, Arbeitslosenversicherung ${H.pct(S.av_satz)}, Krankenversicherung ${H.pct(S.kv_satz)} plus Ihr Zusatzbeitrag, Pflege ${H.pct(S.pv_satz)} mit Kinderlosenzuschlag oder Kinderabschlag. Die Differenz der beiden Nettobeträge ist das, was das Rad Sie im Monat wirklich kostet: im Beispiel ${H.eur(r.monat)} statt ${H.eur(V.rate)}.</p>
+<h2>Was Anbieter-Rechner oft weglassen</h2>
+<p>Viele Rechner nennen eine Ersparnis bis zu einem hohen Prozentsatz und hören bei der Monatsrate auf. Drei Posten fehlen dann: der Übernahmepreis am Ende, der im Beispiel ${H.eur(r.uebernahme)} ausmacht; ein Händlerrabatt, den Sie beim Barkauf aushandeln könnten und der beim Leasing auf der UVP nicht zählt; und die kleinere Rente. Tragen Sie einen Rabatt ein, indem Sie die UVP im Vergleich gedanklich senken, oder rechnen Sie ihn gegen die Ersparnis.</p>
+<h2>Vor der Unterschrift klären</h2>
+<p>Ist eine Versicherung mit Diebstahlschutz in der Rate enthalten? Wer zahlt Inspektionen und Verschleiß? Was gilt bei Kündigung, Elternzeit, Krankengeld und Kurzarbeit? Gibt der Arbeitgeber einen Zuschuss, etwa die eingesparten Sozialabgaben? Ein Zuschuss senkt die Umwandlung direkt, der Rechner berücksichtigt ihn im Feld darunter. Ein S-Pedelec mit 45 km/h wird übrigens nicht nach der Fahrradregel bewertet, sondern wie ein Dienstwagen.</p>`; },
+  },
+  en: {
+    slug: 'company-bike-calculator', nav: 'Company bike calculator', card: 'What a bike through your employer costs net, with buy-out and pension loss.',
+    title: 'Company Bike Calculator Germany 2026: Dienstrad Net Cost',
+    description: 'Company bike calculator for Germany 2026: the real net cost of Dienstrad leasing by salary sacrifice, with the 0.25% rule, buy-out price and pension effect.',
+    h1: 'Company bike calculator 2026: the net cost of a Dienstrad',
+    h2: 'Company bike leasing in Germany: where the saving comes from',
+    intro: 'The company bike calculator shows how much your net pay falls, what the buy-out costs at the end and whether leasing beats paying cash. No sign-up, no employer details.',
+    resume: (H) => { const r = ex(H), V = H.P.exemple.valeurs; return `With a company bike (Dienstrad) leased by salary sacrifice, your employer pays the lease rate and deducts it from your gross salary. In return you are taxed on a benefit in kind: for bikes first provided between 2019 and the end of 2030, the identical decrees of the German states of 9 January 2020 set it at one percent of a quarter of the list price, rounded down to the full ${H.num(H.P.dienstrad.abrundung)} euros. For a bike with a ${H.eur(V.upe)} list price that is ${H.eur(r.vorteil)} a month. Because wage tax and social contributions are worked out on the lower gross pay, a ${H.eur(V.rate)} rate costs an employee on ${H.eur(V.brutto)} gross in tax class I only ${H.eur(r.monat)} net. Over ${H.num(V.laufzeit)} months, with a buy-out at ${H.num(V.uebernahme)}% of the list price, she pays ${H.eur(r.leasingGesamt)}, against ${H.eur(r.kauf)} paying cash. The price of that saving is lower pensionable pay: about ${H.eur(r.renteMonat, 2)} less state pension a month at today’s pension value.`; },
+    faqs: (H) => [
+      { q: 'Is a company bike worth it on a low salary?', a: `The saving comes from tax and social contributions that are not charged on the rate. If you pay little wage tax you save correspondingly less, and the buy-out price at the end can wipe out the advantage. The table below shows the same bike at five salaries: below roughly ${H.eur(H.P.exemple.valeurs.brutto * 0.6)} gross the margin shrinks markedly. Run your own offer through the calculator.` },
+      { q: 'Why does a company bike reduce my pension?', a: `The converted rate is no longer contributable pay; only the small benefit in kind is added. You and your employer therefore pay less into the state pension scheme and you earn fewer pension points. The calculator converts the gap into euros of monthly pension using the ${H.P.year} average pay and the pension value from 1 July ${H.P.year}. It is usually a few euros, but for life.` },
+      { q: 'What happens to the bike if I change jobs?', a: 'The lease runs between your employer and the leasing company, not with you. What happens when you leave, during parental leave or a long illness is set out in the bike use agreement: often return, early settlement or taking over the remaining rates. Read those clauses before signing, because settling early can cost more than buying outright.' },
+      { q: 'Do I have to buy the bike at the end of the lease?', a: 'No. You can usually return it, lease a new bike, or buy it at the buy-out price set by the leasing company. If that price is below market value a benefit in kind can arise; many providers pay a flat-rate tax on it themselves. Enter the percentage from your offer in the calculator, otherwise the comparison with paying cash will look too rosy.' },
+      { q: 'When is a company bike completely tax-free?', a: `If your employer provides the bike on top of the salary you are owed anyway, rather than by salary sacrifice, the benefit is tax-free under section 3 no. 37 of the Income Tax Act, a rule that applies for the last time in ${H.P.dienstrad.steuerfrei_3_37_letztmals}. The bike then costs you nothing. With salary sacrifice the quarter rule applies, as in the calculator.` },
+    ],
+    body: (H) => { const r = ex(H), V = H.P.exemple.valeurs, S = H.P.sv; return `<h2>The same rate at five salaries</h2>
+<p>The saving depends on your marginal tax rate and on the contribution ceilings. Above ${H.eur(S.bbg_kv_monat)} a month you no longer save health and long-term care contributions, above ${H.eur(S.bbg_rv_monat)} no pension or unemployment contributions either: only the tax effect remains, but the pension loss disappears too.</p>
+${tableLohn(H)}
+<h2>How the calculator works</h2>
+<p>It works out your net pay twice: once on your full gross salary, once on gross pay minus the converted rate plus the taxable benefit. Wage tax, solidarity surcharge and church tax follow the ${H.P.year} schedule in section 32a and the pension and health allowance in section 39b of the Income Tax Act; we checked the wage tax against the Federal Ministry of Finance calculator for tax classes I, II and III. Social contributions use the ${H.P.year} rates: pension ${H.pct(S.rv_satz)}, unemployment ${H.pct(S.av_satz)}, health ${H.pct(S.kv_satz)} plus your insurer’s additional rate, long-term care ${H.pct(S.pv_satz)} with the childless surcharge or the child reduction. The difference between the two net figures is what the bike really costs you each month: ${H.eur(r.monat)} instead of ${H.eur(V.rate)} in the example.</p>
+<h2>What provider calculators tend to leave out</h2>
+<p>Many calculators quote a saving of up to a high percentage and stop at the monthly rate. Three items are then missing: the buy-out price at the end, ${H.eur(r.uebernahme)} in the example; a dealer discount you could negotiate when paying cash, which does not count in a lease based on the list price; and the smaller pension. If you expect a discount, weigh it against the saving shown.</p>
+<h2>Questions to settle before signing</h2>
+<p>Is theft insurance included in the rate? Who pays for servicing and wear? What applies if you resign, take parental leave, receive sick pay or go on short-time work? Does your employer add a contribution, for example the social contributions it saves? A contribution reduces the amount converted, and the calculator takes it into account. Note that a 45 km/h S-Pedelec is not taxed under the bicycle rule but like a company car.</p>`; },
+  },
+});

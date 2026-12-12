@@ -1,0 +1,22 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import { AUTHOR_NAME, CONTACT_EMAIL } from '../../data/site-config';
+import { route } from '../../i18n/routes';
+const lang = 'en';
+---
+<PageLayout title="Editorial policy – E-Bike Rechnen: sources, photos, corrections" description="Where the tax rules, model figures and photos on E-Bike Rechnen come from, how often we check them, how we deal with brands and leasing firms, and what happens when we get it wrong." lang={lang} noindex={true} breadcrumbs={[{ label: 'Editorial policy' }]} showAuthor={false} hero={{ h1: 'Editorial policy and corrections', intro: 'Where our figures come from and what we do when one is wrong.' }}>
+  <div class="prose prose-slate max-w-none">
+    <h2>Responsibility</h2><p>{AUTHOR_NAME} stands behind every figure and rule on this website. Report anything that does not match its source to <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
+    <h2>Three kinds of sources</h2>
+    <ul>
+      <li><strong>Law and tax</strong>: statutes on gesetze-im-internet.de, the state tax decrees on company bikes, the Federal Government, the Federal Ministry of Health and the pension insurance for rates and ceilings. We check wage tax against the Federal Ministry of Finance calculator.</li>
+      <li><strong>Models</strong>: prices and specifications only from the manufacturer’s German website, with a reading date. We do not take dealer prices or test reports.</li>
+      <li><strong>Photos</strong>: only under a free licence from Wikimedia Commons, with author, licence and link under every image. We show a model only if the photo shows exactly that model in its current generation.</li>
+    </ul>
+    <h2>Independence</h2><p>No manufacturer, dealer or leasing company pays for a place on this website, and we use no affiliate links. We name providers only where the explanation needs it and award no test wins.</p>
+    <h2>Updates</h2><p>We check tax and social security values at every year change and whenever a law changes, model prices and grant schemes at least every three months. The reading date appears on every page and under every source.</p>
+    <h2>Handling errors</h2>
+    <ol><li>Check against the source.</li><li>Correct the parameter file and add a test that pins the case.</li><li>New date on the pages concerned.</li></ol>
+    <p>More on the calculations in the <a href={route('method', lang)}>method</a>.</p>
+  </div>
+</PageLayout>
