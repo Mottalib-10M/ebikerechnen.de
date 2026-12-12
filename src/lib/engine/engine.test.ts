@@ -96,7 +96,8 @@ describe('Lastenrad-Förderung', () => {
     expect(bafa(4, 6000, 200, '2026-12-12').betrag).toBe(0);
     expect(bafa(2, 6000, 200, '2026-12-12').betrag).toBe(0);
     expect(bafa(1, 6000, 150, '2026-12-12').betrag).toBe(0);
-    expect(bafa(1, 6000, 200, '2027-07-01').betrag).toBe(0);
+    expect(bafa(1, 6000, 200, '2027-01-17').betrag).toBe(0); // fin anticipée annoncée par le BAFA (16/01/2027)
+    expect(bafa(1, 6000, 200, '2027-01-16').betrag).toBe(1500);
   });
   it('Sachsen : fester Betrag, nicht für Privatpersonen', () => { expect(sachsen(4, true)).toBe(0); expect(sachsen(2, true)).toBe(1500); expect(sachsen(1, false)).toBe(500); });
 });
