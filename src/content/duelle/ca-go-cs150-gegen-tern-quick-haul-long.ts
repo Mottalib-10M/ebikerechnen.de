@@ -1,0 +1,26 @@
+import { defineDe } from '../../lib/guide-types';
+import { paar } from './_h';
+const A = 'ca-go-cs150', B = 'tern-quick-haul-long';
+export default defineDe({
+  id: 'ca-go-cs150-gegen-tern-quick-haul-long', kind: 'duell', modelle: [A, B], sources: ['bosch_drive_units'], related: ['lastenrad', 'ca-go-cs150', 'tern-gsd-gegen-tern-quick-haul-long', 'dienstrad-rechner'],
+  de: {
+    nav: 'Ca Go CS150 gegen Tern Quick Haul Long', card: 'Kompakte Lastenräder: Kiste im Rahmen oder langer Gepäckträger.',
+    title: 'Ca Go CS150 oder Tern Quick Haul Long: kompakt im Duell',
+    description: 'Ca Go CS150 oder Tern Quick Haul Long: zwei kompakte Lastenräder nach Datenblatt, mit Preis, Akku, Gewicht, Ladeflächen, Platz für Kinder und Dienstrad.',
+    h1: 'Ca Go CS150 oder Tern Quick Haul Long?', h2: 'Kompakt laden: drei kleine Flächen oder ein langer Träger',
+    intro: 'Beide Räder sind kaum länger als ein normales Fahrrad und tragen trotzdem den Wocheneinkauf. Das Ca Go verteilt die Last auf drei Plätze, das Tern legt alles auf den langen Gepäckträger.',
+    resume: (H) => { const { a, b, dp, dkg } = paar(H, A, B); return `Nicht jeder braucht ein Lastenrad mit großer Kiste. Das Ca Go CS150 und das Tern Quick Haul Long zeigen, wie viel auch auf ein kompaktes Rad passt. Das Ca Go kostet ${a.p} in der Edition 5, das Tern ${b.p}, also ${dp} weniger. Beide fahren mit der Bosch Cargo Line, das CS150 mit einem Akku von ${a.wh}, das Quick Haul Long mit ${b.wh}. Beim Gewicht ist das Tern mit ${b.kg} um ${dkg} leichter als die leichteste Ausführung der CS-Reihe. Das Besondere am Ca Go ist das Fach in der Rahmenmitte: Dort steht eine Getränkekiste tief und ruhig zwischen den Beinen. Das Tern ist dafür das bessere Kinderrad, weil hinten zwei Kinder sitzen können und es insgesamt ${b.zgg} tragen darf, das Ca Go ${a.zgg}. Wer einkauft und pendelt, nimmt das Ca Go; wer Kinder fährt, das Tern.`; },
+    faqs: (H) => { const { a, b } = paar(H, A, B); return [
+      { q: 'Passt wirklich eine Getränkekiste in den Rahmen des Ca Go CS?', a: 'Ja, dafür ist das mittlere Fach gebaut. Ca Go nennt fünfunddreißig Kilogramm für diesen Platz und misst die Fläche mit vierzig mal dreiunddreißig Zentimetern, das entspricht einer üblichen Kiste. Weil sie tief zwischen den Rädern sitzt, kippelt das Rad kaum. Vorn kommen achtzehn Kilogramm dazu, hinten siebenundzwanzig. Gewöhnen Sie sich auf einer Probefahrt daran, die Beine beim Absteigen weit genug zu öffnen.' },
+      { q: 'Was bringt die Enviolo-Nabe beim Ca Go gegenüber neun Gängen beim Tern?', a: 'Sie schalten stufenlos und auch im Stand, was mit Last an der Ampel viel wert ist. Dazu läuft beim Ca Go ein wartungsarmer Antrieb, während Kette und Ritzel am Tern öfter gereinigt und irgendwann getauscht werden müssen. Die Kettenschaltung ist dafür leichter, günstiger und fast in jeder Werkstatt zu reparieren. Wer im Flachen fährt, braucht keine von beiden unbedingt, am Berg hilft ein leichter erster Gang.' },
+      { q: 'Wie viele Kinder nimmt ein Ca Go CS150 mit?', a: `In der Regel eines, in einem Kindersitz auf dem hinteren Träger, der siebenundzwanzig Kilogramm tragen darf. Das Quick Haul Long ist für zwei Kinder ausgelegt und trägt hinten bis zu neunzig Kilogramm. Nach Abzug des Rads bleiben beim Tern ${b.frei} für Fahrer und Ladung. Familien mit zwei Kindern unter zehn sind deshalb mit dem Tern besser bedient.` },
+      { q: 'Warum ist das Ca Go CS gerade billiger zu haben?', a: `Ca Go zog am Lesetag auf der eigenen Website einen Bonus vom Listenpreis ab; die Aktion soll laut Hersteller bis Ende des kommenden Jahres laufen. Unsere Tabelle zeigt den Listenpreis von ${a.p} ohne Bonus, damit die Räder vergleichbar bleiben. Fragen Sie beim Dienstrad nach: Für den geldwerten Vorteil zählt die unverbindliche Preisempfehlung und nicht der Aktionspreis, den der Händler am Ende verlangt.` },
+    ]; },
+    body: (H) => { const { a, b, dkg } = paar(H, A, B); return `<h2>Laden und fahren: wo die Last sitzt</h2>
+<p>Je tiefer und mittiger das Gewicht, desto ruhiger fährt ein Rad. Beim Ca Go liegt die schwerste Kiste genau dort. Beim Quick Haul Long sitzt alles hinten über dem kleinen Laufrad, was mit Kindern gut funktioniert, bei zwei Wasserkisten aber den Lenker leicht macht. Wer das Tern auch für Getränke nutzt, stellt sie in eine Tasche an der Seite und nicht obendrauf. Üben Sie das Abstellen mit voller Ladung, beide haben einen breiten Ständer.</p>
+<h2>Gewicht und Treppen</h2>
+<p>Mit ${b.kg} ist das Tern noch ein Rad, das zwei Leute eine Kellertreppe hinuntertragen. Beim Ca Go kommen mindestens ${dkg} dazu, plus Träger und Schloss. Für beide gilt: Ein ebenerdiger Stellplatz macht mehr aus als jedes Ausstattungsdetail. Beide Räder passen mit normaler Länge in die meisten Fahrradkeller und Aufzüge, was sie von großen Boxrädern unterscheidet.</p>
+<h2>Andere Versionen der beiden Reihen</h2>
+<p>Das CS gibt es günstiger als CS70 mit Kettenschaltung und kleinerem Motor und teurer als CS200 mit Riemen. Beim Tern ist das Quick Haul ohne den Zusatz Long die kürzere Version für ein Kind. Wer zwischen ${b.p} und ${a.p} schwankt, sollte zuerst festlegen, was am häufigsten mitfährt: ein Kind, zwei Kinder oder Kisten. Danach entscheidet sich die Frage nach dem Modell meist von allein.</p>`; },
+  },
+});

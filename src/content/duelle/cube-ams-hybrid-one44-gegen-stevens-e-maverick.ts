@@ -1,0 +1,26 @@
+import { defineDe } from '../../lib/guide-types';
+import { paar } from './_h';
+const A = 'cube-ams-hybrid-one44', B = 'stevens-e-maverick-am';
+export default defineDe({
+  id: 'cube-ams-hybrid-one44-gegen-stevens-e-maverick', kind: 'duell', modelle: [A, B], sources: ['bosch_drive_units'], related: ['e-mtb', 'cube-e-bike', 'cube-ams-hybrid-one44', 'dienstrad-rechner'],
+  de: {
+    nav: 'Cube AMS ONE44 gegen Stevens E-Maverick', card: 'Zwei leichte E-Mountainbikes um 18 kg: Bosch SX gegen TQ.',
+    title: 'Cube AMS Hybrid ONE44 oder Stevens E-Maverick AM im Duell',
+    description: 'Cube AMS Hybrid ONE44 oder Stevens E-Maverick AM: zwei leichte E-Mountainbikes nach Datenblatt, mit Motor von Bosch oder TQ, Akku, Gewicht und Listenpreis.',
+    h1: 'Cube AMS Hybrid ONE44 oder Stevens E-Maverick AM?', h2: 'Leichte E-Mountainbikes: Bosch SX im Cube, TQ im Stevens',
+    intro: 'Beide Räder wiegen rund zwei Drittel eines schweren E-Mountainbikes und schieben nur sanft an. Das Cube nutzt den kleinen Bosch-Motor, das Stevens den fast lautlosen TQ. Beim Preis liegen sie weit auseinander.',
+    resume: (H) => { const { a, b, dp } = paar(H, A, B); return `Light-E-MTBs sind für Leute, die noch selbst treten wollen. Das Cube AMS Hybrid ONE44 und das Stevens E-Maverick AM gehören beide in diese Klasse: ${a.kg} wiegt das Cube in der Einstiegsversion, ${b.kg} das Stevens. Der Motor leistet bei beiden ${a.nm}, also etwa halb so viel wie bei einem großen Antrieb. Der Akku ist beim Cube mit ${a.wh} etwas größer als beim Stevens mit ${b.wh}, dafür lässt sich beim Stevens ein Zusatzakku anschließen. Der große Unterschied steht auf dem Preisschild: Das Cube beginnt bei ${a.p}, das Stevens bei ${b.p}, das sind ${dp} mehr. Dafür bekommen Sie beim Stevens einen Motor, den man kaum hört, und eine teurere Ausstattung. Cube bietet dieselbe Ausstattungshöhe ebenfalls an, dann aber bis ${a.pb}. Wer leicht fahren und wenig ausgeben will, fängt beim Cube an.`; },
+    faqs: (H) => { const { a, b } = paar(H, A, B); return [
+      { q: 'Was ist der Unterschied zwischen einem Light- und einem Full-Power-E-MTB?', a: `Ein Light-E-MTB hat einen kleinen Motor und einen kleinen Akku und wiegt deshalb um die achtzehn Kilogramm, ein großes oft über vierundzwanzig. Mit ${a.nm} unterstützt es wie ein kräftiger Rückenwind, trägt Sie aber nicht den Berg hinauf. Es fährt sich fast wie ein normales Mountainbike, lässt sich über Zäune heben und macht auch mit leerem Akku noch Spaß.` },
+      { q: 'Reicht ein kleiner Akku für eine Tagestour im Mittelgebirge?', a: `Für trainierte Fahrer ja, wenn sie in der kleinen Stufe bleiben. Mit ${b.wh} oder ${a.wh} sind rund tausend Höhenmeter realistisch, je nach Gewicht und Tempo auch mehr oder weniger. Wer im höchsten Modus fährt, hat nach gut einer Stunde einen leeren Akku. Für lange Touren gibt es bei beiden Systemen einen kleinen Zusatzakku im Flaschenhalter.` },
+      { q: 'Wie laut sind Bosch SX und TQ auf dem Trail?', a: 'Der TQ-Motor gilt als einer der leisesten überhaupt, weil er ohne klassisches Stufengetriebe auskommt. Der kleine Bosch singt unter Last hörbar, vor allem bei hoher Trittfrequenz, bei der er auch am meisten leistet. Ob das stört, ist Geschmackssache. Fahren Sie beide Räder im Wald und nicht auf der Straße vor dem Laden, denn dort überdeckt der Verkehr jedes Geräusch.' },
+      { q: 'Sind Cube und Stevens auch etwas für schwere Fahrer?', a: `Cube nennt für das ONE44 ein Fahrergewicht samt Ausrüstung von höchstens hundertzehn Kilogramm. Stevens gibt ${b.zgg} für Rad, Mensch und Gepäck an, abzüglich des Rads bleiben also ${b.frei}. Wer darüber liegt, ist mit einem Rad für höhere Lasten besser beraten, denn leichte Rahmen und Laufräder sind auf Gewicht optimiert. Außerdem fehlt schweren Fahrern am Berg die Kraft des kleinen Motors.` },
+    ]; },
+    body: (H) => { const { a, b, dp } = paar(H, A, B); return `<h2>Wofür das Stevens ${dp} mehr verlangt</h2>
+<p>Das E-Maverick hat einen Carbonrahmen, eine hochwertige Schaltgruppe und den teuren TQ-Antrieb mit Farbdisplay im Oberrohr. Das günstigste ONE44 hat ebenfalls einen Carbonrahmen, spart aber an Fahrwerk und Laufrädern. Vergleichen Sie deshalb das Stevens mit den mittleren Versionen des Cube. Zwischen ${a.p} und ${a.pb} finden Sie beim Cube fast jede Ausstattung, beim Stevens gibt es nur wenige Stufen.</p>
+<h2>Für welche Wege die beiden gebaut sind</h2>
+<p>Beide sind Trail- und All-Mountain-Räder. Sie klettern gut, weil wenig Gewicht am Hinterrad zieht, und lassen sich in engen Kurven leicht umlegen. Auf ruppigen Abfahrten fehlt ihnen die Ruhe eines schweren Rads. Wer oft in den Bikepark fährt oder sich den Berg lieber hinaufziehen lässt, ist mit einem starken Motor besser bedient. Wer bisher ein Mountainbike ohne Motor gefahren ist, fühlt sich hier schneller zu Hause.</p>
+<h2>Kaufen oder leasen</h2>
+<p>Bei ${b.p} ist der Unterschied zwischen Barkauf und Dienstrad spürbar. Leichte Räder behalten ihren Wert, solange der Akku gesund ist, verlieren aber schnell, wenn ein neues Motormodell erscheint. Prüfen Sie beim Leasing, was am Ende für die Übernahme verlangt wird. Wenn Sie das Rad nur zwei Sommer fahren wollen, kann auch ein Vorjahresmodell klug sein: Rahmen und Motor ändern sich oft nur in Details.</p>`; },
+  },
+});

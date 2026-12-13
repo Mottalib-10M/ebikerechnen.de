@@ -1,0 +1,26 @@
+import { defineDe } from '../../lib/guide-types';
+import { paar } from './_h';
+const A = 'riese-mueller-delite5', B = 'specialized-turbo-tero-x';
+export default defineDe({
+  id: 'riese-mueller-delite5-gegen-specialized-turbo-tero-x', kind: 'duell', modelle: [A, B], sources: ['bosch_drive_units'], related: ['riese-und-mueller', 'riese-mueller-delite5', 'trekking-e-bike', 'dienstrad-rechner'],
+  de: {
+    nav: 'R&M Delite5 gegen Specialized Tero X', card: 'Zwei vollgefederte Touren-E-Bikes: Preis, Gewicht, Motor, Ausstattung.',
+    title: 'Riese & Müller Delite5 oder Specialized Tero X im Duell',
+    description: 'Riese & Müller Delite5 oder Specialized Turbo Tero X: zwei vollgefederte Touren-E-Bikes nach Datenblatt, mit Preis, Akku, Gewicht, Motor und Gepäckträger.',
+    h1: 'Riese & Müller Delite5 oder Specialized Turbo Tero X?', h2: 'Vollgefedert auf Tour: Delite5 und Tero X im direkten Vergleich',
+    intro: 'Beide Räder federn vorn und hinten und haben Gepäckträger und Licht. Das Delite5 ist das teurere Baukastenrad aus Hessen, das Tero X kommt eher vom Mountainbike. Hier stehen die Zahlen beider Hersteller.',
+    resume: (H) => { const { a, b, dp, dkg } = paar(H, A, B); return `Ein vollgefedertes E-Bike mit Schutzblechen und Gepäckträger ist selten, und beide Hersteller gehen es verschieden an. Das Riese & Müller Delite5 beginnt bei ${a.p} und reicht mit Rohloff-Nabe bis ${a.pb}; Sie stellen es im Konfigurator zusammen. Das Specialized Turbo Tero X kostet als 5.0 ${b.p} und als 6.0 ${b.pb}, fertig ausgestattet. Damit ist das Tero X beim Einstieg ${dp} günstiger und mit ${b.kg} auch ${dkg} leichter als das Delite5 mit ${a.kg}. Das Delite5 hält mit einem Akku von ${a.wh} gegen ${b.wh} dagegen und bietet Schaltungen mit Riemen, die es beim Tero X nicht gibt. Sein zulässiges Gesamtgewicht beträgt ${a.zgg}. Auf Waldwegen und Trails fühlt sich das Tero X zu Hause, auf langen Pendelstrecken mit Gepäck das Delite5. Wer viel fährt und wenig schrauben will, schaut sich die Riemenversionen an.`; },
+    faqs: (H) => { const { a, b } = paar(H, A, B); return [
+      { q: 'Braucht man zum Pendeln überhaupt ein vollgefedertes E-Bike?', a: 'Auf guten Radwegen nicht. Eine gefederte Sattelstütze und breite Reifen bringen dort fast denselben Komfort für weniger Geld und Gewicht. Vollfederung lohnt sich, wenn Ihre Strecke über Wurzeln, Schotter oder schlechtes Pflaster führt, wenn Sie Rückenprobleme haben oder wenn Sie schnell fahren und das Hinterrad auf dem Boden bleiben soll. Dann schont sie auch Gepäck und Akku.' },
+      { q: 'Welche Schaltung des Delite5 ist die richtige?', a: `Die günstigste Version hat eine Kettenschaltung, darüber folgen die stufenlose Enviolo-Nabe, der Pinion-Motor mit eingebautem Getriebe und die Rohloff-Nabe. Für Vielfahrer lohnt sich der Riemen, weil er sauber bleibt und lange hält. Wer vor allem Berge fährt, probiert Pinion. Die Spanne reicht von ${a.p} bis ${a.pb}, der Aufpreis will also gut überlegt sein.` },
+      { q: 'Taugt das Turbo Tero X auch für richtige Trails?', a: 'Es kommt aus der Mountainbike-Familie von Specialized und hat breite Reifen, Federung an beiden Rädern und eine absenkbare Sattelstütze in den höheren Versionen. Für Forstwege und leichte Trails reicht das gut. Für steile, verblockte Abfahrten ist ein reines E-Mountainbike ohne Gepäckträger und Schutzbleche die bessere Wahl, weil nichts klappert und mehr Federweg da ist.' },
+      { q: 'Warum nennt Specialized beim Tero X kein Gesamtgewicht auf der Seite?', a: `Auf der deutschen Produktseite haben wir am Lesetag keine Zahl gefunden, deshalb steht in der Tabelle « nicht angegeben ». Für schwere Fahrer oder viel Gepäck ist sie entscheidend: Lassen Sie sich das zulässige Gesamtgewicht vom Händler schriftlich nennen. Beim Delite5 gibt Riese & Müller ${a.zgg} an, abzüglich des Rads bleiben ${a.frei}. Das Tero X selbst wiegt ${b.kg}.` },
+    ]; },
+    body: (H) => { const { a, b } = paar(H, A, B); return `<h2>Baukasten gegen fertiges Rad</h2>
+<p>Beim Delite5 wählen Sie Motor, Schaltung, Display, Gepäckträger vorn und hinten, einen zusätzlichen Akku und Sicherheitsfunktionen. Das ergibt ein Rad, das genau passt, kostet aber schnell mehr als der Einstiegspreis, und die Lieferung dauert. Das Tero X steht beim Händler und fährt am selben Tag mit nach Hause. Wer ein Dienstrad plant, kann beide leasen; achten Sie darauf, dass der Arbeitgeber die Preisgrenze nicht zu niedrig ansetzt.</p>
+<h2>Motoren im Vergleich</h2>
+<p>Specialized nennt für den Motor des Tero X ${b.nm}. Riese & Müller verbaut je nach Version die Bosch Performance Line CX oder den Pinion-Motor und nennt auf der Modellseite kein Drehmoment; beide gehören zu den kräftigen Antrieben. Im Alltag unterscheiden sie sich weniger durch die Zahl als durch das Geräusch und die Art, wie sie einsetzen. Fahren Sie eine längere Steigung, bevor Sie sich festlegen.</p>
+<h2>Schneller unterwegs mit der HS-Version</h2>
+<p>Das Delite5 gibt es auch als S-Pedelec. Es unterstützt dann weit über die normale Grenze hinaus, braucht aber Kennzeichen, Helm und Führerschein und darf auf vielen Radwegen nicht fahren. Für lange Landstraßen kann das passen, für die Stadt meist nicht. Beim Tero X gibt es diese Wahl nicht. Auch beim Dienstrad gelten für S-Pedelecs andere Regeln als für das gewöhnliche Pedelec mit ${a.wh}.</p>`; },
+  },
+});

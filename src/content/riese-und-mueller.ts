@@ -1,13 +1,13 @@
 import { markenSeite, stats } from './_marke';
 export default markenSeite({
-  id: 'riese-und-mueller', key: 'rm', idx: 4, order: 40, sources: ['marke_rm', 'bosch_drive_units', 'fev_6'], related: ['lastenrad', 's-pedelec', 'trekking-e-bike', 'dienstrad-rechner'],
+  id: 'riese-und-mueller', key: 'rm', order: 40, sources: ['marke_rm', 'bosch_drive_units', 'fev_6'], related: ['lastenrad', 's-pedelec', 'trekking-e-bike', 'dienstrad-rechner'],
   de: {
     slug: 'riese-und-mueller', nav: 'Riese & Müller', card: 'Alle Reihen von Riese & Müller mit Preis, Motor, Akku und HS-Versionen.',
     title: 'Riese und Müller 2026: alle E-Bike-Reihen und Preise',
     description: 'Riese und Müller 2026: alle E-Bike-Reihen von Nevo bis Load mit Preis, Motor und Akku laut Hersteller, dazu die HS-Versionen bis 45 km/h und was sie bedeuten.',
     h1: 'Riese und Müller: welche Reihe für welchen Zweck?',
     h2: 'Riese & Müller: Premium-E-Bikes, Lastenräder und Speed-Pedelecs',
-    intro: 'Riese & Müller aus Hessen baut hochpreisige E-Bikes, Lastenräder und S-Pedelecs. Geben Sie Budget und Radtyp ein: Sie sehen, welche Reihen in Frage kommen.',
+    intro: 'Riese & Müller aus Hessen baut hochpreisige E-Bikes, Lastenräder und S-Pedelecs. Sie sehen die Räder mit Foto und darunter alle Reihen.',
     resume: (H) => { const s = stats(H, 'rm'); return `Riese & Müller ist ein Hersteller aus Mühltal bei Darmstadt, der sich auf hochwertige E-Bikes spezialisiert hat. Auf der deutschen Website stehen ${H.num(s.n)} Reihen: Tourenräder wie Nevo und Charger, gefederte SUV-Räder wie Delite, Superdelite und Homage, urbane Räder wie Culture und UBN und eine breite Auswahl an Lastenrädern, von Carrie und Multicharger bis Load, Packster und Transporter. Die Preise reichen laut Hersteller von ${H.eur(s.von)} bis ${H.eur(s.bis)}; günstig ist hier nichts, dafür sind viele Reihen in mehreren Ausstattungen konfigurierbar. In ${H.num(s.s45)} Reihen gibt es HS-Versionen mit Bosch Performance Line Speed, also Speed-Pedelecs bis 45 km/h, die Führerschein AM, Versicherungskennzeichen und Helm verlangen. Antriebe kommen fast immer von Bosch, in einigen Reihen auch ein Pinion-Getriebe mit integriertem Motor. Den Namen sucht man als Riese und Müller; auf den Rädern steht Riese & Müller.`; },
     faqs: (H) => [
       { q: 'Warum sind Riese & Müller E-Bikes so teuer?', a: 'Die Räder sind hochwertig ausgestattet, oft mit Vollfederung, großen Akkus, Riemenantrieb und Komfortdetails, und werden in Deutschland entwickelt. Viele Reihen lassen sich konfigurieren, was den Preis nach oben treibt. Über ein Dienstrad wird ein teures Rad netto deutlich günstiger, weil Steuer und Abgaben auf die Rate entfallen.' },
@@ -26,7 +26,7 @@ export default markenSeite({
     description: 'Riese und Müller e-bikes in Germany 2026: every line from Nevo to Load with price, motor and battery per the maker, plus the 45 km/h HS versions and rules.',
     h1: 'Riese und Müller e-bikes: which line for which purpose?',
     h2: 'Riese & Müller: premium e-bikes, cargo bikes and speed pedelecs',
-    intro: 'Riese & Müller, based in Hesse, builds premium e-bikes, cargo bikes and S-Pedelecs. Enter your budget and bike type to see which lines are worth considering.',
+    intro: 'Riese & Müller, based in Hesse, builds premium e-bikes, cargo bikes and S-Pedelecs. You see the bikes with a photo and every line below.',
     resume: (H) => { const s = stats(H, 'rm'); return `Riese & Müller is a manufacturer from Mühltal near Darmstadt that specialises in high-end e-bikes. Its German website lists ${H.num(s.n)} lines: touring bikes such as Nevo and Charger, suspended SUV bikes such as Delite, Superdelite and Homage, urban bikes such as Culture and UBN, and a broad choice of cargo bikes, from Carrie and Multicharger to Load, Packster and Transporter. Prices run from ${H.eur(s.von)} to ${H.eur(s.bis)} according to the manufacturer; nothing here is cheap, but many lines can be configured in several specifications. In ${H.num(s.s45)} lines there are HS versions with the Bosch Performance Line Speed, meaning speed pedelecs up to 45 km/h that require an AM licence, an insurance plate and a helmet. Drives almost always come from Bosch, in some lines also a Pinion gearbox with integrated motor. People search for the brand as Riese und Müller; the bikes say Riese & Müller.`; },
     faqs: (H) => [
       { q: 'Why are Riese & Müller e-bikes so expensive?', a: 'The bikes are highly specified, often with full suspension, large batteries, belt drive and comfort details, and are developed in Germany. Many lines can be configured, which pushes the price up. As a company bike an expensive bike becomes much cheaper net, because tax and contributions do not apply to the rate.' },

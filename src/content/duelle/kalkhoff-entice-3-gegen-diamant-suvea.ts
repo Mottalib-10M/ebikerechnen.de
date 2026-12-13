@@ -1,0 +1,26 @@
+import { defineDe } from '../../lib/guide-types';
+import { paar } from './_h';
+const A = 'kalkhoff-entice-3', B = 'diamant-suvea';
+export default defineDe({
+  id: 'kalkhoff-entice-3-gegen-diamant-suvea', kind: 'duell', modelle: [A, B], sources: ['bosch_drive_units'], related: ['kalkhoff-entice-3', 'diamant-suvea', 'trekking-e-bike', 'dienstrad-rechner'],
+  de: {
+    nav: 'Kalkhoff Entice 3 gegen Diamant Suvea', card: 'Zwei deutsche SUV-Räder mit Bosch-Motor: Preis, Akku, Zuladung.',
+    title: 'Kalkhoff Entice 3 oder Diamant Suvea: SUV-Räder im Duell',
+    description: 'Kalkhoff Entice 3 oder Diamant Suvea: zwei SUV-E-Bikes mit Bosch Performance Line CX nach Datenblatt, mit Preis, Akku, Gewicht, Zuladung und Schaltung.',
+    h1: 'Kalkhoff Entice 3 oder Diamant Suvea?', h2: 'SUV-E-Bikes aus Deutschland: Entice 3 und Suvea nebeneinander',
+    intro: 'Beide Marken verkaufen über den Fachhandel, beide Räder haben den Bosch Performance Line CX, breite Reifen und volle Alltagsausstattung. Der Unterschied liegt bei Preis, Akku und Tragkraft.',
+    resume: (H) => { const { a, b, dp, dkg } = paar(H, A, B); return `Kalkhoff aus Cloppenburg und Diamant aus Sachsen bauen mit dem Entice 3 und dem Suvea Räder für dieselben Leute: Pendler, die am Wochenende auch Schotter fahren. Das Entice 3 beginnt bei ${a.p}, das Suvea bei ${b.p}; zwischen den Einstiegsversionen liegen ${dp}. Dafür bringt das Suvea je nach Ausstattung einen Akku bis ${b.wh} mit, beim Entice 3 ist bei ${a.wh} Schluss. Beim Gewicht trennen sie ${dkg}: ${a.kg} beim Kalkhoff, ${b.kg} beim Diamant. Für schwere Fahrer wichtig: Das Suvea darf ${b.zgg} wiegen, das Entice 3 ${a.zgg}. Beide gibt es mit Kettenschaltung oder mit Nabe und Riemen. Das günstigere Kalkhoff passt, wenn Ihre Wege kurz bis mittellang sind. Das Diamant lohnt sich bei langen Touren, viel Gepäck oder höherem Körpergewicht. Bei gleicher Ausstattung entscheidet am Ende oft, welcher Händler näher liegt.`; },
+    faqs: (H) => { const { a, b } = paar(H, A, B); return [
+      { q: 'Was bedeutet SUV bei Entice 3 und Suvea?', a: 'Die Hersteller meinen damit Trekkingräder mit breiteren Reifen, Federgabel und kräftigem Motor, dazu Schutzbleche, Licht und Gepäckträger. Sie rollen auf Asphalt etwas schwerer als schmale Trekkingräder, fahren dafür sicherer über Schotter, Wurzeln und Schienen. Für echtes Gelände fehlt der Federweg eines Mountainbikes. Für Alltag und Feldweg ist es eine vernünftige Mischung, die mit der Ausstattung schnell teurer wird.' },
+      { q: 'Lohnt sich beim Suvea die Version mit Riemen?', a: `Für Vielfahrer ja. Der Riemen braucht kein Öl, macht die Hose nicht schmutzig und hält deutlich länger als eine Kette. Die Enviolo-Nabe schaltet stufenlos und auch im Stand. Sie ist schwerer und etwas weniger sportlich. Beim Suvea reicht die Preisspanne von ${b.p} bis ${b.pb}; die Riemenversion liegt oberhalb des Einstiegs. Wer nur am Wochenende fährt, spart mit der Kettenschaltung.` },
+      { q: 'Trägt das Entice 3 auch schwere Fahrer?', a: `Kalkhoff gibt ${a.zgg} zulässiges Gesamtgewicht an. Nach Abzug des Rads bleiben ${a.frei} für Sie, Kleidung, Taschen und Schloss. Beim Suvea sind es ${b.frei}. Wer selbst über hundert Kilogramm wiegt und gern Gepäck mitnimmt, kommt beim Entice 3 an die Grenze und sollte das Diamant oder ein Rad mit noch höherer Freigabe ansehen.` },
+      { q: 'Welcher Akku reicht für Pendler mit diesen beiden Rädern?', a: `Für zehn bis fünfzehn Kilometer je Richtung reicht auch die kleinste Version des Entice 3 für mehrere Tage. Der größere Akku des Suvea mit ${b.wh} bringt Ihnen weniger Ladestopps und mehr Reserve im Winter, kostet aber Geld und Gewicht. Prüfen Sie, ob Sie das Rad am Arbeitsplatz laden dürfen; dann ist der kleine Akku fast immer genug.` },
+    ]; },
+    body: (H) => { const { a, b, dkg } = paar(H, A, B); return `<h2>Ausstattung: genauer hinsehen als auf den Preis</h2>
+<p>Beide Reihen bestehen aus mehreren Versionen, die sich in Schaltung, Bremsen, Display und Akku unterscheiden. Ein Entice 3 in der Spitzenversion kostet mit ${a.pb} mehr als ein einfaches Suvea. Vergleichen Sie deshalb nicht die Namen, sondern zwei konkrete Angebote mit gleichem Akku und gleicher Schaltungsart. Lassen Sie sich die genaue Modellbezeichnung aufschreiben, denn ältere Jahrgänge sehen fast gleich aus.</p>
+<h2>Der gleiche Motor, zwei Angaben</h2>
+<p>Kalkhoff nennt für den Bosch-Motor ${a.nm}, Diamant ${b.nm}. Dahinter stecken zwei Stufen derselben Motorfamilie: Bosch erlaubt bei neueren Einheiten ein Update, das mehr Drehmoment freischaltet. Am Berg spüren Sie das, in der Ebene nicht, weil der Motor ohnehin bei der gesetzlichen Grenze aufhört zu schieben. Fragen Sie den Händler, welcher Stand auf Ihrem Rad ist und ob das Update die Garantie berührt.</p>
+<h2>Probefahrt: darauf achten</h2>
+<p>Das Gewicht unterscheidet sich nur um ${dkg}, das merken Sie beim Fahren nicht. Anders ist es mit der Sitzposition: Das eine Rad sitzt aufrechter, das andere gestreckter, je nach Größe und Vorbau. Fahren Sie beide Räder auf demselben Weg, mit einer Steigung und einem Stück Schotter, und stellen Sie den Sattel vorher richtig ein. Nehmen Sie Ihre gefüllte Arbeitstasche mit.</p>`; },
+  },
+});

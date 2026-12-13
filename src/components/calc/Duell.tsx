@@ -1,0 +1,44 @@
+/** Duell zweier Räder : Fotos, Vorsprung, Tabelle, « für wen ». Statisch auf den geschriebenen Duellen, lebendig in
+ *  « Ihr eigenes Duell ». `links` : Adresse je Modell (die Routen bleiben außerhalb des Browser-Pakets). */
+import type { Modell } from '../../lib/engine/modelle';
+import { akkuMax } from '../../lib/engine/modelle';
+import { zeilen, vorsprung, fuerWen, fehlt, type L } from '../../lib/duell';
+import { formatMoney, formatNumber, formatDecimal } from '../../lib/format';
+
+export function Ring({ ms, l, links }: { ms: Modell[]; l: L; links: Record<string, string> }) {
+  const de = l === 'de';
+  return (
+    <div className="ring">
+      {ms.map((m) => (
+        <figure key={m.id}>
+          <div className="rad-bild"><img src={m.foto.datei} width={m.foto.breite} height={m.foto.hoehe} alt={m.foto.alt[l]} decoding="async" /><span className="rad-preis"><small>{de ? 'ab' : 'from'}</small>{formatMoney(m.preis_ab, 0, l)}</span></div>
+          <a href={links[m.id]} className="rad-name">{m.name}</a>
+          <p className="rad-werte"><span>{akkuMax(m) ? `${formatNumber(akkuMax(m), 0, l)} Wh` : de ? 'Akku k. A.' : 'Battery n/a'}</span><span>{m.gewicht ? `${formatDecimal(m.gewicht, 1, l)} kg` : de ? 'Gewicht k. A.' : 'Weight n/a'}</span></p>
+          <figcaption>{de ? 'Foto' : 'Photo'}: <a href={m.foto.seite} target="_blank" rel="nofollow noopener" className="underline">{m.foto.autor}</a>, <a href={m.foto.lizenzUrl} target="_blank" rel="nofollow noopener" className="underline">{m.foto.lizenz}</a></figcaption>
+        </figure>
+      ))}
+    </div>
+  );
+}
+export function Vorn({ ms, l }: { ms: Modell[]; l: L }) {
+  const v = vorsprung(ms, l);
+  if (!v.length) return <p className="text-navy-800">{l === 'de' ? 'Zu wenig gemeinsame Angaben für ein Urteil.' : 'Too few shared figures for a verdict.'}</p>;
+  return <div className="vorn">{v.map((x) => <div key={x.id}><small>{x.titel}</small><strong>{x.m.name}</strong><span>{x.detail}</span></div>)}</div>;
+}
+export function Tabelle({ ms, l }: { ms: Modell[]; l: L }) {
+  const nv = fehlt(l);
+  return (
+    <div data-vergleich-tabelle className="border border-navy-300">
+      <div className="grid grid-cols-2 gap-3 bg-schwarz px-3 py-2 text-sm font-bold text-white">{ms.map((m) => <span key={m.id}>{m.name}</span>)}</div>
+      {zeilen(ms, l).map(([a, ...w]) => (
+        <div key={a} className="border-t border-navy-200 px-3 py-2"><p className="text-sm font-medium text-navy-700">{a}</p><div className="grid grid-cols-2 gap-3 tabular-nums text-navy-900">{w.map((x, i) => <span key={i} className={x === nv ? 'italic text-navy-600' : ''}>{x}</span>)}</div></div>
+      ))}
+    </div>
+  );
+}
+export function FuerWen({ ms, l, links }: { ms: Modell[]; l: L; links: Record<string, string> }) {
+  return <ul className="m-0 list-none space-y-2 p-0 text-navy-900">{fuerWen(ms, l).map(([m, t]) => <li key={m.id}><a href={links[m.id]} className="font-semibold text-accent-700 underline">{m.name}</a>: {t}</li>)}</ul>;
+}
+export function Quellen({ ms, l, datum }: { ms: Modell[]; l: L; datum: string }) {
+  return <p className="text-sm text-navy-700">{l === 'de' ? 'Quellen: Websites der Hersteller, ' : 'Sources: manufacturers’ websites, '}{ms.map((m, i) => <span key={m.id}>{i ? ', ' : ''}<a href={m.quelle} target="_blank" rel="nofollow noopener" className="underline">{m.name}</a></span>)}{l === 'de' ? `, gelesen am ${datum}. Händlerpreise können abweichen.` : `, read on ${datum}. Dealer prices may differ.`}</p>;
+}

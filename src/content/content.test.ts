@@ -5,7 +5,8 @@
  */
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
-import { PAGES } from '../lib/guides';
+import { PAGES, DE_PAGES } from '../lib/guides';
+import { KATALOG } from './_katalog';
 import { HOME } from './accueil';
 import { helpers } from '../lib/helpers';
 import type { PageText } from '../lib/guide-types';
@@ -30,17 +31,19 @@ function verifie(x: PageText, lang: 'de' | 'en', plancher: number) {
 describe('accueil', () => { for (const lang of ['de', 'en'] as const) it(lang, () => verifie(HOME[lang], lang, 2000)); });
 describe('pages', () => {
   for (const p of PAGES) for (const lang of ['de', 'en'] as const) it(`${p.id} ${lang}`, () => verifie(p[lang], lang, 520));
+  for (const p of DE_PAGES) it(`${p.id} de`, () => verifie({ slug: p.id, ...p.de }, 'de', 520));
+  for (const lang of ['de', 'en'] as const) it(`catalogue ${lang}`, () => verifie(KATALOG[lang], lang, 520));
   it('une question de FAQ ne paraît que sur une page (§7)', () => {
     for (const lang of ['de', 'en'] as const) {
       const H = helpers(lang), vues = new Map<string, string>();
-      for (const [id, x] of [['accueil', HOME[lang]] as const, ...PAGES.map((p) => [p.id, p[lang]] as const)]) for (const f of x.faqs(H) as Array<{ q: string; a: string }>) { expect(vues.get(f.q), `« ${f.q} » : ${id}`).toBeUndefined(); vues.set(f.q, id); }
+      for (const [id, x] of [['accueil', HOME[lang]] as const, ['catalogue', KATALOG[lang]] as const, ...PAGES.map((p) => [p.id, p[lang]] as const), ...(lang === 'de' ? DE_PAGES.map((p) => [p.id, { slug: p.id, ...p.de }] as const) : [])]) for (const f of x.faqs(H) as Array<{ q: string; a: string }>) { expect(vues.get(f.q), `« ${f.q} » : ${id}`).toBeUndefined(); vues.set(f.q, id); }
     }
   });
   it('aucun nombre de 3 chiffres ou plus en dur dans les textes (les montants viennent de params)', () => {
-    for (const id of [...PAGES.map((p) => p.id), 'accueil']) {
+    for (const id of [...PAGES.map((p) => p.id), 'accueil', '_katalog', ...DE_PAGES.map((p) => `${p.kind === 'duell' ? 'duelle' : 'raeder'}/${p.id}`)]) {
       const src = readFileSync(new URL(`./${id}.ts`, import.meta.url), 'utf8')
         .replace(/^\s*(id|order|mini|related|sources|group|slug|outil)\b.*$/gm, '').replace(/^(import|const|export const) .*$/gm, '')
-        .replace(/\$\{[^}]*\}/g, '').replace(/\b(19|20)\d\d\b/g, '').replace(/100 ?%/g, '').replace(/H\.pct\(100, 0\)/g, '').replace(/\* 100\b/g, '');
+        .replace(/\$\{[^}]*\}/g, '').replace(/\b(19|20)\d\d\b/g, '').replace(/Game 160(\.7)?/g, '').replace(/100 ?%/g, '').replace(/H\.pct\(100, 0\)/g, '').replace(/\* 100\b/g, '');
       expect(src.match(/(?<![\w.,-])\d{3,}(?![\w])|\d{1,3}(?:[   .,]\d{3})+/g), `${id} : chiffres écrits en dur`).toBeNull();
     }
   });
@@ -54,7 +57,7 @@ describe('pages', () => {
     }
   });
   it('pages liées existantes', () => {
-    const ids = new Set(['home', 'method', 'about', ...PAGES.map((p) => p.id)]);
-    for (const p of PAGES) for (const r of p.related) expect(ids.has(r), `${p.id} → ${r}`).toBe(true);
+    const ids = new Set(['home', 'method', 'about', ...PAGES.map((p) => p.id), ...DE_PAGES.map((p) => p.id)]);
+    for (const p of [...PAGES, ...DE_PAGES]) for (const r of p.related) expect(ids.has(r), `${p.id} → ${r}`).toBe(true);
   });
 });

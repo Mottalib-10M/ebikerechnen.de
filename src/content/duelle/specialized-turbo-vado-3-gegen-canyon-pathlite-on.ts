@@ -1,0 +1,26 @@
+import { defineDe } from '../../lib/guide-types';
+import { paar } from './_h';
+const A = 'specialized-turbo-vado-3', B = 'canyon-pathlite-on-7-suv';
+export default defineDe({
+  id: 'specialized-turbo-vado-3-gegen-canyon-pathlite-on', kind: 'duell', modelle: [A, B], sources: ['bosch_drive_units'], related: ['trekking-e-bike', 'specialized-turbo-vado-3', 'e-bike-kaufen', 'dienstrad-rechner'],
+  de: {
+    nav: 'Specialized Vado 3 gegen Canyon Pathlite:ON', card: 'Fachhandel gegen Versand: zwei Trekkingräder mit großem Akku.',
+    title: 'Specialized Turbo Vado 3 oder Canyon Pathlite:ON kaufen?',
+    description: 'Specialized Turbo Vado 3 oder Canyon Pathlite:ON 7 SUV: Preis, Akku, Motor, Gewicht und Zuladung nach Datenblatt, dazu Händlerkauf, Versand und Dienstrad.',
+    h1: 'Specialized Turbo Vado 3 oder Canyon Pathlite:ON?', h2: 'Fachhandel oder Versand: zwei Pendlerräder im Vergleich',
+    intro: 'Das Turbo Vado 3 steht beim Händler, das Pathlite:ON 7 SUV kommt im Karton. Beide sind Alltagsräder mit starkem Motor, Licht und Gepäckträger. Der Preisabstand ist groß, der Gewichtsunterschied klein.',
+    resume: (H) => { const { a, b, dp, dkg } = paar(H, A, B); return `Wer täglich pendelt, landet oft bei genau dieser Frage: das Specialized vom Händler oder das Canyon aus dem Netz. Das Turbo Vado 3 4.0 kostet ${a.p}, das Pathlite:ON 7 SUV ${b.p}, das sind ${dp} Unterschied. Beim Gewicht liegen beide eng zusammen, ${a.kg} gegen ${b.kg}, also ${dkg}. Das Vado 3 bringt ab Werk einen Akku von ${a.wh} mit, das Canyon je nach Bestellung ${b.whk} oder ${b.wh}. Beim Drehmoment nennt Specialized ${a.nm}, Canyon ${b.nm} für den Bosch-Motor, der sich per Update stärker einstellen lässt. Canyon gibt mit ${b.zgg} ein ungewöhnlich hohes zulässiges Gesamtgewicht an, Specialized nennt auf der Produktseite keines. Der Aufpreis beim Vado zahlt also vor allem den größeren Akku, die Sperrfunktionen und den Händler in der Nähe. Wer selbst schraubt, spart mit dem Canyon viel Geld.`; },
+    faqs: (H) => { const { a, b } = paar(H, A, B); return [
+      { q: 'Wer repariert ein Canyon E-Bike, wenn etwas kaputtgeht?', a: 'Canyon verkauft direkt und arbeitet mit Servicepartnern, dazu gibt es Werkstätten, die Räder fremder Marken annehmen. Motor und Akku stammen von Bosch, dafür gibt es ein dichtes Händlernetz. Fragen Sie vor dem Kauf in Ihrer Wunschwerkstatt, ob sie Versandräder wartet und Garantiefälle abwickelt. Lehnt sie ab, ist das ein gutes Argument für ein Rad vom örtlichen Händler.' },
+      { q: 'Wie weit kommt das Turbo Vado 3 mit einer Ladung?', a: `Specialized nennt bis zu ${a.km} mit dem Akku von ${a.wh}. Solche Werte gelten für geringe Unterstützung, flache Strecke und mildes Wetter. Im Alltag mit viel Hilfe, Stopps und Gepäck sollten Sie mit deutlich weniger rechnen, im Winter noch einmal mit einem Abschlag. Für einen Arbeitsweg von fünfzehn Kilometern reicht eine Ladung trotzdem mehrere Tage.` },
+      { q: 'Kann man das Canyon Pathlite:ON als Dienstrad leasen?', a: 'Canyon wirbt auf der Produktseite selbst mit Leasing über den Arbeitgeber, es hängt aber davon ab, mit welchem Anbieter Ihr Betrieb zusammenarbeitet. Nicht jeder Leasinganbieter akzeptiert Versandhändler. Fragen Sie zuerst in der Personalabteilung nach dem Anbieter und dann im Bestellprozess von Canyon nach genau diesem Namen. Beim Specialized läuft der Antrag über den Händler.' },
+      { q: 'Gibt es beide Räder mit tiefem Einstieg?', a: 'Ja. Specialized bietet das Turbo Vado 3 mit Diamantrahmen und als Step-Through an, Canyon führt das Pathlite:ON SUV ebenfalls in einer Form mit tiefem Einstieg. Unsere Fotos zeigen bei beiden Rädern diese bequeme Form. Wer oft mit Kindersitz oder vollem Gepäckträger aufsteigt, sollte sie nehmen, denn das Bein nach hinten zu schwingen geht dann nicht mehr.' },
+    ]; },
+    body: (H) => { const { a, b, dp } = paar(H, A, B); return `<h2>Was der Händler wert ist</h2>
+<p>Ein Teil der ${dp} Unterschied ist Beratung: Rahmengröße anpassen, erste Inspektion, schnelle Hilfe, wenn der Motor streikt. Beim Canyon stellen Sie Lenker und Sattel selbst ein und bringen das Rad im Schadensfall zum Partnerbetrieb. Wer schon E-Bikes gefahren ist und seine Größe kennt, kommt damit gut zurecht. Wer zum ersten Mal kauft, unterschätzt oft, wie viel eine falsch eingestellte Sitzposition ausmacht.</p>
+<h2>Akku und Motor im Alltag</h2>
+<p>Der Akku des Vado 3 ist mit ${a.wh} auf lange Strecken ausgelegt. Beim Pathlite:ON können Sie sich für ${b.wh} entscheiden und liegen dann fast gleichauf. Der Specialized-Motor zeigt mit ${a.nm} den höheren Wert, beide ziehen beladen jeden normalen Berg hinauf. Entscheidender ist, wie leise sie laufen und wie natürlich die Hilfe einsetzt, und das sagt kein Datenblatt.</p>
+<h2>Diebstahlschutz und Extras</h2>
+<p>Specialized baut eine digitale Sperre für Motor und Akku ein, die das Rad für Diebe unattraktiver macht. Canyon bietet über die Bosch-App vergleichbare Funktionen, teils gegen Gebühr. Ein gutes Schloss ersetzt beides nicht. Rechnen Sie bei beiden Rädern ein solides Bügel- oder Faltschloss und eine Versicherung ein, bevor Sie die Endpreise vergleichen. Das zulässige Gesamtgewicht von ${b.zgg} beim Canyon ist für schwere Fahrer ein echter Vorteil.</p>`; },
+  },
+});

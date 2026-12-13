@@ -5,7 +5,7 @@ import type { MiniInput } from '../mini-types';
 export const MODELL_LINK = (l: L, seite: string) => `/${l}/${seite}/`;
 export const KAT_LABEL: Record<Kategorie, [string, string]> = {
   trekking: ['Trekking', 'trekking'], city: ['City', 'city'], emtb: ['E-MTB', 'e-MTB'], lastenrad: ['Lastenrad', 'cargo bike'],
-  spedelec: ['S-Pedelec', 'S-Pedelec'], klapprad: ['Klapprad', 'folding bike'], suv: ['SUV-E-Bike', 'SUV e-bike'],
+  spedelec: ['S-Pedelec', 'S-Pedelec'], klapprad: ['Klapprad', 'folding bike'], suv: ['SUV-E-Bike', 'SUV e-bike'], kompakt: ['Kompaktrad', 'compact bike'],
 };
 export const modellOptions = (filter?: (k: Kategorie[]) => boolean) => MODELLE.filter((m) => !filter || filter(m.kategorie)).map((m, i) => ({ value: String(MODELLE.indexOf(m) + 1), label: m.name, i }));
 export const MODELL_IN = (l: L, id: string, label: string, filter?: (k: Kategorie[]) => boolean, def = 0): MiniInput => ({

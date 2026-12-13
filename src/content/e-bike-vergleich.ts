@@ -1,7 +1,7 @@
 import { defineGuide } from '../lib/guide-types';
 import { modelle } from './_tabellen';
 export default defineGuide({
-  id: 'e-bike-vergleich', group: 'kaufen', order: 50, mini: 'vergleich',
+  id: 'e-bike-vergleich', group: 'kaufen', order: 50, duell: true,
   sources: ['hersteller_kalkhoff_entice_3', 'hersteller_diamant_suvea', 'hersteller_specialized_turbo_tero', 'hersteller_tern_orox', 'bosch_drive_units'],
   related: ['e-bike-herren', 'e-bike-damen', 'bosch-e-bike', 'dienstrad-rechner'],
   de: {
@@ -10,8 +10,8 @@ export default defineGuide({
     description: 'E-Bike-Vergleich nach Datenblatt: Preis, Motor, Drehmoment, Akku, Gewicht und zulässiges Gesamtgewicht zweier Modelle nebeneinander, ohne jede Testnote.',
     h1: 'E-Bike-Vergleich: zwei Modelle nebeneinander',
     h2: 'Der E-Bike-Vergleich nach Datenblatt statt Testnote',
-    intro: 'Dieser E-Bike-Vergleich stellt zwei Modelle nach den Angaben der Hersteller nebeneinander. Wählen Sie Modell A und B: Sie sehen Preisunterschied, Drehmoment, Akku, Gewicht und Zuladung.',
-    resume: (H) => `Ein E-Bike-Vergleich ist nur so gut wie die Zahlen, auf denen er beruht. Wir vergeben keine Testnoten und haben keine Räder im Labor gefahren; wir stellen die Angaben der Hersteller nebeneinander, die wir auf deren deutschen Websites gelesen haben, mit Lesedatum. Das hat Grenzen: Ein Datenblatt sagt nichts darüber, wie sich ein Motor anfühlt oder wie bequem ein Sattel ist. Es sagt aber verlässlich, was ein Rad kostet, wie stark der Motor ist, wie groß der Akku, wie schwer das Rad und wie viel es tragen darf. Fehlt eine Angabe, steht dort k. A., und wir schätzen sie nicht. Die ${H.num(H.M.MODELLE.length)} Modelle dieser Website reichen vom Trekkingrad über das SUV-Rad und das E-Mountainbike bis zum Lastenrad und zum S-Pedelec. Für den Vergleich innerhalb eines Typs zählen vor allem Preis, Akku und Gewicht; zwischen den Typen entscheidet zuerst Ihr Einsatz.`,
+    intro: 'Dieser E-Bike-Vergleich stellt zwei Modelle nach den Angaben der Hersteller nebeneinander. Wählen Sie Ihr eigenes Duell: Sie sehen, wer bei Preis, Akku, Gewicht, Motor und Zuladung vorn liegt.',
+    resume: (H) => `Ein E-Bike-Vergleich ist nur so gut wie die Zahlen, auf denen er beruht. Wir vergeben keine Testnoten und haben keine Räder im Labor gefahren; wir stellen die Angaben der Hersteller nebeneinander, die wir auf deren deutschen Websites gelesen haben, mit Lesedatum. Das hat Grenzen: Ein Datenblatt sagt nichts darüber, wie sich ein Motor anfühlt oder wie bequem ein Sattel ist. Es sagt aber verlässlich, was ein Rad kostet, wie stark der Motor ist, wie groß der Akku, wie schwer das Rad und wie viel es tragen darf. Fehlt eine Angabe, steht dort « nicht angegeben », und wir schätzen sie nicht. Die ${H.num(H.M.MODELLE.length)} Modelle dieser Website reichen vom Trekkingrad über das SUV-Rad und das E-Mountainbike bis zum Lastenrad und zum S-Pedelec. Für den Vergleich innerhalb eines Typs zählen vor allem Preis, Akku und Gewicht; zwischen den Typen entscheidet zuerst Ihr Einsatz.`,
     faqs: (H) => [
       { q: 'Warum vergeben Sie keine Testsieger?', a: 'Weil wir die Räder nicht selbst unter gleichen Bedingungen gefahren und gemessen haben. Eine Note ohne eigenen Test wäre eine Meinung, keine Information. Wir zeigen, was die Hersteller angeben, mit Quelle und Datum, und überlassen die Probefahrt Ihnen. Testberichte von Zeitschriften ergänzen das, ersetzen aber nicht die eigene Probefahrt.' },
       { q: 'Welche Angaben sind beim Vergleich am wichtigsten?', a: 'Innerhalb eines Radtyps: Preis, Akkukapazität, Gewicht und zulässiges Gesamtgewicht. Drehmoment zählt, wenn Sie bergig wohnen oder Last fahren. Die Schaltung entscheidet über Pflegeaufwand und Fahrgefühl. Und die Rahmengröße entscheidet, ob das Rad überhaupt passt. Fehlt eine Angabe im Datenblatt, fragen Sie den Hersteller schriftlich danach.' },
@@ -29,7 +29,7 @@ ${modelle(H)}
     description: 'E-bike comparison by data sheet: price, motor, torque, battery, weight and permissible total weight of two models side by side, with no test scores at all.',
     h1: 'E-bike comparison: two models side by side',
     h2: 'An e-bike comparison by data sheet, not test score',
-    intro: 'This e-bike comparison puts two models side by side using the manufacturers’ figures. Choose model A and B to see the price gap, torque, battery, weight and payload.',
+    intro: 'This e-bike comparison puts two models side by side using the manufacturers’ figures. Choose your own pair to see which leads on price, battery, weight, motor and payload.',
     resume: (H) => `An e-bike comparison is only as good as the figures behind it. We award no test scores and have not ridden bikes in a lab; we put side by side the manufacturers’ figures that we read on their German websites, with the date read. That has limits: a data sheet says nothing about how a motor feels or how comfortable a saddle is. It does say reliably what a bike costs, how strong the motor is, how big the battery, how heavy the bike and how much it may carry. Where a figure is missing, it says n/a, and we do not estimate it. The ${H.num(H.M.MODELLE.length)} models on this website range from trekking and SUV bikes and e-mountain bikes to cargo bikes and an S-Pedelec. Within one type, price, battery and weight matter most; between types, your use decides first.`,
     faqs: (H) => [
       { q: 'Why do you not name test winners?', a: 'Because we have not ridden and measured the bikes ourselves under equal conditions. A score without our own test would be an opinion, not information. We show what manufacturers state, with source and date, and leave the test ride to you. Magazine test reports add to this but do not replace your own test ride.' },

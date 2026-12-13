@@ -1,0 +1,26 @@
+import { defineDe } from '../../lib/guide-types';
+import { paar } from './_h';
+const A = 'cube-trike-family-hybrid', B = 'chike-e-kids';
+export default defineDe({
+  id: 'cube-trike-family-gegen-chike-e-kids', kind: 'duell', modelle: [A, B], sources: ['bosch_drive_units'], related: ['lastenrad', 'lastenrad-foerderung', 'tern-gsd-gegen-urban-arrow-family', 'dienstrad-rechner'],
+  de: {
+    nav: 'Cube Trike Family gegen Chike E-Kids', card: 'Dreirad mit Kabine hinten oder vorn: Preis, Gewicht, Fahrgefühl.',
+    title: 'Cube Trike Family oder Chike E-Kids: Dreiräder im Duell',
+    description: 'Cube Trike Family Hybrid oder Chike E-Kids: zwei Lastendreiräder für Kinder nach Datenblatt, mit Preis, Gewicht, Akku, Neigetechnik und Platz für die Kabine.',
+    h1: 'Cube Trike Family oder Chike E-Kids?', h2: 'Drei Räder für zwei Kinder: Kabine hinten oder Kabine vorn',
+    intro: 'Beide Räder stehen auf drei Rädern, beide haben eine Kabine für zwei Kinder und beide legen sich in die Kurve. Beim Cube sitzen die Kinder hinten, beim Chike vorn. Beim Gewicht liegen sie weit auseinander.',
+    resume: (H) => { const { a, b, dkg } = paar(H, A, B); return `Ein Dreirad fällt an der Ampel nicht um, das ist sein größter Vorteil. Das Cube Trike Family Hybrid und das Chike E-Kids kippen trotzdem nicht starr, sondern neigen sich in Kurven, sodass sie sich fast wie ein Fahrrad fahren. Beim Preis starten beide bei ${a.p}; die teureren Versionen kosten ${a.pb} beim Cube und ${b.pb} beim Chike. Deutlich ist der Unterschied beim Gewicht: ${a.kg} wiegt das Cube, ${b.kg} das Chike, also ${dkg} weniger. Das Cube gleicht das mit der Bosch Cargo Line und einem Akku von ${a.whk} bis ${a.wh} aus, das Chike fährt mit Shimano und ${b.whk} oder ${b.wh}. Beim Cube liegt die Kabine über den zwei Hinterrädern, Sie sehen die Kinder nicht, dafür lenkt sich das Rad direkt. Beim Chike sitzen sie vor Ihnen, und das Rad bleibt schmal genug für die meisten Haustüren.`; },
+    faqs: (H) => { const { a, b } = paar(H, A, B); return [
+      { q: 'Kann man mit einem Lastendreirad normale Radwege benutzen?', a: `Rechtlich ja, beide sind Pedelecs. Praktisch zählt die Breite: Das Chike misst laut Hersteller dreiundsiebzig Zentimeter und passt durch die meisten Poller, das Cube ist hinten breiter. Enge Radwege, Umlaufsperren und hohe Bordsteine sind mit drei Rädern lästiger als mit zwei. Fahren Sie Ihren Weg zur Kita vor dem Kauf einmal mit einem Testrad ab und achten Sie auf jede Engstelle.` },
+      { q: 'Wie fühlt sich die Neigetechnik beim Fahren an?', a: 'Nach einigen Minuten fast wie ein normales Fahrrad. Das Rad legt sich in die Kurve, und alle drei Räder behalten Bodenkontakt. Ungewohnt ist das Anhalten: Sie lassen die Füße auf den Pedalen oder stellen nur einen ab. Üben Sie ohne Kinder auf einem leeren Parkplatz, vor allem enge Kurven und das Bremsen auf nasser Fahrbahn. Starre Dreiräder fahren sich ganz anders.' },
+      { q: 'Wie schwer dürfen die Kinder im Chike E-Kids sein?', a: `Chike nennt sechzig Kilogramm für die Kabine, dazu Gepäck in Kisten und auf dem Träger. Das reicht für zwei Kinder bis ins Grundschulalter. Insgesamt darf das Rad ${b.zgg} wiegen; nach Abzug des Rads bleiben ${b.frei} für alle zusammen. Cube gibt für das Trike eine eigene Tabelle zur Gewichtsverteilung heraus, die Sie sich beim Händler zeigen lassen sollten.` },
+      { q: 'Wo stellt man ein Dreirad mit Kabine am besten ab?', a: `In einer Garage, einem Fahrradkeller mit Rampe oder einer Box im Hof. Mit ${a.kg} trägt niemand das Cube eine Treppe hinauf, und auch das Chike ist mit ${b.kg} kein Rad für den Flur. Messen Sie Tür und Wendeplatz. Steht das Rad draußen, braucht es eine Plane, zwei gute Schlösser und eine Versicherung, die Lastenräder in dieser Preisklasse ausdrücklich einschließt.` },
+    ]; },
+    body: (H) => { const { a, b, dkg } = paar(H, A, B); return `<h2>Kinder vorn oder hinten</h2>
+<p>Vorn haben Sie die Kinder im Blick, hören jeden Streit und sehen, ob ein Arm aus der Kabine ragt. Hinten sind sie besser vor Wind geschützt, und Sie schauen auf die Straße statt auf ein Dach. Mit kleinen Kindern mögen die meisten Eltern sie vorn, mit größeren ist es fast egal. Setzen Sie die Kinder bei der Probefahrt hinein; manche lieben die Kabine, andere wollen nach zwei Minuten wieder heraus.</p>
+<h2>Was ${dkg} mehr im Alltag bedeuten</h2>
+<p>Solange der Motor schiebt, fällt das Gewicht des Cube kaum auf. Sie merken es beim Rangieren, an einer Stufe oder wenn der Akku leer ist. Das Chike lässt sich zur Not noch von einer Person drehen und schieben. Dafür steht das Cube beladen sehr ruhig und hat mit dem großen Akku von ${a.wh} eine Reichweite, die für eine ganze Woche Kita reicht. Wer am Hang wohnt, wird den starken Motor schätzen.</p>
+<h2>Versionen und Nutzung nach der Kitazeit</h2>
+<p>Beide Hersteller bauen dasselbe Fahrwerk auch ohne Kabine: Cube als Cargo- und Pritschenversion, Chike als E-Cargo mit offener Plattform. Wer schon beim Kauf an später denkt, fragt nach Umbauteilen. Beim Chike heißt die günstigere Ausstattung SE; sie hat den kleineren Akku mit ${b.whk}. Für kurze Wege in der Stadt genügt er, für Ausflüge am Wochenende lohnt sich der größere mit ${b.wh}.</p>`; },
+  },
+});

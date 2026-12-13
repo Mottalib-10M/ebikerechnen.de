@@ -1,13 +1,13 @@
 import { markenSeite, stats } from './_marke';
 export default markenSeite({
-  id: 'cube-e-bike', key: 'cube', idx: 3, order: 20, sources: ['marke_cube', 'bosch_drive_units', 'stvg_1'], related: ['e-mtb', 'trekking-e-bike', 'haibike', 'e-bike-guenstig'],
+  id: 'cube-e-bike', key: 'cube', order: 20, sources: ['marke_cube', 'bosch_drive_units', 'stvg_1'], related: ['e-mtb', 'trekking-e-bike', 'haibike', 'e-bike-guenstig'],
   de: {
     slug: 'cube-e-bike', nav: 'Cube', card: 'Alle Hybrid-Reihen von Cube mit Preis, Motor und Akku laut Hersteller.',
     title: 'Cube E-Bike 2026: alle Hybrid-Reihen, Preise, Motoren',
     description: 'Cube E-Bike 2026: alle Hybrid-Reihen von Editor bis Stereo mit Preis, Motor und Akku laut deutscher Website von Cube, mit dem einzigen S-Pedelec der Marke.',
     h1: 'Cube E-Bike: welche Hybrid-Reihe passt?',
     h2: 'Cube-E-Bikes: das breiteste Programm der fünf Marken',
-    intro: 'Cube nennt seine E-Bikes Hybrid und hat sie für fast jeden Einsatz im Programm. Geben Sie Budget und Radtyp ein: Sie sehen die Cube-Reihen, die in Frage kommen.',
+    intro: 'Cube nennt seine E-Bikes Hybrid und hat sie für fast jeden Einsatz im Programm. Sie sehen die Cube-Räder mit Foto und darunter alle Reihen mit Preis.',
     resume: (H) => { const s = stats(H, 'cube'); return `Cube, ein Hersteller aus der Oberpfalz, verkauft seine E-Bikes unter dem Zusatz Hybrid, und das Programm ist breit: Auf der deutschen Website stehen ${H.num(s.n)} Reihen, vom urbanen Editor über die Trekkingräder Kathmandu, Touring und Nuride bis zu den E-Mountainbikes Reaction, Stereo und AMS, dazu Klapp-, Kompakt-, Longtail-, Lasten- und Dreiräder. Die Preise reichen laut Hersteller von ${H.eur(s.von)} bis ${H.eur(s.bis)}; die günstigste Reihe aller fünf Marken, die wir gelesen haben, stammt von Cube. Fast alle Reihen fahren mit Bosch-Motoren, die Stereo Hybrid teils mit einem Motor von DJI. Mit dem Kathmandu Hybrid 45 hat Cube ein S-Pedelec bis 45 km/h im Programm. Einen tiefen Einstieg bieten laut Website ${H.num(s.tief)} Reihen, vor allem bei den Trekking- und Cityrädern. Wer ein Rad für einen bestimmten Zweck sucht, findet bei Cube meist eine passende Reihe in mehreren Preisstufen.`; },
     faqs: (H) => [
       { q: 'Welches Cube-E-Bike ist das günstigste?', a: `Laut deutscher Website beginnt die Editor-Hybrid-Reihe bei ${H.eur(stats(H, 'cube').von)}. Sie ist ein leichtes Stadtrad mit Nabenmotor oder kleinem Mittelmotor und kleinerem Akku. Für Touren und Steigungen sind die Trekkingreihen mit Performance-Line-Motor die bessere Wahl, sie kosten entsprechend mehr. Für Gelände sind Reaction und Stereo die Wahl.` },
@@ -26,7 +26,7 @@ export default markenSeite({
     description: 'Cube e-bikes in Germany 2026: every Hybrid line from Editor to Stereo with price, motor and battery per Cube’s German website, including its only S-Pedelec.',
     h1: 'Cube e-bikes: which Hybrid line fits?',
     h2: 'Cube e-bikes: the widest range of the five brands',
-    intro: 'Cube calls its e-bikes Hybrid and has them for almost every use. Enter your budget and bike type to see the Cube lines worth considering.',
+    intro: 'Cube calls its e-bikes Hybrid and has them for almost every use. You see the Cube bikes with a photo and every line with its price below.',
     resume: (H) => { const s = stats(H, 'cube'); return `Cube, a manufacturer from the Upper Palatinate in Bavaria, sells its e-bikes under the name Hybrid, and the range is wide: its German website lists ${H.num(s.n)} lines, from the urban Editor through the Kathmandu, Touring and Nuride trekking bikes to the Reaction, Stereo and AMS e-mountain bikes, plus folding, compact, longtail, cargo and three-wheeled bikes. Prices run from ${H.eur(s.von)} to ${H.eur(s.bis)} according to the manufacturer; the cheapest line of all five brands we read is a Cube. Almost all lines use Bosch motors, the Stereo Hybrid partly a DJI motor. With the Kathmandu Hybrid 45, Cube has an S-Pedelec up to 45 km/h. According to the website ${H.num(s.tief)} lines offer a low step-through, mainly trekking and city bikes. If you want a bike for a specific purpose, Cube usually has a line in several price steps.`; },
     faqs: (H) => [
       { q: 'Which Cube e-bike is the cheapest?', a: `According to the German website the Editor Hybrid line starts at ${H.eur(stats(H, 'cube').von)}. It is a light city bike with a hub motor or small mid-drive and a smaller battery. For touring and hills the trekking lines with a Performance Line motor are the better choice, and they cost more.` },

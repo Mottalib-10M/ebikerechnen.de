@@ -1,13 +1,13 @@
 import { markenSeite, stats } from './_marke';
 export default markenSeite({
-  id: 'haibike', key: 'haibike', idx: 2, order: 30, sources: ['marke_haibike', 'bosch_drive_units', 'stvg_1'], related: ['e-mtb', 'cube-e-bike', 'bosch-e-bike', 'trekking-e-bike'],
+  id: 'haibike', key: 'haibike', order: 30, sources: ['marke_haibike', 'bosch_drive_units', 'stvg_1'], related: ['e-mtb', 'cube-e-bike', 'bosch-e-bike', 'trekking-e-bike'],
   de: {
     slug: 'haibike', nav: 'Haibike', card: 'Alle Haibike-Reihen vom Trekking bis zum Enduro mit Preis und Motor.',
     title: 'Haibike 2026: alle E-Bike-Reihen, Preise und Motoren',
     description: 'Haibike 2026: alle E-Bike-Reihen von Trekking über AllMtn bis Hybe mit Preis, Motor und Akku laut deutscher Website, und welche Reihe zu Ihrem Gelände passt.',
     h1: 'Haibike: welches E-Bike aus dem Programm?',
     h2: 'Haibike-E-Bikes: vom Trekkingrad bis zum Enduro',
-    intro: 'Haibike ist vor allem für E-Mountainbikes bekannt, baut aber auch Trekking- und SUV-Räder. Geben Sie Budget und Radtyp ein: Sie sehen die Haibike-Reihen, die passen.',
+    intro: 'Haibike ist vor allem für E-Mountainbikes bekannt, baut aber auch Trekking- und SUV-Räder. Die Tabelle zeigt alle Haibike-Reihen mit Preis, Motor und Akku.',
     resume: (H) => { const s = stats(H, 'haibike'); return `Haibike gehört zu den Marken, die das E-Mountainbike früh bekannt gemacht haben, und das Programm zeigt es: Von den ${H.num(s.n)} Reihen auf der deutschen Website sind die meisten E-MTBs, vom Hardtail Alltrack über die Trail- und All-Mountain-Fullys bis zu Enduro-Rädern wie Nduro und Hybe. Daneben gibt es Trekkingräder und mit Adventr ein gefedertes SUV-Rad für Tour und Alltag. Die Preise reichen laut Hersteller von ${H.eur(s.von)} bis ${H.eur(s.bis)}. Haibike verbaut Motoren von Bosch und Yamaha, im leichten Lyke den Fazua Ride 60 und in einigen Carbonmodellen ein Pinion-Getriebe mit Motor. Einen tiefen Einstieg gibt es laut Website vor allem bei den Trekking- und Adventr-Reihen, eine Version bis 45 km/h haben wir nicht gefunden. Wer ein E-MTB sucht, findet hier für fast jedes Gelände eine Reihe; wer pendelt, schaut auf Trekking und Adventr.`; },
     faqs: (H) => [
       { q: 'Welches Haibike für Einsteiger ins E-MTB?', a: `Ein Hardtail wie die Alltrack-Reihe ist der günstigste Einstieg, laut Website ab ${H.eur(stats(H, 'haibike').von)}. Es reicht für Forstwege und leichte Trails. Wer regelmäßig technische Abfahrten fährt, schaut auf die Alltrail- und Allmtn-Fullys, die mehr Federweg haben und entsprechend mehr kosten. Eine Probefahrt im Gelände zeigt den Unterschied.` },
@@ -26,7 +26,7 @@ export default markenSeite({
     description: 'Haibike e-bikes in Germany 2026: every line from Trekking and AllMtn to Hybe with price, motor and battery per the German website, and which suits your terrain.',
     h1: 'Haibike: which e-bike from the range?',
     h2: 'Haibike e-bikes: from trekking bike to enduro',
-    intro: 'Haibike is best known for e-mountain bikes but also builds trekking and SUV bikes. Enter your budget and bike type to see the Haibike lines that fit.',
+    intro: 'Haibike is best known for e-mountain bikes but also builds trekking and SUV bikes. The table shows every Haibike line with price, motor and battery.',
     resume: (H) => { const s = stats(H, 'haibike'); return `Haibike is one of the brands that made the e-mountain bike popular early on, and its range shows it: most of the ${H.num(s.n)} lines on the German website are e-MTBs, from the Alltrack hardtail through trail and all-mountain full-suspension bikes to enduro bikes such as Nduro and Hybe. There are also trekking bikes and, with Adventr, a suspended SUV bike for touring and everyday use. Prices run from ${H.eur(s.von)} to ${H.eur(s.bis)} according to the manufacturer. Haibike uses motors from Bosch and Yamaha, the Fazua Ride 60 in the light Lyke, and a Pinion gearbox with motor in some carbon models. According to the website a low step-through is offered mainly on the Trekking and Adventr lines, and we found no 45 km/h version. If you want an e-MTB, there is a line for almost any terrain; if you commute, look at Trekking and Adventr.`; },
     faqs: (H) => [
       { q: 'Which Haibike for a first e-MTB?', a: `A hardtail such as the Alltrack line is the cheapest way in, from ${H.eur(stats(H, 'haibike').von)} according to the website. It is enough for forest roads and easy trails. If you regularly ride technical descents, look at the Alltrail and Allmtn full-suspension bikes, which have more travel and cost more.` },

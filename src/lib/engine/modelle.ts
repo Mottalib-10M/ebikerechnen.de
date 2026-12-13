@@ -1,10 +1,14 @@
 /** Modelle aus `data/modelle.json` (Datenblätter der Hersteller, gelesen am angegebenen Tag) : Suche, Zuladung, Rahmengröße. */
 import data from '../../data/modelle.json';
 
-export type Kategorie = 'trekking' | 'city' | 'emtb' | 'lastenrad' | 'spedelec' | 'klapprad' | 'suv';
+export type Kategorie = 'trekking' | 'city' | 'emtb' | 'lastenrad' | 'spedelec' | 'klapprad' | 'suv' | 'kompakt';
 export interface Groesse { name: string; von: number; bis: number }
 export interface Modell {
-  id: string; marke: string; name: string; jahr: string; kategorie: Kategorie[]; seite: string;
+  id: string; marke: string; name: string; jahr: string; kategorie: Kategorie[];
+  /** Seite des Modells ; '' = nur Karte in « Alle Modelle » mit ausklappbaren Daten. */
+  seite: string;
+  /** Reichweite laut Hersteller in km (höchster genannter Wert) ; 0 = nicht angegeben. */
+  reichweite?: number;
   preis_ab: number; preis_bis: number; motor: string; nm: number; kmh: number; wh: number[];
   gewicht: number; gewicht_info: { de: string; en: string }; zgg: number; tiefeinsteiger: boolean;
   groessen: Groesse[]; antrieb: { de: string; en: string }; extra: { de: string; en: string };
@@ -13,6 +17,9 @@ export interface Modell {
 }
 export const MODELLE = (data as unknown as { modelle: Modell[] }).modelle;
 export const modell = (id: string) => MODELLE.find((m) => m.id === id);
+
+/** Größter Akku der Reihe in Wh ; 0 = nicht angegeben. */
+export const akkuMax = (m: Modell) => (m.wh.length ? Math.max(...m.wh) : 0);
 
 /** Zuladung : was Fahrer, Gepäck, Kinder noch wiegen dürfen. */
 export function zuladung(m: Modell, fahrer: number, gepaeck: number) {

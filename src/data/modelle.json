@@ -450,6 +450,2476 @@
     "seite": "https://commons.wikimedia.org/wiki/File:Diamant,_Cyclingworld_Europe_2025,_Meerbusch_%28P1045100%29.jpg",
     "aufgenommen": "2025-03-28"
    }
+  },
+  {
+   "id": "riese-mueller-delite5",
+   "marke": "Riese & Müller",
+   "name": "Riese & Müller Delite5",
+   "jahr": "Modell 2025/2026",
+   "kategorie": [
+    "suv",
+    "trekking"
+   ],
+   "seite": "riese-mueller-delite5",
+   "preis_ab": 7399,
+   "preis_bis": 9599,
+   "motor": "Bosch Performance Line CX oder Pinion E1.12",
+   "nm": 0,
+   "kmh": 25,
+   "wh": [
+    800
+   ],
+   "gewicht": 31.6,
+   "gewicht_info": {
+    "de": "leichteste Ausführung laut Hersteller",
+    "en": "lightest version per the manufacturer"
+   },
+   "zgg": 160,
+   "reichweite": 0,
+   "tiefeinsteiger": false,
+   "groessen": [],
+   "antrieb": {
+    "de": "Kettenschaltung, Enviolo, Pinion oder Rohloff",
+    "en": "Derailleur, Enviolo, Pinion or Rohloff"
+   },
+   "extra": {
+    "de": "Vollgefedert, 27 kg Zuladung auf dem Gepäckträger, S-Pedelec-Version ab 9.199 €",
+    "en": "Full suspension, 27 kg on the rear rack, S-Pedelec version from €9,199"
+   },
+   "quelle": "https://www.r-m.de/de/bikes/delite5/",
+   "gelesen": "2026-12-13",
+   "foto": {
+    "datei": "/images/modelle/riese-mueller-delite5.webp",
+    "breite": 1000,
+    "hoehe": 750,
+    "alt": {
+     "de": "Riese & Müller Delite5 pinion, vollgefedertes Touren-E-Bike in Bronze",
+     "en": "Riese & Müller Delite5 pinion, full-suspension touring e-bike in bronze"
+    },
+    "autor": "Matti Blume",
+    "lizenz": "CC BY-SA 4.0",
+    "lizenzUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "seite": "https://commons.wikimedia.org/wiki/File:Riese_%26_Mueller,_Cycling_World_Europe_2025,_Meerbusch_%28P1045292%29.jpg",
+    "aufgenommen": "2025"
+   }
+  },
+  {
+   "id": "riese-mueller-delite4",
+   "marke": "Riese & Müller",
+   "name": "Riese & Müller Delite4 GT",
+   "jahr": "Restbestand beim Hersteller",
+   "kategorie": [
+    "suv",
+    "trekking"
+   ],
+   "seite": "",
+   "preis_ab": 5779,
+   "preis_bis": 5779,
+   "motor": "Bosch Performance Line CX (Smart System)",
+   "nm": 85,
+   "kmh": 25,
+   "wh": [
+    750
+   ],
+   "gewicht": 30,
+   "gewicht_info": {
+    "de": "leichteste Ausführung laut Hersteller",
+    "en": "lightest version per the manufacturer"
+   },
+   "zgg": 150,
+   "reichweite": 0,
+   "tiefeinsteiger": false,
+   "groessen": [],
+   "antrieb": {
+    "de": "Kettenschaltung oder Nabe je nach Version",
+    "en": "Derailleur or hub gear by version"
+   },
+   "extra": {
+    "de": "Laut Riese & Müller nur noch Restbestände",
+    "en": "Remaining stock only, per Riese & Müller"
+   },
+   "quelle": "https://www.r-m.de/de/bikes/delite4/",
+   "gelesen": "2026-12-13",
+   "foto": {
+    "datei": "/images/modelle/riese-mueller-delite4.webp",
+    "breite": 1000,
+    "hoehe": 750,
+    "alt": {
+     "de": "Riese & Müller Delite4 GT in Graugrün auf einer Fahrradmesse",
+     "en": "Riese & Müller Delite4 GT in grey-green at a bike show"
+    },
+    "autor": "Matti Blume",
+    "lizenz": "CC BY-SA 4.0",
+    "lizenzUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "seite": "https://commons.wikimedia.org/wiki/File:Riese_und_Mueller,_Cyclingworld_Europe_2024,_Meerbusch_%28P1170805%29.jpg",
+    "aufgenommen": "2024"
+   }
+  },
+  {
+   "id": "riese-mueller-charger4",
+   "marke": "Riese & Müller",
+   "name": "Riese & Müller Charger4 GT",
+   "jahr": "Restbestand beim Hersteller",
+   "kategorie": [
+    "trekking",
+    "suv"
+   ],
+   "seite": "",
+   "preis_ab": 4309,
+   "preis_bis": 4499,
+   "motor": "Bosch Performance Line CX (Smart System)",
+   "nm": 85,
+   "kmh": 25,
+   "wh": [
+    625
+   ],
+   "gewicht": 28.6,
+   "gewicht_info": {
+    "de": "leichteste Ausführung laut Hersteller",
+    "en": "lightest version per the manufacturer"
+   },
+   "zgg": 160,
+   "reichweite": 0,
+   "tiefeinsteiger": false,
+   "groessen": [],
+   "antrieb": {
+    "de": "10-Gang-Kettenschaltung oder Enviolo",
+    "en": "10-speed derailleur or Enviolo"
+   },
+   "extra": {
+    "de": "Laut Riese & Müller nur noch Restbestände",
+    "en": "Remaining stock only, per Riese & Müller"
+   },
+   "quelle": "https://www.r-m.de/de/bikes/charger4/",
+   "gelesen": "2026-12-13",
+   "foto": {
+    "datei": "/images/modelle/riese-mueller-charger4.webp",
+    "breite": 1000,
+    "hoehe": 750,
+    "alt": {
+     "de": "Blaues Riese & Müller Charger4 GT mit Riemenantrieb auf einem Messestand",
+     "en": "Blue Riese & Müller Charger4 GT with belt drive on a show stand"
+    },
+    "autor": "Matti Blume",
+    "lizenz": "CC BY-SA 4.0",
+    "lizenzUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "seite": "https://commons.wikimedia.org/wiki/File:Riese_%26_Mueller,_Cycling_World_Europe_2025,_Meerbusch_%28P1045291%29.jpg",
+    "aufgenommen": "2025"
+   }
+  },
+  {
+   "id": "riese-mueller-culture-mixte",
+   "marke": "Riese & Müller",
+   "name": "Riese & Müller Culture Mixte",
+   "jahr": "Modell 2025/2026",
+   "kategorie": [
+    "city"
+   ],
+   "seite": "",
+   "preis_ab": 4299,
+   "preis_bis": 4499,
+   "motor": "Bosch Performance Line SX",
+   "nm": 60,
+   "kmh": 25,
+   "wh": [
+    400
+   ],
+   "gewicht": 21.8,
+   "gewicht_info": {
+    "de": "leichteste Ausführung laut Hersteller",
+    "en": "lightest version per the manufacturer"
+   },
+   "zgg": 150,
+   "reichweite": 0,
+   "tiefeinsteiger": false,
+   "groessen": [],
+   "antrieb": {
+    "de": "Shimano Nexus 8-Gang-Nabe oder Enviolo, Riemen",
+    "en": "Shimano Nexus 8-speed hub or Enviolo, belt"
+   },
+   "extra": {
+    "de": "Leichtes Stadtrad, Gepäckträger und Federung gegen Aufpreis",
+    "en": "Light city bike, rack and suspension at extra cost"
+   },
+   "quelle": "https://www.r-m.de/de/bikes/culture-mixte/",
+   "gelesen": "2026-12-13",
+   "foto": {
+    "datei": "/images/modelle/riese-mueller-culture-mixte.webp",
+    "breite": 1000,
+    "hoehe": 671,
+    "alt": {
+     "de": "Rosa Riese & Müller Culture Mixte mit tiefem Rahmen",
+     "en": "Pink Riese & Müller Culture Mixte with a low frame"
+    },
+    "autor": "Matti Blume",
+    "lizenz": "CC BY-SA 4.0",
+    "lizenzUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "seite": "https://commons.wikimedia.org/wiki/File:Cyclingworld_Europe_2025,_Meerbusch_%28P1045112%29.jpg",
+    "aufgenommen": "2025"
+   }
+  },
+  {
+   "id": "specialized-turbo-vado-3",
+   "marke": "Specialized",
+   "name": "Specialized Turbo Vado 3",
+   "jahr": "3. Generation",
+   "kategorie": [
+    "trekking",
+    "city"
+   ],
+   "seite": "specialized-turbo-vado-3",
+   "preis_ab": 4199,
+   "preis_bis": 6999,
+   "motor": "Specialized 3.1",
+   "nm": 105,
+   "kmh": 25,
+   "wh": [
+    840
+   ],
+   "gewicht": 28.55,
+   "gewicht_info": {
+    "de": "Turbo Vado 3 4.0",
+    "en": "Turbo Vado 3 4.0"
+   },
+   "zgg": 0,
+   "reichweite": 150,
+   "tiefeinsteiger": true,
+   "groessen": [],
+   "antrieb": {
+    "de": "Shimano Cues 9-Gang; IGH-Versionen mit Nabe und Riemen",
+    "en": "Shimano Cues 9-speed; IGH versions with hub and belt"
+   },
+   "extra": {
+    "de": "Digitale Sperre für Motor und Akku, Gepäckträger und Licht ab Werk",
+    "en": "Digital lock for motor and battery, rack and lights as standard"
+   },
+   "quelle": "https://www.specialized.com/de/de/turbo-vado-3-40/p/4222130",
+   "gelesen": "2026-12-13",
+   "foto": {
+    "datei": "/images/modelle/specialized-turbo-vado-3.webp",
+    "breite": 1000,
+    "hoehe": 750,
+    "alt": {
+     "de": "Graues Specialized Turbo Vado 3 mit tiefem Einstieg vor einem Parkbild",
+     "en": "Grey Specialized Turbo Vado 3 step-through in front of a park picture"
+    },
+    "autor": "Matti Blume",
+    "lizenz": "CC BY-SA 4.0",
+    "lizenzUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "seite": "https://commons.wikimedia.org/wiki/File:Cycling_World_Europe_2025,_Meerbusch_%28P1045275%29.jpg",
+    "aufgenommen": "2025"
+   }
+  },
+  {
+   "id": "specialized-turbo-tero-x",
+   "marke": "Specialized",
+   "name": "Specialized Turbo Tero X",
+   "jahr": "Versionen 5.0 und 6.0",
+   "kategorie": [
+    "suv",
+    "trekking"
+   ],
+   "seite": "",
+   "preis_ab": 5199,
+   "preis_bis": 6199,
+   "motor": "Specialized 2.0",
+   "nm": 70,
+   "kmh": 25,
+   "wh": [
+    710
+   ],
+   "gewicht": 27.15,
+   "gewicht_info": {
+    "de": "Turbo Tero X 5.0",
+    "en": "Turbo Tero X 5.0"
+   },
+   "zgg": 0,
+   "reichweite": 0,
+   "tiefeinsteiger": false,
+   "groessen": [],
+   "antrieb": {
+    "de": "SRAM Eagle 12-Gang",
+    "en": "SRAM Eagle 12-speed"
+   },
+   "extra": {
+    "de": "Vollgefedert, 20 kg auf dem Gepäckträger",
+    "en": "Full suspension, 20 kg on the rear rack"
+   },
+   "quelle": "https://www.specialized.com/de/de/turbo-tero-x-50/p/4221945",
+   "gelesen": "2026-12-13",
+   "foto": {
+    "datei": "/images/modelle/specialized-turbo-tero-x.webp",
+    "breite": 1000,
+    "hoehe": 750,
+    "alt": {
+     "de": "Dunkles Specialized Turbo Tero X mit Packtasche vor einer Mooswand",
+     "en": "Dark Specialized Turbo Tero X with a pannier in front of a moss wall"
+    },
+    "autor": "Matti Blume",
+    "lizenz": "CC BY-SA 4.0",
+    "lizenzUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "seite": "https://commons.wikimedia.org/wiki/File:Specialized,_VELO_2025,_Berlin_%28P1047022%29.jpg",
+    "aufgenommen": "2025"
+   }
+  },
+  {
+   "id": "specialized-porto",
+   "marke": "Specialized",
+   "name": "Specialized Turbo Porto",
+   "jahr": "1. Generation",
+   "kategorie": [
+    "lastenrad"
+   ],
+   "seite": "",
+   "preis_ab": 4999,
+   "preis_bis": 4999,
+   "motor": "Specialized 2.2 Cargo",
+   "nm": 90,
+   "kmh": 25,
+   "wh": [
+    710
+   ],
+   "gewicht": 39.6,
+   "gewicht_info": {
+    "de": "mit 3 kg schwerem Frontträger",
+    "en": "including the 3 kg front rack"
+   },
+   "zgg": 0,
+   "reichweite": 0,
+   "tiefeinsteiger": true,
+   "groessen": [],
+   "antrieb": {
+    "de": "Enviolo-Nabe, Riemen",
+    "en": "Enviolo hub, belt"
+   },
+   "extra": {
+    "de": "Longtail, Motor für fünf Stunden Fahrzeit laut Hersteller",
+    "en": "Longtail, five hours of riding per charge according to the maker"
+   },
+   "quelle": "https://www.specialized.com/de/de/turbo-porto/p/4206097",
+   "gelesen": "2026-12-13",
+   "foto": {
+    "datei": "/images/modelle/specialized-porto.webp",
+    "breite": 1000,
+    "hoehe": 750,
+    "alt": {
+     "de": "Graues Longtail Specialized Turbo Porto mit Blumenkiste auf dem Gepäckträger",
+     "en": "Grey Specialized Turbo Porto longtail with a crate of flowers on the rack"
+    },
+    "autor": "Matti Blume",
+    "lizenz": "CC BY-SA 4.0",
+    "lizenzUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "seite": "https://commons.wikimedia.org/wiki/File:Cycling_World_Europe_2025,_Meerbusch_%28P1045274%29.jpg",
+    "aufgenommen": "2025"
+   }
+  },
+  {
+   "id": "cube-ams-hybrid-one44",
+   "marke": "Cube",
+   "name": "Cube AMS Hybrid ONE44",
+   "jahr": "Modellreihe C:62 und C:68X",
+   "kategorie": [
+    "emtb"
+   ],
+   "seite": "cube-ams-hybrid-one44",
+   "preis_ab": 4199,
+   "preis_bis": 7999,
+   "motor": "Bosch Performance Line SX",
+   "nm": 60,
+   "kmh": 25,
+   "wh": [
+    400
+   ],
+   "gewicht": 18.1,
+   "gewicht_info": {
+    "de": "ONE44 C:62 Pro 400X",
+    "en": "ONE44 C:62 Pro 400X"
+   },
+   "zgg": 0,
+   "reichweite": 0,
+   "tiefeinsteiger": false,
+   "groessen": [],
+   "antrieb": {
+    "de": "12-Gang-Kettenschaltung",
+    "en": "12-speed derailleur"
+   },
+   "extra": {
+    "de": "Carbonrahmen, 110 kg Fahrergewicht samt Ausrüstung",
+    "en": "Carbon frame, 110 kg rider weight including kit"
+   },
+   "quelle": "https://www.cube.eu/de-de/cube-ams-hybrid-one44-c-62-pro-400x-blackline/104020",
+   "gelesen": "2026-12-13",
+   "foto": {
+    "datei": "/images/modelle/cube-ams-hybrid-one44.webp",
+    "breite": 1000,
+    "hoehe": 667,
+    "alt": {
+     "de": "Olivgrünes Cube AMS Hybrid ONE44 auf dem Cube-Podest",
+     "en": "Olive Cube AMS Hybrid ONE44 on the Cube stand"
+    },
+    "autor": "Matti Blume",
+    "lizenz": "CC BY-SA 4.0",
+    "lizenzUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "seite": "https://commons.wikimedia.org/wiki/File:Cube_AMS_Hybrid_One44_C68X,_Cyclingworld_Europe_2024,_Meerbusch_%28P1170854%29.jpg",
+    "aufgenommen": "2024"
+   }
+  },
+  {
+   "id": "cube-trike-family-hybrid",
+   "marke": "Cube",
+   "name": "Cube Trike Family Hybrid",
+   "jahr": "Versionen 750 und 1500",
+   "kategorie": [
+    "lastenrad"
+   ],
+   "seite": "",
+   "preis_ab": 6999,
+   "preis_bis": 7999,
+   "motor": "Bosch Cargo Line",
+   "nm": 85,
+   "kmh": 25,
+   "wh": [
+    750,
+    1500
+   ],
+   "gewicht": 75,
+   "gewicht_info": {
+    "de": "Trike Family Hybrid 750",
+    "en": "Trike Family Hybrid 750"
+   },
+   "zgg": 0,
+   "reichweite": 0,
+   "tiefeinsteiger": true,
+   "groessen": [],
+   "antrieb": {
+    "de": "Stufenlose Enviolo-Nabe",
+    "en": "Stepless Enviolo hub"
+   },
+   "extra": {
+    "de": "Dreirad mit Kinderkabine hinten, Räder vorn 24 und hinten 20 Zoll",
+    "en": "Three-wheeler with the child cabin at the back, 24-inch front and 20-inch rear wheels"
+   },
+   "quelle": "https://www.cube.eu/de-de/cube-trike-family-hybrid-750-swampgrey-n-reflex/789520",
+   "gelesen": "2026-12-13",
+   "foto": {
+    "datei": "/images/modelle/cube-trike-family-hybrid.webp",
+    "breite": 1000,
+    "hoehe": 750,
+    "alt": {
+     "de": "Cube Trike Family Hybrid mit schwarzer Kinderkabine hinten",
+     "en": "Cube Trike Family Hybrid with a black child cabin at the back"
+    },
+    "autor": "Matti Blume",
+    "lizenz": "CC BY-SA 4.0",
+    "lizenzUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "seite": "https://commons.wikimedia.org/wiki/File:Cube,_Cyclingworld_Europe_2024,_Meerbusch_%28P1170875%29.jpg",
+    "aufgenommen": "2024"
+   }
+  },
+  {
+   "id": "canyon-pathlite-on-7-suv",
+   "marke": "Canyon",
+   "name": "Canyon Pathlite:ON 7 SUV",
+   "jahr": "Modell mit Bosch CX der 5. Generation",
+   "kategorie": [
+    "suv",
+    "trekking"
+   ],
+   "seite": "",
+   "preis_ab": 2999,
+   "preis_bis": 2999,
+   "motor": "Bosch Performance Line CX",
+   "nm": 85,
+   "kmh": 25,
+   "wh": [
+    600,
+    800
+   ],
+   "gewicht": 27.96,
+   "gewicht_info": {
+    "de": "Größe M",
+    "en": "size M"
+   },
+   "zgg": 190,
+   "reichweite": 160,
+   "tiefeinsteiger": false,
+   "groessen": [],
+   "antrieb": {
+    "de": "Shimano Deore 12-Gang",
+    "en": "Shimano Deore 12-speed"
+   },
+   "extra": {
+    "de": "Auf dem Foto die Rahmenform mit tiefem Einstieg; Verkauf nur online",
+    "en": "The photo shows the step-through frame; sold online only"
+   },
+   "quelle": "https://www.canyon.com/de-de/e-bikes/trekking-e-bikes/pathlite-on/suv/pathlite-on-7-suv/3894.html",
+   "gelesen": "2026-12-13",
+   "foto": {
+    "datei": "/images/modelle/canyon-pathlite-on-7-suv.webp",
+    "breite": 1000,
+    "hoehe": 667,
+    "alt": {
+     "de": "Rotes Canyon Pathlite:ON SUV mit tiefem Einstieg",
+     "en": "Red Canyon Pathlite:ON SUV step-through"
+    },
+    "autor": "Matti Blume",
+    "lizenz": "CC BY-SA 4.0",
+    "lizenzUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "seite": "https://commons.wikimedia.org/wiki/File:Canyon,_Cyclingworld_Europe_2024,_Meerbusch_%28P1170786%29.jpg",
+    "aufgenommen": "2024"
+   }
+  },
+  {
+   "id": "tern-quick-haul",
+   "marke": "Tern",
+   "name": "Tern Quick Haul",
+   "jahr": "Versionen P5i, P8i und P9",
+   "kategorie": [
+    "lastenrad",
+    "kompakt"
+   ],
+   "seite": "",
+   "preis_ab": 2999,
+   "preis_bis": 3499,
+   "motor": "Bosch Performance Line",
+   "nm": 65,
+   "kmh": 25,
+   "wh": [
+    400
+   ],
+   "gewicht": 22.9,
+   "gewicht_info": {
+    "de": "Quick Haul P9",
+    "en": "Quick Haul P9"
+   },
+   "zgg": 150,
+   "reichweite": 105,
+   "tiefeinsteiger": true,
+   "groessen": [],
+   "antrieb": {
+    "de": "9-Gang-Kettenschaltung, i-Versionen mit Nabe",
+    "en": "9-speed derailleur, i versions with hub gear"
+   },
+   "extra": {
+    "de": "Kompaktes Rad für ein Kind und Einkauf, 50 kg auf dem Gepäckträger",
+    "en": "Compact bike for one child and shopping, 50 kg on the rack"
+   },
+   "quelle": "https://www.ternbicycles.com/de/bikes/471/quick-haul-p9",
+   "gelesen": "2026-12-13",
+   "foto": {
+    "datei": "/images/modelle/tern-quick-haul.webp",
+    "breite": 1000,
+    "hoehe": 750,
+    "alt": {
+     "de": "Rotes Tern Quick Haul mit Körben vorn und hinten",
+     "en": "Red Tern Quick Haul with front and rear baskets"
+    },
+    "autor": "Matti Blume",
+    "lizenz": "CC BY-SA 4.0",
+    "lizenzUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "seite": "https://commons.wikimedia.org/wiki/File:Velo_24,_Berlin_%28VB243502%29.jpg",
+    "aufgenommen": "2024"
+   }
+  },
+  {
+   "id": "tern-quick-haul-long",
+   "marke": "Tern",
+   "name": "Tern Quick Haul Long",
+   "jahr": "Version D9",
+   "kategorie": [
+    "lastenrad"
+   ],
+   "seite": "",
+   "preis_ab": 3699,
+   "preis_bis": 3699,
+   "motor": "Bosch Cargo Line",
+   "nm": 85,
+   "kmh": 25,
+   "wh": [
+    500
+   ],
+   "gewicht": 29.3,
+   "gewicht_info": {
+    "de": "Quick Haul Long D9",
+    "en": "Quick Haul Long D9"
+   },
+   "zgg": 190,
+   "reichweite": 101,
+   "tiefeinsteiger": true,
+   "groessen": [
+    {
+     "name": "Einheitsgröße",
+     "von": 155,
+     "bis": 190
+    }
+   ],
+   "antrieb": {
+    "de": "9-Gang-Kettenschaltung",
+    "en": "9-speed derailleur"
+   },
+   "extra": {
+    "de": "Longtail für zwei Kinder, 90 kg auf dem Gepäckträger",
+    "en": "Longtail for two children, 90 kg on the rack"
+   },
+   "quelle": "https://www.ternbicycles.com/de/bikes/471/quick-haul-long-d9",
+   "gelesen": "2026-12-13",
+   "foto": {
+    "datei": "/images/modelle/tern-quick-haul-long.webp",
+    "breite": 1000,
+    "hoehe": 750,
+    "alt": {
+     "de": "Weißes Longtail Tern Quick Haul Long auf einem Messestand",
+     "en": "White Tern Quick Haul Long longtail on a show stand"
+    },
+    "autor": "Matti Blume",
+    "lizenz": "CC BY-SA 4.0",
+    "lizenzUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "seite": "https://commons.wikimedia.org/wiki/File:Tern,_Cycling_World_Europe_2025,_Meerbusch_%28File1313-2%29.jpg",
+    "aufgenommen": "2025"
+   }
+  },
+  {
+   "id": "moustache-game-160",
+   "marke": "Moustache",
+   "name": "Moustache Game 160.7",
+   "jahr": "Reihe Game 160",
+   "kategorie": [
+    "emtb"
+   ],
+   "seite": "",
+   "preis_ab": 6499,
+   "preis_bis": 6499,
+   "motor": "Bosch Performance Line CX",
+   "nm": 120,
+   "kmh": 25,
+   "wh": [
+    600,
+    800
+   ],
+   "gewicht": 24.2,
+   "gewicht_info": {
+    "de": "laut Hersteller, ohne Angabe der Größe",
+    "en": "per the manufacturer, size not stated"
+   },
+   "zgg": 140,
+   "reichweite": 0,
+   "tiefeinsteiger": false,
+   "groessen": [],
+   "antrieb": {
+    "de": "12-Gang-Kettenschaltung",
+    "en": "12-speed derailleur"
+   },
+   "extra": {
+    "de": "160 mm Federweg; der Hersteller zeigte am Lesetag einen Aktionspreis von 5.529 €",
+    "en": "160 mm travel; the maker showed a promotional price of €5,529 on the reading date"
+   },
+   "quelle": "https://moustachebikes.com/de-DE/e-bikes/samedi-29-game/game-160-7",
+   "gelesen": "2026-12-13",
+   "foto": {
+    "datei": "/images/modelle/moustache-game-160.webp",
+    "breite": 1000,
+    "hoehe": 750,
+    "alt": {
+     "de": "Weißes Moustache Game 160 auf einem Messestand",
+     "en": "White Moustache Game 160 on a show stand"
+    },
+    "autor": "Matti Blume",
+    "lizenz": "CC BY-SA 4.0",
+    "lizenzUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "seite": "https://commons.wikimedia.org/wiki/File:Cyclingworld_Europe_2025,_Meerbusch_%28P1045037%29.jpg",
+    "aufgenommen": "2025"
+   }
+  },
+  {
+   "id": "stevens-e-maverick-am",
+   "marke": "Stevens",
+   "name": "Stevens E-Maverick AM 7.4.3",
+   "jahr": "Modell 2027",
+   "kategorie": [
+    "emtb"
+   ],
+   "seite": "",
+   "preis_ab": 6499,
+   "preis_bis": 9499,
+   "motor": "TQ HPR60",
+   "nm": 60,
+   "kmh": 25,
+   "wh": [
+    360
+   ],
+   "gewicht": 18.2,
+   "gewicht_info": {
+    "de": "laut Hersteller, ohne Angabe der Größe",
+    "en": "per the manufacturer, size not stated"
+   },
+   "zgg": 140,
+   "reichweite": 0,
+   "tiefeinsteiger": false,
+   "groessen": [],
+   "antrieb": {
+    "de": "12-Gang-Kettenschaltung",
+    "en": "12-speed derailleur"
+   },
+   "extra": {
+    "de": "Carbonrahmen; Zusatzakku mit 160 Wh möglich; Foto: gleicher Rahmen, Version 9.4.3",
+    "en": "Carbon frame; 160 Wh range extender available; photo: same frame, version 9.4.3"
+   },
+   "quelle": "https://www.stevensbikes.de/de/de/e-fully-light-assist/e-maverick-am-7.4.3",
+   "gelesen": "2026-12-13",
+   "foto": {
+    "datei": "/images/modelle/stevens-e-maverick-am.webp",
+    "breite": 1000,
+    "hoehe": 668,
+    "alt": {
+     "de": "Weinrotes Stevens E-Maverick AM vor einer Stevens-Wand",
+     "en": "Dark red Stevens E-Maverick AM in front of a Stevens wall"
+    },
+    "autor": "Matti Blume",
+    "lizenz": "CC BY-SA 4.0",
+    "lizenzUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "seite": "https://commons.wikimedia.org/wiki/File:Stevens,_Cyclingworld_Europe_2024,_Meerbusch_%28P1170852%29.jpg",
+    "aufgenommen": "2024"
+   }
+  },
+  {
+   "id": "chike-e-kids",
+   "marke": "Chike",
+   "name": "Chike E-Kids",
+   "jahr": "Versionen E-Kids und E-Kids SE",
+   "kategorie": [
+    "lastenrad"
+   ],
+   "seite": "",
+   "preis_ab": 6999,
+   "preis_bis": 7999,
+   "motor": "Shimano E6100 oder EP6 Cargo",
+   "nm": 0,
+   "kmh": 25,
+   "wh": [
+    418,
+    630
+   ],
+   "gewicht": 38,
+   "gewicht_info": {
+    "de": "laut Hersteller, ohne Angabe der Größe",
+    "en": "per the manufacturer, size not stated"
+   },
+   "zgg": 200,
+   "reichweite": 0,
+   "tiefeinsteiger": true,
+   "groessen": [],
+   "antrieb": {
+    "de": "Shimano 5-Gang-Nabe",
+    "en": "Shimano 5-speed hub"
+   },
+   "extra": {
+    "de": "Dreirad mit Neigetechnik, Kabine vorn für zwei Kinder bis 60 kg",
+    "en": "Tilting three-wheeler, front cabin for two children up to 60 kg"
+   },
+   "quelle": "https://chike.de/e-kids/",
+   "gelesen": "2026-12-13",
+   "foto": {
+    "datei": "/images/modelle/chike-e-kids.webp",
+    "breite": 1000,
+    "hoehe": 750,
+    "alt": {
+     "de": "Chike E-Kids mit roter Sitzbank in der Kinderkabine",
+     "en": "Chike E-Kids with a red bench in the child cabin"
+    },
+    "autor": "Matti Blume",
+    "lizenz": "CC BY-SA 4.0",
+    "lizenzUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "seite": "https://commons.wikimedia.org/wiki/File:Chike,_Cyclingworld_Europe_2024,_Meerbusch_%28P1170906%29.jpg",
+    "aufgenommen": "2024"
+   }
+  },
+  {
+   "id": "chike-e-cargo",
+   "marke": "Chike",
+   "name": "Chike E-Cargo",
+   "jahr": "Versionen E-Cargo und E-Cargo Pro",
+   "kategorie": [
+    "lastenrad"
+   ],
+   "seite": "",
+   "preis_ab": 6199,
+   "preis_bis": 7199,
+   "motor": "Shimano E6100 oder EP6 Cargo",
+   "nm": 0,
+   "kmh": 25,
+   "wh": [
+    418,
+    630
+   ],
+   "gewicht": 38,
+   "gewicht_info": {
+    "de": "laut Hersteller, ohne Angabe der Größe",
+    "en": "per the manufacturer, size not stated"
+   },
+   "zgg": 200,
+   "reichweite": 0,
+   "tiefeinsteiger": true,
+   "groessen": [],
+   "antrieb": {
+    "de": "Shimano 5-Gang-Nabe",
+    "en": "Shimano 5-speed hub"
+   },
+   "extra": {
+    "de": "Dreirad mit Neigetechnik und Plattform vorn, 80 kg Ladung",
+    "en": "Tilting three-wheeler with a front platform, 80 kg load"
+   },
+   "quelle": "https://chike.de/e-cargo/",
+   "gelesen": "2026-12-13",
+   "foto": {
+    "datei": "/images/modelle/chike-e-cargo.webp",
+    "breite": 1000,
+    "hoehe": 667,
+    "alt": {
+     "de": "Chike mit Transportzelt auf der vorderen Plattform",
+     "en": "Chike with a transport tent on the front platform"
+    },
+    "autor": "Matti Blume",
+    "lizenz": "CC BY-SA 4.0",
+    "lizenzUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "seite": "https://commons.wikimedia.org/wiki/File:Chike,_Velo_24,_Berlin_%28VB243534%29.jpg",
+    "aufgenommen": "2024"
+   }
+  },
+  {
+   "id": "ca-go-cs150",
+   "marke": "Ca Go",
+   "name": "Ca Go CS150",
+   "jahr": "Edition 5",
+   "kategorie": [
+    "lastenrad",
+    "kompakt"
+   ],
+   "seite": "ca-go-cs150",
+   "preis_ab": 4890,
+   "preis_bis": 4890,
+   "motor": "Bosch Cargo Line",
+   "nm": 0,
+   "kmh": 25,
+   "wh": [
+    545
+   ],
+   "gewicht": 35.5,
+   "gewicht_info": {
+    "de": "leichteste Version der CS-Reihe ohne hinteren Träger",
+    "en": "lightest version of the CS series without rear rack"
+   },
+   "zgg": 180,
+   "reichweite": 0,
+   "tiefeinsteiger": false,
+   "groessen": [
+    {
+     "name": "Einheitsgröße",
+     "von": 160,
+     "bis": 200
+    }
+   ],
+   "antrieb": {
+    "de": "Stufenlose Enviolo-Nabe",
+    "en": "Stepless Enviolo hub"
+   },
+   "extra": {
+    "de": "Drei Ladeflächen: 18 kg vorn, 35 kg in der Mitte, 27 kg hinten",
+    "en": "Three load areas: 18 kg front, 35 kg centre, 27 kg rear"
+   },
+   "quelle": "https://www.cagobike.com/de/cs",
+   "gelesen": "2026-12-13",
+   "foto": {
+    "datei": "/images/modelle/ca-go-cs150.webp",
+    "breite": 1000,
+    "hoehe": 750,
+    "alt": {
+     "de": "Türkises Ca Go CS150 mit Getränkekiste im Rahmen und Kindersitz",
+     "en": "Turquoise Ca Go CS150 with a crate in the frame and a child seat"
+    },
+    "autor": "Matti Blume",
+    "lizenz": "CC BY-SA 4.0",
+    "lizenzUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "seite": "https://commons.wikimedia.org/wiki/File:Ca_Go,_Cyclingworld_Europe_2024,_Meerbusch_%28P1170968%29.jpg",
+    "aufgenommen": "2024"
+   }
+  },
+  {
+   "id": "ca-go-cs90",
+   "marke": "Ca Go",
+   "name": "Ca Go CS90 Allroad",
+   "jahr": "Edition 5",
+   "kategorie": [
+    "lastenrad",
+    "kompakt"
+   ],
+   "seite": "",
+   "preis_ab": 4990,
+   "preis_bis": 4990,
+   "motor": "Bosch Cargo Line",
+   "nm": 0,
+   "kmh": 25,
+   "wh": [
+    545
+   ],
+   "gewicht": 0,
+   "gewicht_info": {
+    "de": "nicht für diese Version angegeben",
+    "en": "not stated for this version"
+   },
+   "zgg": 180,
+   "reichweite": 0,
+   "tiefeinsteiger": false,
+   "groessen": [
+    {
+     "name": "Einheitsgröße",
+     "von": 160,
+     "bis": 200
+    }
+   ],
+   "antrieb": {
+    "de": "Nabenschaltung oder Enviolo",
+    "en": "Hub gear or Enviolo"
+   },
+   "extra": {
+    "de": "Breite Reifen und gefederte Sattelstütze für Wald- und Feldwege",
+    "en": "Wide tyres and suspension seatpost for forest and farm tracks"
+   },
+   "quelle": "https://www.cagobike.com/de/modelluebersicht/cs90allroad_ivygreen",
+   "gelesen": "2026-12-13",
+   "foto": {
+    "datei": "/images/modelle/ca-go-cs90.webp",
+    "breite": 1000,
+    "hoehe": 750,
+    "alt": {
+     "de": "Grünes Ca Go CS90 mit orangefarbener Kiste in der Rahmenmitte",
+     "en": "Green Ca Go CS90 with an orange box in the centre of the frame"
+    },
+    "autor": "Matti Blume",
+    "lizenz": "CC BY-SA 4.0",
+    "lizenzUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "seite": "https://commons.wikimedia.org/wiki/File:Cycling_World_Europe_2025,_Meerbusch_%28P1045257%29.jpg",
+    "aufgenommen": "2025"
+   }
+  },
+  {
+   "id": "ca-go-cs70",
+   "marke": "Ca Go",
+   "name": "Ca Go CS70",
+   "jahr": "Edition 5",
+   "kategorie": [
+    "lastenrad",
+    "kompakt"
+   ],
+   "seite": "",
+   "preis_ab": 3990,
+   "preis_bis": 3990,
+   "motor": "Bosch Performance Line SX",
+   "nm": 60,
+   "kmh": 25,
+   "wh": [
+    400
+   ],
+   "gewicht": 35.5,
+   "gewicht_info": {
+    "de": "leichteste Version der CS-Reihe ohne hinteren Träger",
+    "en": "lightest version of the CS series without rear rack"
+   },
+   "zgg": 180,
+   "reichweite": 0,
+   "tiefeinsteiger": false,
+   "groessen": [
+    {
+     "name": "Einheitsgröße",
+     "von": 160,
+     "bis": 200
+    }
+   ],
+   "antrieb": {
+    "de": "Microshift-Kettenschaltung",
+    "en": "Microshift derailleur"
+   },
+   "extra": {
+    "de": "Einstieg in die CS-Reihe; der Hersteller zog am Lesetag 1.000 € Bonus ab",
+    "en": "Entry to the CS series; the maker deducted a €1,000 bonus on the reading date"
+   },
+   "quelle": "https://www.cagobike.com/de/modelluebersicht/cs70_coastalblue",
+   "gelesen": "2026-12-13",
+   "foto": {
+    "datei": "/images/modelle/ca-go-cs70.webp",
+    "breite": 1000,
+    "hoehe": 750,
+    "alt": {
+     "de": "Blaues Ca Go CS70 mit Taschen vorn, in der Mitte und hinten",
+     "en": "Blue Ca Go CS70 with bags at the front, centre and rear"
+    },
+    "autor": "Matti Blume",
+    "lizenz": "CC BY-SA 4.0",
+    "lizenzUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "seite": "https://commons.wikimedia.org/wiki/File:Ca_Go,_Cyclingworld_Europe_2025,_Meerbusch_%28P1045092%29.jpg",
+    "aufgenommen": "2025"
+   }
+  },
+  {
+   "id": "momentum-compakt-e-plus",
+   "marke": "Momentum",
+   "name": "Momentum Compakt E+",
+   "jahr": "Version mit Riemen",
+   "kategorie": [
+    "kompakt",
+    "city"
+   ],
+   "seite": "",
+   "preis_ab": 4999,
+   "preis_bis": 4999,
+   "motor": "SyncDrive Sport 2 (Yamaha)",
+   "nm": 75,
+   "kmh": 25,
+   "wh": [
+    500
+   ],
+   "gewicht": 0,
+   "gewicht_info": {
+    "de": "laut Hersteller ohne Angabe",
+    "en": "no figure from the manufacturer"
+   },
+   "zgg": 180,
+   "reichweite": 180,
+   "tiefeinsteiger": true,
+   "groessen": [
+    {
+     "name": "Einheitsgröße",
+     "von": 155,
+     "bis": 190
+    }
+   ],
+   "antrieb": {
+    "de": "Enviolo Automatik, Riemen",
+    "en": "Enviolo automatic, belt"
+   },
+   "extra": {
+    "de": "Kompaktrad der Giant-Marke Momentum, 27 kg auf dem Gepäckträger",
+    "en": "Compact bike from Giant’s Momentum brand, 27 kg on the rear rack"
+   },
+   "quelle": "https://www.momentum-biking.com/de/compakt-eplus-2024",
+   "gelesen": "2026-12-13",
+   "foto": {
+    "datei": "/images/modelle/momentum-compakt-e-plus.webp",
+    "breite": 1000,
+    "hoehe": 750,
+    "alt": {
+     "de": "Beiges Momentum Compakt E+ mit Schriftzug am Unterrohr",
+     "en": "Beige Momentum Compakt E+ with lettering on the down tube"
+    },
+    "autor": "Matti Blume",
+    "lizenz": "CC BY-SA 4.0",
+    "lizenzUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "seite": "https://commons.wikimedia.org/wiki/File:Momentum_Compakt_E%2B1,_Eurobike_2025,_Frankfurt_am_Main_%28P1048297%29.jpg",
+    "aufgenommen": "2025"
+   }
+  },
+  {
+   "id": "cowboy-cross",
+   "marke": "Cowboy",
+   "name": "Cowboy Cross",
+   "jahr": "Modell 2025/2026",
+   "kategorie": [
+    "city",
+    "trekking"
+   ],
+   "seite": "",
+   "preis_ab": 3999,
+   "preis_bis": 3999,
+   "motor": "Cowboy Hinterradnabe",
+   "nm": 45,
+   "kmh": 25,
+   "wh": [
+    540
+   ],
+   "gewicht": 27.9,
+   "gewicht_info": {
+    "de": "mit Akku",
+    "en": "with battery"
+   },
+   "zgg": 130,
+   "reichweite": 120,
+   "tiefeinsteiger": false,
+   "groessen": [
+    {
+     "name": "Einheitsgröße",
+     "von": 165,
+     "bis": 195
+    }
+   ],
+   "antrieb": {
+    "de": "Ohne Schaltung, Riemen",
+    "en": "No gears, belt"
+   },
+   "extra": {
+    "de": "Vernetztes Stadtrad mit Federgabel, Anpassung der Hilfe ohne Schalten",
+    "en": "Connected city bike with suspension fork, assistance adapts without shifting"
+   },
+   "quelle": "https://de.cowboy.com/products/e-bike-cowboy-cross",
+   "gelesen": "2026-12-13",
+   "foto": {
+    "datei": "/images/modelle/cowboy-cross.webp",
+    "breite": 750,
+    "hoehe": 1000,
+    "alt": {
+     "de": "Bronzefarbenes Cowboy Cross von vorn auf Ziegelboden",
+     "en": "Bronze Cowboy Cross seen from the front on a brick floor"
+    },
+    "autor": "Matti Blume",
+    "lizenz": "CC BY-SA 4.0",
+    "lizenzUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "seite": "https://commons.wikimedia.org/wiki/File:Cowbow,_Cycling_World_Europe_2025,_Meerbusch_%28P1045216%29.jpg",
+    "aufgenommen": "2025"
+   }
+  },
+  {
+   "id": "brompton-electric-g-line",
+   "marke": "Brompton",
+   "name": "Brompton Electric G Line",
+   "jahr": "4-Gang, Größe Medium",
+   "kategorie": [
+    "klapprad",
+    "kompakt"
+   ],
+   "seite": "",
+   "preis_ab": 4299,
+   "preis_bis": 4299,
+   "motor": "Brompton Hinterradnabe",
+   "nm": 0,
+   "kmh": 25,
+   "wh": [
+    345
+   ],
+   "gewicht": 18.5,
+   "gewicht_info": {
+    "de": "mit Akku, laut Hersteller ab",
+    "en": "with battery, from, per the manufacturer"
+   },
+   "zgg": 0,
+   "reichweite": 90,
+   "tiefeinsteiger": true,
+   "groessen": [],
+   "antrieb": {
+    "de": "4-Gang-Schaltung",
+    "en": "4-speed"
+   },
+   "extra": {
+    "de": "Faltrad mit 20-Zoll-Rädern, Akku in der Fronttasche",
+    "en": "Folding bike with 20-inch wheels, battery in the front bag"
+   },
+   "quelle": "https://de.brompton.com/p/1755/electric-g-line-with-roller-frame-and-handlebar-control-4-speed-eu",
+   "gelesen": "2026-12-13",
+   "foto": {
+    "datei": "/images/modelle/brompton-electric-g-line.webp",
+    "breite": 1000,
+    "hoehe": 750,
+    "alt": {
+     "de": "Orangefarbenes Brompton Electric G Line mit Fronttasche",
+     "en": "Orange Brompton Electric G Line with front bag"
+    },
+    "autor": "Matti Blume",
+    "lizenz": "CC BY-SA 4.0",
+    "lizenzUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "seite": "https://commons.wikimedia.org/wiki/File:Brompton,_Cyclingworld_Europe_2025,_Meerbusch_%28P1045033%29.jpg",
+    "aufgenommen": "2025"
+   }
+  },
+  {
+   "id": "victoria-avyon",
+   "marke": "Victoria",
+   "name": "Victoria Avyon 4",
+   "jahr": "Modell 2026",
+   "kategorie": [
+    "suv",
+    "trekking"
+   ],
+   "seite": "",
+   "preis_ab": 3799,
+   "preis_bis": 3799,
+   "motor": "Bosch Performance Line PX",
+   "nm": 90,
+   "kmh": 25,
+   "wh": [
+    600
+   ],
+   "gewicht": 28.7,
+   "gewicht_info": {
+    "de": "laut Hersteller, ohne Angabe der Größe",
+    "en": "per the manufacturer, size not stated"
+   },
+   "zgg": 140,
+   "reichweite": 0,
+   "tiefeinsteiger": false,
+   "groessen": [],
+   "antrieb": {
+    "de": "Shimano Cues 9-Gang",
+    "en": "Shimano Cues 9-speed"
+   },
+   "extra": {
+    "de": "Andere Ausstattungen der Reihe von 3.599 bis 5.999 €; Foto: Avyon 6, gleicher Rahmen",
+    "en": "Other trims of the series from €3,599 to €5,999; photo: Avyon 6, same frame"
+   },
+   "quelle": "https://www.victoria-bikes.com/e-bikes-mehr/e-bikes/allroad/avyon/02921060-victoria-avyon-4-diamant-2026/?number=02921060",
+   "gelesen": "2026-12-13",
+   "foto": {
+    "datei": "/images/modelle/victoria-avyon.webp",
+    "breite": 1000,
+    "hoehe": 750,
+    "alt": {
+     "de": "Schwarzes Victoria Avyon auf einem Messepodest",
+     "en": "Black Victoria Avyon on a show podium"
+    },
+    "autor": "Matti Blume",
+    "lizenz": "CC BY-SA 4.0",
+    "lizenzUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "seite": "https://commons.wikimedia.org/wiki/File:Victoria,_VELO_2025,_Berlin_%28P1047028%29.jpg",
+    "aufgenommen": "2025"
+   }
+  },
+  {
+   "id": "winora-yakun-r5-pro",
+   "marke": "Winora",
+   "name": "Winora Yakun R5 Pro ABS",
+   "jahr": "Aktuelle Reihe Yakun",
+   "kategorie": [
+    "suv",
+    "trekking"
+   ],
+   "seite": "",
+   "preis_ab": 5299,
+   "preis_bis": 5299,
+   "motor": "Bosch Performance Line CX",
+   "nm": 85,
+   "kmh": 25,
+   "wh": [
+    800
+   ],
+   "gewicht": 0,
+   "gewicht_info": {
+    "de": "laut Hersteller ohne Angabe auf der Modellseite",
+    "en": "no figure on the model page"
+   },
+   "zgg": 150,
+   "reichweite": 0,
+   "tiefeinsteiger": false,
+   "groessen": [],
+   "antrieb": {
+    "de": "",
+    "en": ""
+   },
+   "extra": {
+    "de": "ABS ab Werk; Foto: Yakun R5 Pro ohne ABS",
+    "en": "ABS as standard; photo: Yakun R5 Pro without ABS"
+   },
+   "quelle": "https://www.winora.com/de-de/pages/yakun",
+   "gelesen": "2026-12-13",
+   "foto": {
+    "datei": "/images/modelle/winora-yakun-r5-pro.webp",
+    "breite": 1000,
+    "hoehe": 667,
+    "alt": {
+     "de": "Silbernes Winora Yakun R5 Pro auf einer Messe",
+     "en": "Silver Winora Yakun R5 Pro at a show"
+    },
+    "autor": "Matti Blume",
+    "lizenz": "CC BY-SA 4.0",
+    "lizenzUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "seite": "https://commons.wikimedia.org/wiki/File:Winora,_Cyclingworld_Europe_2024,_Meerbusch_%28P1180009%29.jpg",
+    "aufgenommen": "2024"
+   }
+  },
+  {
+   "id": "kalkhoff-image-3-advance",
+   "marke": "Kalkhoff",
+   "name": "Kalkhoff Image 3 Advance",
+   "jahr": "Aktuelle Modellseite",
+   "kategorie": [
+    "city",
+    "trekking"
+   ],
+   "seite": "",
+   "preis_ab": 3299,
+   "preis_bis": 3299,
+   "motor": "Bosch Performance Line",
+   "nm": 75,
+   "kmh": 25,
+   "wh": [
+    540
+   ],
+   "gewicht": 28.758,
+   "gewicht_info": {
+    "de": "Größe L, Diamantrahmen, mit Akku",
+    "en": "size L, diamond frame, with battery"
+   },
+   "zgg": 0,
+   "reichweite": 0,
+   "tiefeinsteiger": true,
+   "groessen": [],
+   "antrieb": {
+    "de": "Shimano 5-Gang-Nabe, Kette",
+    "en": "Shimano 5-speed hub, chain"
+   },
+   "extra": {
+    "de": "Gepäckträger für 27 kg, aufrechte Sitzposition",
+    "en": "27 kg rear rack, upright riding position"
+   },
+   "quelle": "https://www.kalkhoff-bikes.com/de_de/image-3-advance",
+   "gelesen": "2026-12-13",
+   "foto": {
+    "datei": "/images/modelle/kalkhoff-image-3-advance.webp",
+    "breite": 1000,
+    "hoehe": 750,
+    "alt": {
+     "de": "Beiges Kalkhoff Image 3 Advance mit tiefem Einstieg",
+     "en": "Beige Kalkhoff Image 3 Advance step-through"
+    },
+    "autor": "Matti Blume",
+    "lizenz": "CC BY-SA 4.0",
+    "lizenzUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "seite": "https://commons.wikimedia.org/wiki/File:Cyclingworld_Europe_2025,_Meerbusch_%28P1045081%29.jpg",
+    "aufgenommen": "2025"
+   }
+  },
+  {
+   "id": "heybike-helio-f",
+   "marke": "Heybike",
+   "name": "Heybike Helio F",
+   "jahr": "Künstler- und Vintage-Edition",
+   "kategorie": [
+    "klapprad",
+    "city"
+   ],
+   "seite": "",
+   "preis_ab": 1399,
+   "preis_bis": 1399,
+   "motor": "250-W-Hinterradmotor",
+   "nm": 40,
+   "kmh": 25,
+   "wh": [
+    360
+   ],
+   "gewicht": 18,
+   "gewicht_info": {
+    "de": "laut Hersteller",
+    "en": "per the manufacturer"
+   },
+   "zgg": 0,
+   "reichweite": 120,
+   "tiefeinsteiger": false,
+   "groessen": [],
+   "antrieb": {
+    "de": "Shimano Altus 8-Gang",
+    "en": "Shimano Altus 8-speed"
+   },
+   "extra": {
+    "de": "Faltrad mit 20-Zoll-Rädern; Foto: vom Künstler malarko gestaltete Ausführung",
+    "en": "Folding bike with 20-inch wheels; photo: version designed by the artist malarko"
+   },
+   "quelle": "https://eu.heybike.com/products/helio-f-vintage-edition",
+   "gelesen": "2026-12-13",
+   "foto": {
+    "datei": "/images/modelle/heybike-helio-f.webp",
+    "breite": 1000,
+    "hoehe": 750,
+    "alt": {
+     "de": "Heybike Helio F in schwarzer Künstler-Lackierung auf der Eurobike 2025",
+     "en": "Heybike Helio F in a black artist livery at Eurobike 2025"
+    },
+    "autor": "Matti Blume",
+    "lizenz": "CC BY-SA 4.0",
+    "lizenzUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "seite": "https://commons.wikimedia.org/wiki/File:Heybike_Helio_F_x_malarko,_Eurobike_2025,_Frankfurt_am_Main_%28P1048238%29.jpg",
+    "aufgenommen": "2025"
+   }
+  },
+  {
+   "id": "muli-motor-eu",
+   "marke": "muli",
+   "name": "muli Motor eu",
+   "jahr": "Modell mit 3x3-Nabe",
+   "kategorie": [
+    "lastenrad",
+    "kompakt"
+   ],
+   "seite": "",
+   "preis_ab": 6850,
+   "preis_bis": 6850,
+   "motor": "Bosch Performance Line CX",
+   "nm": 85,
+   "kmh": 25,
+   "wh": [
+    545
+   ],
+   "gewicht": 0,
+   "gewicht_info": {
+    "de": "laut Hersteller ohne Angabe auf der Modellseite",
+    "en": "no figure on the model page"
+   },
+   "zgg": 0,
+   "reichweite": 0,
+   "tiefeinsteiger": false,
+   "groessen": [],
+   "antrieb": {
+    "de": "3x3 Nine, 9-Gang-Nabe",
+    "en": "3x3 Nine, 9-speed hub"
+   },
+   "extra": {
+    "de": "Kurzes Lastenrad mit klappbarem Korb, gebaut in Köln",
+    "en": "Short cargo bike with a folding basket, built in Cologne"
+   },
+   "quelle": "https://muli-cycles.de/de/shop/bikes/7000000",
+   "gelesen": "2026-12-13",
+   "foto": {
+    "datei": "/images/modelle/muli-motor-eu.webp",
+    "breite": 1000,
+    "hoehe": 750,
+    "alt": {
+     "de": "Cremefarbenes muli Motor eu mit schwarzem Korb und roter Gabel",
+     "en": "Cream muli Motor eu with black basket and red fork"
+    },
+    "autor": "Matti Blume",
+    "lizenz": "CC BY-SA 4.0",
+    "lizenzUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "seite": "https://commons.wikimedia.org/wiki/File:Cycling_World_Europe_2025,_Meerbusch_%28P1045261%29.jpg",
+    "aufgenommen": "2025"
+   }
+  },
+  {
+   "id": "super-mighty",
+   "marke": "Super Bicycles",
+   "name": "Super Mighty",
+   "jahr": "Cargo Bike of the Year 2024",
+   "kategorie": [
+    "lastenrad",
+    "kompakt"
+   ],
+   "seite": "",
+   "preis_ab": 2990,
+   "preis_bis": 2990,
+   "motor": "Bafang",
+   "nm": 0,
+   "kmh": 25,
+   "wh": [],
+   "gewicht": 28.9,
+   "gewicht_info": {
+    "de": "laut Hersteller, ohne Angabe der Größe",
+    "en": "per the manufacturer, size not stated"
+   },
+   "zgg": 0,
+   "reichweite": 70,
+   "tiefeinsteiger": false,
+   "groessen": [],
+   "antrieb": {
+    "de": "",
+    "en": ""
+   },
+   "extra": {
+    "de": "Kompaktes Boxrad, 205 cm lang, für bis zu zwei Kinder",
+    "en": "Compact box bike, 205 cm long, for up to two children"
+   },
+   "quelle": "https://super-bicycles.com/de-eu",
+   "gelesen": "2026-12-13",
+   "foto": {
+    "datei": "/images/modelle/super-mighty.webp",
+    "breite": 1000,
+    "hoehe": 568,
+    "alt": {
+     "de": "Gelbes Super Mighty in einer begehbaren Spielzeugschachtel",
+     "en": "Yellow Super Mighty in a life-size toy box"
+    },
+    "autor": "Matti Blume",
+    "lizenz": "CC BY-SA 4.0",
+    "lizenzUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "seite": "https://commons.wikimedia.org/wiki/File:Super_Mighty,_VELO_2025,_Berlin_%2801047000%29.jpg",
+    "aufgenommen": "2025"
+   }
+  },
+  {
+   "id": "kobra-v1-2",
+   "marke": "Kobra",
+   "name": "Kobra V1.2 Fatbike",
+   "jahr": "Version V1.2",
+   "kategorie": [
+    "city"
+   ],
+   "seite": "",
+   "preis_ab": 2399,
+   "preis_bis": 2899,
+   "motor": "250-W-Motor",
+   "nm": 0,
+   "kmh": 25,
+   "wh": [
+    768
+   ],
+   "gewicht": 0,
+   "gewicht_info": {
+    "de": "laut Hersteller ohne Angabe auf der Startseite",
+    "en": "no figure on the home page"
+   },
+   "zgg": 0,
+   "reichweite": 120,
+   "tiefeinsteiger": true,
+   "groessen": [],
+   "antrieb": {
+    "de": "",
+    "en": ""
+   },
+   "extra": {
+    "de": "Fatbike mit Sitzbank für zwei Personen",
+    "en": "Fat bike with a bench seat for two"
+   },
+   "quelle": "https://kobrabikes.de/",
+   "gelesen": "2026-12-13",
+   "foto": {
+    "datei": "/images/modelle/kobra-v1-2.webp",
+    "breite": 1000,
+    "hoehe": 750,
+    "alt": {
+     "de": "Graues Kobra V1.2 Fatbike mit schwarzer Sitzbank",
+     "en": "Grey Kobra V1.2 fat bike with a black bench seat"
+    },
+    "autor": "Matti Blume",
+    "lizenz": "CC BY-SA 4.0",
+    "lizenzUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "seite": "https://commons.wikimedia.org/wiki/File:Cycling_World_Europe_2025,_Meerbusch_%28P1045152%29.jpg",
+    "aufgenommen": "2025"
+   }
+  },
+  {
+   "id": "yuccie-junico-flow",
+   "marke": "Yuccie",
+   "name": "Yuccie Junico Flow",
+   "jahr": "Versionen Lady und Gent",
+   "kategorie": [
+    "city"
+   ],
+   "seite": "",
+   "preis_ab": 2499,
+   "preis_bis": 2499,
+   "motor": "Bafang H700, Hinterradnabe",
+   "nm": 45,
+   "kmh": 25,
+   "wh": [
+    360
+   ],
+   "gewicht": 0,
+   "gewicht_info": {
+    "de": "laut Hersteller ohne Angabe auf der Modellseite",
+    "en": "no figure on the model page"
+   },
+   "zgg": 130,
+   "reichweite": 0,
+   "tiefeinsteiger": false,
+   "groessen": [],
+   "antrieb": {
+    "de": "2-Gang-Automatik in der Nabe, Riemen",
+    "en": "2-speed automatic in the hub, belt"
+   },
+   "extra": {
+    "de": "Zulässiges Gesamtgewicht 130 kg (Lady) oder 150 kg (Gent)",
+    "en": "Permissible total weight 130 kg (Lady) or 150 kg (Gent)"
+   },
+   "quelle": "https://yuccie-bikes.com/JunicoFlow",
+   "gelesen": "2026-12-13",
+   "foto": {
+    "datei": "/images/modelle/yuccie-junico-flow.webp",
+    "breite": 1000,
+    "hoehe": 750,
+    "alt": {
+     "de": "Hellblaues Yuccie Junico Flow mit Trapezrahmen",
+     "en": "Light blue Yuccie Junico Flow with trapeze frame"
+    },
+    "autor": "Matti Blume",
+    "lizenz": "CC BY-SA 4.0",
+    "lizenzUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "seite": "https://commons.wikimedia.org/wiki/File:Yuccie,_Cycling_World_Europe_2025,_Meerbusch_%28File1292-2%29.jpg",
+    "aufgenommen": "2025"
+   }
+  },
+  {
+   "id": "ego-movement-curie",
+   "marke": "EGO Movement",
+   "name": "EGO Movement Curie",
+   "jahr": "Farbe Bronze Metallic",
+   "kategorie": [
+    "city"
+   ],
+   "seite": "",
+   "preis_ab": 3599,
+   "preis_bis": 3599,
+   "motor": "Shimano EP6",
+   "nm": 85,
+   "kmh": 25,
+   "wh": [
+    531
+   ],
+   "gewicht": 0,
+   "gewicht_info": {
+    "de": "laut Hersteller ohne Angabe auf der Modellseite",
+    "en": "no figure on the model page"
+   },
+   "zgg": 150,
+   "reichweite": 0,
+   "tiefeinsteiger": true,
+   "groessen": [
+    {
+     "name": "S",
+     "von": 150,
+     "bis": 165
+    },
+    {
+     "name": "M",
+     "von": 160,
+     "bis": 180
+    },
+    {
+     "name": "L",
+     "von": 175,
+     "bis": 195
+    }
+   ],
+   "antrieb": {
+    "de": "Shimano Nexus 5-Gang-Nabe, Riemen",
+    "en": "Shimano Nexus 5-speed hub, belt"
+   },
+   "extra": {
+    "de": "Schweizer Marke, herausnehmbarer Akku im Rahmen",
+    "en": "Swiss brand, removable battery in the frame"
+   },
+   "quelle": "https://egomovement.com/bikes/curie-bronze-metallic",
+   "gelesen": "2026-12-13",
+   "foto": {
+    "datei": "/images/modelle/ego-movement-curie.webp",
+    "breite": 1000,
+    "hoehe": 750,
+    "alt": {
+     "de": "Kupferfarbenes EGO Movement Curie mit tiefem Einstieg",
+     "en": "Copper EGO Movement Curie step-through"
+    },
+    "autor": "Matti Blume",
+    "lizenz": "CC BY-SA 4.0",
+    "lizenzUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "seite": "https://commons.wikimedia.org/wiki/File:Ego_Movement_Curie,_Cycling_World_Europe_2025,_Meerbusch_%28P1045242%29.jpg",
+    "aufgenommen": "2025"
+   }
+  },
+  {
+   "id": "o2feel-equo",
+   "marke": "O2feel",
+   "name": "O2feel Equo",
+   "jahr": "Reihe Equo",
+   "kategorie": [
+    "lastenrad"
+   ],
+   "seite": "",
+   "preis_ab": 3699,
+   "preis_bis": 3699,
+   "motor": "Shimano EP6 Cargo",
+   "nm": 0,
+   "kmh": 25,
+   "wh": [
+    540
+   ],
+   "gewicht": 0,
+   "gewicht_info": {
+    "de": "laut Hersteller ohne Angabe auf der Modellseite",
+    "en": "no figure on the model page"
+   },
+   "zgg": 180,
+   "reichweite": 230,
+   "tiefeinsteiger": true,
+   "groessen": [],
+   "antrieb": {
+    "de": "",
+    "en": ""
+   },
+   "extra": {
+    "de": "Longtail für Kinder und Einkauf; Foto: Equo 7 mit Kinderkabine",
+    "en": "Longtail for children and shopping; photo: Equo 7 with child cabin"
+   },
+   "quelle": "https://www.o2feel.com/de/equo/",
+   "gelesen": "2026-12-13",
+   "foto": {
+    "datei": "/images/modelle/o2feel-equo.webp",
+    "breite": 1000,
+    "hoehe": 750,
+    "alt": {
+     "de": "Cremefarbenes O2feel Equo 7 mit Regenkabine für Kinder",
+     "en": "Cream O2feel Equo 7 with a rain cabin for children"
+    },
+    "autor": "Matti Blume",
+    "lizenz": "CC BY-SA 4.0",
+    "lizenzUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "seite": "https://commons.wikimedia.org/wiki/File:Cyclingworld_Europe_2025,_Meerbusch_%28P1045012%29.jpg",
+    "aufgenommen": "2025"
+   }
+  },
+  {
+   "id": "o2feel-ipop",
+   "marke": "O2feel",
+   "name": "O2feel iPop",
+   "jahr": "Beachcruiser",
+   "kategorie": [
+    "city"
+   ],
+   "seite": "",
+   "preis_ab": 2199,
+   "preis_bis": 2199,
+   "motor": "Shimano E6100",
+   "nm": 0,
+   "kmh": 25,
+   "wh": [],
+   "gewicht": 0,
+   "gewicht_info": {
+    "de": "laut Hersteller ohne Angabe auf der Modellseite",
+    "en": "no figure on the model page"
+   },
+   "zgg": 0,
+   "reichweite": 90,
+   "tiefeinsteiger": true,
+   "groessen": [],
+   "antrieb": {
+    "de": "Shimano Altus 8-Gang",
+    "en": "Shimano Altus 8-speed"
+   },
+   "extra": {
+    "de": "Cruiser mit breitem Lenker und dicken Reifen, Akku iPowerFit 400",
+    "en": "Cruiser with wide handlebar and fat tyres, iPowerFit 400 battery"
+   },
+   "quelle": "https://www.o2feel.com/de/ipop/",
+   "gelesen": "2026-12-13",
+   "foto": {
+    "datei": "/images/modelle/o2feel-ipop.webp",
+    "breite": 1000,
+    "hoehe": 750,
+    "alt": {
+     "de": "Gelber Beachcruiser O2feel iPop mit weißen Reifen",
+     "en": "Yellow O2feel iPop beach cruiser with white tyres"
+    },
+    "autor": "Matti Blume",
+    "lizenz": "CC BY-SA 4.0",
+    "lizenzUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "seite": "https://commons.wikimedia.org/wiki/File:Cyclingworld_Europe_2025,_Meerbusch_%28P1045060%29.jpg",
+    "aufgenommen": "2025"
+   }
+  },
+  {
+   "id": "isy-n38",
+   "marke": "i:SY",
+   "name": "i:SY N3.8 ZR",
+   "jahr": "Einheitsgröße 47 cm",
+   "kategorie": [
+    "kompakt",
+    "city"
+   ],
+   "seite": "isy-n38",
+   "preis_ab": 4399,
+   "preis_bis": 5399,
+   "motor": "Bosch Performance Line",
+   "nm": 75,
+   "kmh": 25,
+   "wh": [
+    545
+   ],
+   "gewicht": 25,
+   "gewicht_info": {
+    "de": "laut Hersteller, Abweichung bis 10 Prozent möglich",
+    "en": "per the manufacturer, may vary by up to 10 percent"
+   },
+   "zgg": 150,
+   "reichweite": 0,
+   "tiefeinsteiger": true,
+   "groessen": [
+    {
+     "name": "Einheitsgröße",
+     "von": 150,
+     "bis": 185
+    }
+   ],
+   "antrieb": {
+    "de": "Stufenlose Enviolo-380-Nabe, Riemen",
+    "en": "Stepless Enviolo 380 hub, belt"
+   },
+   "extra": {
+    "de": "20-Zoll-Räder, ein Rahmen für alle Größen; Foto mit Kindersitz und Tasche",
+    "en": "20-inch wheels, one frame for every height; photo with child seat and bag"
+   },
+   "quelle": "https://www.isy.de/de-de/produkt/i-sy-n3-8-zr-2024-kompakt",
+   "gelesen": "2026-12-13",
+   "foto": {
+    "datei": "/images/modelle/isy-n38.webp",
+    "breite": 1000,
+    "hoehe": 750,
+    "alt": {
+     "de": "Graues i:SY N3.8 mit Kindersitz und braunem Sattel",
+     "en": "Grey i:SY N3.8 with child seat and brown saddle"
+    },
+    "autor": "Matti Blume",
+    "lizenz": "CC BY-SA 4.0",
+    "lizenzUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "seite": "https://commons.wikimedia.org/wiki/File:I_SY,_Cyclingworld_Europe_2024,_Meerbusch_%28P1180001%29.jpg",
+    "aufgenommen": "2024"
+   }
+  },
+  {
+   "id": "isy-e5",
+   "marke": "i:SY",
+   "name": "i:SY E5 ZR F",
+   "jahr": "Einheitsgröße 47 cm",
+   "kategorie": [
+    "kompakt",
+    "city"
+   ],
+   "seite": "",
+   "preis_ab": 4199,
+   "preis_bis": 4999,
+   "motor": "Bosch Performance Line",
+   "nm": 75,
+   "kmh": 25,
+   "wh": [
+    545
+   ],
+   "gewicht": 23.9,
+   "gewicht_info": {
+    "de": "laut Hersteller, Abweichung bis 10 Prozent möglich",
+    "en": "per the manufacturer, may vary by up to 10 percent"
+   },
+   "zgg": 150,
+   "reichweite": 0,
+   "tiefeinsteiger": true,
+   "groessen": [
+    {
+     "name": "Einheitsgröße",
+     "von": 150,
+     "bis": 185
+    }
+   ],
+   "antrieb": {
+    "de": "Shimano Nexus 5-Gang-Nabe, Riemen",
+    "en": "Shimano Nexus 5-speed hub, belt"
+   },
+   "extra": {
+    "de": "Einstieg in die Reihe mit Nabe und Riemen; Foto mit Kinderanhänger",
+    "en": "Entry to the series with hub gear and belt; photo with child trailer"
+   },
+   "quelle": "https://www.isy.de/de-de/produkt/i-sy-e5-zr-f-2024-kompakt",
+   "gelesen": "2026-12-13",
+   "foto": {
+    "datei": "/images/modelle/isy-e5.webp",
+    "breite": 1000,
+    "hoehe": 911,
+    "alt": {
+     "de": "Fliederfarbenes i:SY E5 mit Anhänger auf einem Messestand",
+     "en": "Lilac i:SY E5 with a trailer on a show stand"
+    },
+    "autor": "Matti Blume",
+    "lizenz": "CC BY-SA 4.0",
+    "lizenzUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "seite": "https://commons.wikimedia.org/wiki/File:ISY,_Cycling_World_Europe_2025,_Meerbusch_%28File1309-2%29.jpg",
+    "aufgenommen": "2025"
+   }
+  },
+  {
+   "id": "isy-skyfly-e5",
+   "marke": "i:SY",
+   "name": "i:SY Skyfly E5 CX",
+   "jahr": "Carbonrahmen",
+   "kategorie": [
+    "kompakt",
+    "city"
+   ],
+   "seite": "",
+   "preis_ab": 5799,
+   "preis_bis": 5799,
+   "motor": "Bosch Performance Line CX",
+   "nm": 85,
+   "kmh": 25,
+   "wh": [
+    545
+   ],
+   "gewicht": 19.6,
+   "gewicht_info": {
+    "de": "laut Hersteller, Abweichung bis 10 Prozent möglich",
+    "en": "per the manufacturer, may vary by up to 10 percent"
+   },
+   "zgg": 150,
+   "reichweite": 0,
+   "tiefeinsteiger": true,
+   "groessen": [
+    {
+     "name": "Einheitsgröße",
+     "von": 150,
+     "bis": 185
+    }
+   ],
+   "antrieb": {
+    "de": "Shimano Nexus 5-Gang-Nabe, Riemen",
+    "en": "Shimano Nexus 5-speed hub, belt"
+   },
+   "extra": {
+    "de": "Leichtestes Rad der Marke, Carbonrahmen mit Tragegriff",
+    "en": "Lightest bike of the brand, carbon frame with carrying handle"
+   },
+   "quelle": "https://www.isy.de/de-de/produkt/i-sy-skyfly-e5-zr-f-cx-2025-kompakt",
+   "gelesen": "2026-12-13",
+   "foto": {
+    "datei": "/images/modelle/isy-skyfly-e5.webp",
+    "breite": 1000,
+    "hoehe": 750,
+    "alt": {
+     "de": "Schwarzes i:SY Skyfly mit Carbonrahmen vor einer orangen Tafel",
+     "en": "Black i:SY Skyfly with carbon frame in front of an orange board"
+    },
+    "autor": "Matti Blume",
+    "lizenz": "CC BY-SA 4.0",
+    "lizenzUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "seite": "https://commons.wikimedia.org/wiki/File:ISY,_Cycling_World_Europe_2025,_Meerbusch_%28File1307-2%29.jpg",
+    "aufgenommen": "2025"
+   }
+  },
+  {
+   "id": "isy-xxl-e5-adventure",
+   "marke": "i:SY",
+   "name": "i:SY XXL E5 Adventure",
+   "jahr": "Einheitsgröße 51 cm",
+   "kategorie": [
+    "kompakt",
+    "suv"
+   ],
+   "seite": "",
+   "preis_ab": 5199,
+   "preis_bis": 5299,
+   "motor": "Bosch Performance Line CX",
+   "nm": 100,
+   "kmh": 25,
+   "wh": [
+    800
+   ],
+   "gewicht": 27.5,
+   "gewicht_info": {
+    "de": "laut Hersteller, Abweichung bis 10 Prozent möglich",
+    "en": "per the manufacturer, may vary by up to 10 percent"
+   },
+   "zgg": 180,
+   "reichweite": 0,
+   "tiefeinsteiger": true,
+   "groessen": [
+    {
+     "name": "Einheitsgröße",
+     "von": 185,
+     "bis": 210
+    }
+   ],
+   "antrieb": {
+    "de": "Shimano Nexus 5-Gang-Nabe, Riemen",
+    "en": "Shimano Nexus 5-speed hub, belt"
+   },
+   "extra": {
+    "de": "Für große und schwere Menschen, Federgabel und grobe Reifen",
+    "en": "For tall and heavy riders, suspension fork and knobbly tyres"
+   },
+   "quelle": "https://www.isy.de/de-de/produkt/i-sy-xxl-e5-zr-f-cx-adventure-2026-kompakt",
+   "gelesen": "2026-12-13",
+   "foto": {
+    "datei": "/images/modelle/isy-xxl-e5-adventure.webp",
+    "breite": 1000,
+    "hoehe": 750,
+    "alt": {
+     "de": "Oranges i:SY XXL E5 Adventure in einem Ausstellungsrahmen",
+     "en": "Orange i:SY XXL E5 Adventure in a display frame"
+    },
+    "autor": "Matti Blume",
+    "lizenz": "CC BY-SA 4.0",
+    "lizenzUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "seite": "https://commons.wikimedia.org/wiki/File:ISY,_Cycling_World_Europe_2025,_Meerbusch_%28File1304-2%29.jpg",
+    "aufgenommen": "2025"
+   }
+  },
+  {
+   "id": "isy-p12-adventure",
+   "marke": "i:SY",
+   "name": "i:SY P12 ZR Adventure",
+   "jahr": "Einheitsgröße 47 cm",
+   "kategorie": [
+    "kompakt",
+    "suv"
+   ],
+   "seite": "",
+   "preis_ab": 6199,
+   "preis_bis": 6199,
+   "motor": "Pinion MGU E1.12",
+   "nm": 85,
+   "kmh": 25,
+   "wh": [
+    800
+   ],
+   "gewicht": 25.7,
+   "gewicht_info": {
+    "de": "laut Hersteller, Abweichung bis 10 Prozent möglich",
+    "en": "per the manufacturer, may vary by up to 10 percent"
+   },
+   "zgg": 150,
+   "reichweite": 0,
+   "tiefeinsteiger": true,
+   "groessen": [
+    {
+     "name": "Einheitsgröße",
+     "von": 150,
+     "bis": 185
+    }
+   ],
+   "antrieb": {
+    "de": "Pinion 12-Gang-Getriebemotor, Riemen",
+    "en": "Pinion 12-speed gearbox motor, belt"
+   },
+   "extra": {
+    "de": "Motor und Getriebe in einem Gehäuse, Federgabel, grobe Reifen",
+    "en": "Motor and gearbox in one housing, suspension fork, knobbly tyres"
+   },
+   "quelle": "https://www.isy.de/de-de/produkt/i-sy-p12-zr-adventure-2025-kompakt",
+   "gelesen": "2026-12-13",
+   "foto": {
+    "datei": "/images/modelle/isy-p12-adventure.webp",
+    "breite": 1000,
+    "hoehe": 667,
+    "alt": {
+     "de": "Dunkelblaues i:SY P12 Adventure auf einem Messestand",
+     "en": "Dark blue i:SY P12 Adventure on a show stand"
+    },
+    "autor": "Matti Blume",
+    "lizenz": "CC BY-SA 4.0",
+    "lizenzUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "seite": "https://commons.wikimedia.org/wiki/File:ISY,_Cycling_World_Europe_2025,_Meerbusch_%28File1310-2%29.jpg",
+    "aufgenommen": "2025"
+   }
+  },
+  {
+   "id": "isy-cargo-p12",
+   "marke": "i:SY",
+   "name": "i:SY Cargo P12 ZR Maxi",
+   "jahr": "Lange Ladefläche",
+   "kategorie": [
+    "lastenrad"
+   ],
+   "seite": "",
+   "preis_ab": 7299,
+   "preis_bis": 7299,
+   "motor": "Pinion MGU C1.12",
+   "nm": 85,
+   "kmh": 25,
+   "wh": [
+    800
+   ],
+   "gewicht": 35.3,
+   "gewicht_info": {
+    "de": "laut Hersteller, Abweichung bis 10 Prozent möglich",
+    "en": "per the manufacturer, may vary by up to 10 percent"
+   },
+   "zgg": 200,
+   "reichweite": 0,
+   "tiefeinsteiger": true,
+   "groessen": [
+    {
+     "name": "Einheitsgröße",
+     "von": 150,
+     "bis": 195
+    }
+   ],
+   "antrieb": {
+    "de": "Pinion 12-Gang-Getriebemotor, Riemen",
+    "en": "Pinion 12-speed gearbox motor, belt"
+   },
+   "extra": {
+    "de": "Boxrad auf kompaktem Rahmen; kürzere Version für 6.999 €; Foto mit Kabine",
+    "en": "Box bike on a compact frame; shorter version for €6,999; photo with cabin"
+   },
+   "quelle": "https://www.isy.de/de-de/produkt/i-sy-cargo-p12-zr-maxi-2026-long-john",
+   "gelesen": "2026-12-13",
+   "foto": {
+    "datei": "/images/modelle/isy-cargo-p12.webp",
+    "breite": 1000,
+    "hoehe": 750,
+    "alt": {
+     "de": "Grünes i:SY Cargo mit schwarzer Kiste und Kinderkabine",
+     "en": "Green i:SY Cargo with black box and child cabin"
+    },
+    "autor": "Matti Blume",
+    "lizenz": "CC BY-SA 4.0",
+    "lizenzUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "seite": "https://commons.wikimedia.org/wiki/File:ISY,_Cycling_World_Europe_2025,_Meerbusch_%28File1306-2%29.jpg",
+    "aufgenommen": "2025"
+   }
+  },
+  {
+   "id": "kettler-quadriga-cx10",
+   "marke": "Kettler",
+   "name": "Kettler Quadriga CX10",
+   "jahr": "Modell 2027",
+   "kategorie": [
+    "trekking",
+    "city"
+   ],
+   "seite": "",
+   "preis_ab": 4499,
+   "preis_bis": 4499,
+   "motor": "Bosch Performance Line CX",
+   "nm": 85,
+   "kmh": 25,
+   "wh": [
+    800
+   ],
+   "gewicht": 0,
+   "gewicht_info": {
+    "de": "laut Hersteller ohne Angabe auf der Produktseite",
+    "en": "no figure on the product page"
+   },
+   "zgg": 150,
+   "reichweite": 0,
+   "tiefeinsteiger": true,
+   "groessen": [],
+   "antrieb": {
+    "de": "10-Gang-Kettenschaltung",
+    "en": "10-speed derailleur"
+   },
+   "extra": {
+    "de": "Andere Versionen der Reihe mit Nabe oder Automatik",
+    "en": "Other versions of the series with hub gear or automatic"
+   },
+   "quelle": "https://www.kettler-alu-rad.de/de-de/produkt/kettler-alu-rad-quadriga-cx10-2027-wave",
+   "gelesen": "2026-12-13",
+   "foto": {
+    "datei": "/images/modelle/kettler-quadriga-cx10.webp",
+    "breite": 1000,
+    "hoehe": 750,
+    "alt": {
+     "de": "Beiges Kettler Quadriga mit tiefem Einstieg auf der Messe",
+     "en": "Beige Kettler Quadriga step-through at the show"
+    },
+    "autor": "Matti Blume",
+    "lizenz": "CC BY-SA 4.0",
+    "lizenzUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "seite": "https://commons.wikimedia.org/wiki/File:Kettler,_Cycling_World_Europe_2025,_Meerbusch_%28File1314-2%29.jpg",
+    "aufgenommen": "2025"
+   }
+  },
+  {
+   "id": "hercules-futura-sl-i-12",
+   "marke": "Hercules",
+   "name": "Hercules Futura SL I-12",
+   "jahr": "Modell 2026",
+   "kategorie": [
+    "trekking",
+    "city"
+   ],
+   "seite": "",
+   "preis_ab": 3999,
+   "preis_bis": 3999,
+   "motor": "Bosch Performance Line SX",
+   "nm": 55,
+   "kmh": 25,
+   "wh": [
+    400
+   ],
+   "gewicht": 17.7,
+   "gewicht_info": {
+    "de": "laut Hersteller, Abweichung bis 10 Prozent möglich",
+    "en": "per the manufacturer, may vary by up to 10 percent"
+   },
+   "zgg": 135,
+   "reichweite": 0,
+   "tiefeinsteiger": false,
+   "groessen": [],
+   "antrieb": {
+    "de": "12-Gang-Kettenschaltung",
+    "en": "12-speed derailleur"
+   },
+   "extra": {
+    "de": "Leichtes Trekkingrad ohne Gepäckträger, starre Carbongabel",
+    "en": "Light trekking bike without rack, rigid carbon fork"
+   },
+   "quelle": "https://www.hercules-bikes.de/de-de/produkt/hercules-futura-sl-i-12-2026-diamant",
+   "gelesen": "2026-12-13",
+   "foto": {
+    "datei": "/images/modelle/hercules-futura-sl-i-12.webp",
+    "breite": 1000,
+    "hoehe": 750,
+    "alt": {
+     "de": "Cremeweißes Hercules Futura SL auf einem Holzpodest",
+     "en": "Cream Hercules Futura SL on a wooden podium"
+    },
+    "autor": "Matti Blume",
+    "lizenz": "CC BY-SA 4.0",
+    "lizenzUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "seite": "https://commons.wikimedia.org/wiki/File:Cyclingworld_Europe_2025,_Meerbusch_%28P1045049%29.jpg",
+    "aufgenommen": "2025"
+   }
+  },
+  {
+   "id": "hercules-nos-fs-suv-4-1",
+   "marke": "Hercules",
+   "name": "Hercules NOS FS SUV 4.1",
+   "jahr": "Modell 2025",
+   "kategorie": [
+    "suv",
+    "trekking"
+   ],
+   "seite": "",
+   "preis_ab": 6499,
+   "preis_bis": 6499,
+   "motor": "Bosch Performance Line CX",
+   "nm": 85,
+   "kmh": 25,
+   "wh": [
+    800
+   ],
+   "gewicht": 29.9,
+   "gewicht_info": {
+    "de": "laut Hersteller, Abweichung bis 10 Prozent möglich",
+    "en": "per the manufacturer, may vary by up to 10 percent"
+   },
+   "zgg": 150,
+   "reichweite": 0,
+   "tiefeinsteiger": true,
+   "groessen": [],
+   "antrieb": {
+    "de": "11-Gang-Kettenschaltung",
+    "en": "11-speed derailleur"
+   },
+   "extra": {
+    "de": "Vollgefedert mit tiefem Einstieg und Bosch-ABS",
+    "en": "Full suspension with low step-through and Bosch ABS"
+   },
+   "quelle": "https://www.hercules-bikes.de/de-de/produkt/hercules-nos-fs-suv-4-1-2025-wave",
+   "gelesen": "2026-12-13",
+   "foto": {
+    "datei": "/images/modelle/hercules-nos-fs-suv-4-1.webp",
+    "breite": 1000,
+    "hoehe": 750,
+    "alt": {
+     "de": "Graues Hercules NOS FS SUV mit tiefem Einstieg und Federung hinten",
+     "en": "Grey Hercules NOS FS SUV step-through with rear suspension"
+    },
+    "autor": "Matti Blume",
+    "lizenz": "CC BY-SA 4.0",
+    "lizenzUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "seite": "https://commons.wikimedia.org/wiki/File:Cycling_World_Europe_2025,_Meerbusch_%28P1045241%29.jpg",
+    "aufgenommen": "2025"
+   }
+  },
+  {
+   "id": "flyer-upstreet-sl",
+   "marke": "Flyer",
+   "name": "Flyer Upstreet SL 3.10",
+   "jahr": "Generation 1",
+   "kategorie": [
+    "city",
+    "trekking"
+   ],
+   "seite": "",
+   "preis_ab": 4199,
+   "preis_bis": 5899,
+   "motor": "Bosch Performance Line SX",
+   "nm": 60,
+   "kmh": 25,
+   "wh": [
+    400
+   ],
+   "gewicht": 18,
+   "gewicht_info": {
+    "de": "laut Hersteller, Abweichung bis 10 Prozent möglich",
+    "en": "per the manufacturer, may vary by up to 10 percent"
+   },
+   "zgg": 130,
+   "reichweite": 0,
+   "tiefeinsteiger": false,
+   "groessen": [],
+   "antrieb": {
+    "de": "9-Gang-Kettenschaltung; 3.63 mit 2-Gang-Nabe",
+    "en": "9-speed derailleur; 3.63 with 2-speed hub"
+   },
+   "extra": {
+    "de": "Leichtes Stadtrad aus der Schweiz, weitere Version ab 3.999 €",
+    "en": "Light city bike from Switzerland, another version from €3,999"
+   },
+   "quelle": "https://www.flyer-bikes.com/de-de/produktdetailseite/flyer-g1-upstreet-sl-3-10-2024-trapez",
+   "gelesen": "2026-12-13",
+   "foto": {
+    "datei": "/images/modelle/flyer-upstreet-sl.webp",
+    "breite": 1000,
+    "hoehe": 750,
+    "alt": {
+     "de": "Hellgrünes Flyer Upstreet SL vor einer Reihe anderer Flyer-Räder",
+     "en": "Light green Flyer Upstreet SL in front of a row of other Flyer bikes"
+    },
+    "autor": "Matti Blume",
+    "lizenz": "CC BY-SA 4.0",
+    "lizenzUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "seite": "https://commons.wikimedia.org/wiki/File:Flyer,_Cyclingworld_Europe_2024,_Meerbusch_%28P1170882%29.jpg",
+    "aufgenommen": "2024"
+   }
+  },
+  {
+   "id": "flyer-upstreet-tr-cf",
+   "marke": "Flyer",
+   "name": "Flyer Upstreet TR:CF 7.63",
+   "jahr": "Carbonrahmen, Generation 1",
+   "kategorie": [
+    "trekking",
+    "city"
+   ],
+   "seite": "",
+   "preis_ab": 7999,
+   "preis_bis": 8499,
+   "motor": "Pinion MGU E1.12",
+   "nm": 85,
+   "kmh": 25,
+   "wh": [
+    700
+   ],
+   "gewicht": 29,
+   "gewicht_info": {
+    "de": "laut Hersteller, Abweichung bis 10 Prozent möglich",
+    "en": "per the manufacturer, may vary by up to 10 percent"
+   },
+   "zgg": 150,
+   "reichweite": 0,
+   "tiefeinsteiger": false,
+   "groessen": [],
+   "antrieb": {
+    "de": "Pinion 12-Gang-Getriebemotor, Riemen",
+    "en": "Pinion 12-speed gearbox motor, belt"
+   },
+   "extra": {
+    "de": "S-Pedelec-Version HS für 8.499 €",
+    "en": "S-Pedelec version HS for €8,499"
+   },
+   "quelle": "https://www.flyer-bikes.com/de-de/produktdetailseite/flyer-g1-upstreet-tr-cf-7-63-2025-diamant",
+   "gelesen": "2026-12-13",
+   "foto": {
+    "datei": "/images/modelle/flyer-upstreet-tr-cf.webp",
+    "breite": 1000,
+    "hoehe": 623,
+    "alt": {
+     "de": "Petrolfarbenes Flyer Upstreet TR:CF in einer Vitrine",
+     "en": "Petrol Flyer Upstreet TR:CF in a display case"
+    },
+    "autor": "Matti Blume",
+    "lizenz": "CC BY-SA 4.0",
+    "lizenzUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "seite": "https://commons.wikimedia.org/wiki/File:Flyer,_Eurobike_2024,_Frankfurt_am_Main_%28LRM_20240707_165155%29.jpg",
+    "aufgenommen": "2024"
+   }
+  },
+  {
+   "id": "engwe-n1-pro",
+   "marke": "Engwe",
+   "name": "Engwe N1 Pro",
+   "jahr": "Carbonrahmen",
+   "kategorie": [
+    "city"
+   ],
+   "seite": "",
+   "preis_ab": 1699,
+   "preis_bis": 1699,
+   "motor": "250-W-Mittelmotor",
+   "nm": 80,
+   "kmh": 25,
+   "wh": [
+    360
+   ],
+   "gewicht": 19,
+   "gewicht_info": {
+    "de": "laut Vergleichstabelle des Herstellers",
+    "en": "per the maker’s comparison table"
+   },
+   "zgg": 0,
+   "reichweite": 100,
+   "tiefeinsteiger": false,
+   "groessen": [
+    {
+     "name": "Einheitsgröße",
+     "von": 155,
+     "bis": 188
+    }
+   ],
+   "antrieb": {
+    "de": "Shimano 7-Gang",
+    "en": "Shimano 7-speed"
+   },
+   "extra": {
+    "de": "Angebotspreis am Lesetag, durchgestrichener Listenpreis 2.899 €",
+    "en": "Offer price on the reading date, crossed-out list price €2,899"
+   },
+   "quelle": "https://engwe-bikes-eu.com/de/products/engwe-n1-pro-de",
+   "gelesen": "2026-12-13",
+   "foto": {
+    "datei": "/images/modelle/engwe-n1-pro.webp",
+    "breite": 1000,
+    "hoehe": 750,
+    "alt": {
+     "de": "Schwarzes Engwe N1 Pro mit Carbonrahmen vor einer Leuchtwand",
+     "en": "Black Engwe N1 Pro with carbon frame in front of a lit wall"
+    },
+    "autor": "Matti Blume",
+    "lizenz": "CC BY-SA 4.0",
+    "lizenzUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "seite": "https://commons.wikimedia.org/wiki/File:Engwe,_Eurobike_2025,_Frankfurt_am_Main_%28P1048367%29.jpg",
+    "aufgenommen": "2025"
+   }
+  },
+  {
+   "id": "vanmoof-s6",
+   "marke": "VanMoof",
+   "name": "VanMoof S6",
+   "jahr": "Serie 6, 2025",
+   "kategorie": [
+    "city"
+   ],
+   "seite": "",
+   "preis_ab": 3298,
+   "preis_bis": 3298,
+   "motor": "VanMoof Vorderradnabe",
+   "nm": 68,
+   "kmh": 25,
+   "wh": [
+    487
+   ],
+   "gewicht": 23.5,
+   "gewicht_info": {
+    "de": "laut Hersteller",
+    "en": "per the manufacturer"
+   },
+   "zgg": 0,
+   "reichweite": 150,
+   "tiefeinsteiger": false,
+   "groessen": [],
+   "antrieb": {
+    "de": "Automatische Nabe",
+    "en": "Automatic hub gear"
+   },
+   "extra": {
+    "de": "Akku fest eingebaut, elektronisches Schloss und Ortung; S6 Open mit tiefem Rahmen zum gleichen Preis",
+    "en": "Battery built in, electronic lock and tracking; S6 Open with a low frame at the same price"
+   },
+   "quelle": "https://www.vanmoof.com/de-DE/our-rides/s6",
+   "gelesen": "2026-12-13",
+   "foto": {
+    "datei": "/images/modelle/vanmoof-s6.webp",
+    "breite": 1000,
+    "hoehe": 750,
+    "alt": {
+     "de": "Blaues VanMoof S6 auf der Eurobike 2025",
+     "en": "Blue VanMoof S6 at Eurobike 2025"
+    },
+    "autor": "Matti Blume",
+    "lizenz": "CC BY-SA 4.0",
+    "lizenzUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "seite": "https://commons.wikimedia.org/wiki/File:Van_Moof,_Eurobike_2025,_Frankfurt_am_Main_%28P1048305%29.jpg",
+    "aufgenommen": "2025"
+   }
   }
  ],
  "bosch_foto": {
@@ -530,6 +3000,46 @@
     "en": "Diamant: data sheet Diamant Suvea"
    },
    "retrieved": "2026-12-12"
+  },
+  "hersteller_riese_mueller_delite5": {
+   "url": "https://www.r-m.de/de/bikes/delite5/",
+   "label": {
+    "de": "Riese & Müller: Datenblatt Riese & Müller Delite5",
+    "en": "Riese & Müller: data sheet Riese & Müller Delite5"
+   },
+   "retrieved": "2026-12-13"
+  },
+  "hersteller_specialized_turbo_vado_3": {
+   "url": "https://www.specialized.com/de/de/turbo-vado-3-40/p/4222130",
+   "label": {
+    "de": "Specialized: Datenblatt Specialized Turbo Vado 3",
+    "en": "Specialized: data sheet Specialized Turbo Vado 3"
+   },
+   "retrieved": "2026-12-13"
+  },
+  "hersteller_cube_ams_hybrid_one44": {
+   "url": "https://www.cube.eu/de-de/cube-ams-hybrid-one44-c-62-pro-400x-blackline/104020",
+   "label": {
+    "de": "Cube: Datenblatt Cube AMS Hybrid ONE44",
+    "en": "Cube: data sheet Cube AMS Hybrid ONE44"
+   },
+   "retrieved": "2026-12-13"
+  },
+  "hersteller_ca_go_cs150": {
+   "url": "https://www.cagobike.com/de/cs",
+   "label": {
+    "de": "Ca Go: Datenblatt Ca Go CS150",
+    "en": "Ca Go: data sheet Ca Go CS150"
+   },
+   "retrieved": "2026-12-13"
+  },
+  "hersteller_isy_n38": {
+   "url": "https://www.isy.de/de-de/produkt/i-sy-n3-8-zr-2024-kompakt",
+   "label": {
+    "de": "i:SY: Datenblatt i:SY N3.8 ZR",
+    "en": "i:SY: data sheet i:SY N3.8 ZR"
+   },
+   "retrieved": "2026-12-13"
   }
  }
 }

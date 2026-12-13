@@ -1,0 +1,26 @@
+import { defineDe } from '../../lib/guide-types';
+import { paar } from './_h';
+const A = 'tern-gsd', B = 'tern-quick-haul-long';
+export default defineDe({
+  id: 'tern-gsd-gegen-tern-quick-haul-long', kind: 'duell', modelle: [A, B], sources: ['bosch_drive_units'], related: ['tern-gsd', 'lastenrad', 'tern-gsd-gegen-urban-arrow-family', 'dienstrad-rechner'],
+  de: {
+    nav: 'Tern GSD gegen Quick Haul Long', card: 'Zwei Longtails von Tern: was der Aufpreis für das GSD bringt.',
+    title: 'Tern GSD oder Quick Haul Long: lohnt sich der Aufpreis?',
+    description: 'Tern GSD oder Quick Haul Long: beide Longtails nach Datenblatt, mit Preisunterschied, Motor, Akku, Gewicht, Zuladung, Federgabel und Kosten als Dienstrad.',
+    h1: 'Tern GSD oder Tern Quick Haul Long?', h2: 'Zwei Longtails aus einem Haus: das bekommt man für den Aufpreis',
+    intro: 'Beide Räder tragen zwei Kinder hinten und kommen von Tern. Das Quick Haul Long ist die einfachere Version, das GSD das Spitzenmodell. Die Zahlen zeigen, wofür Sie beim GSD mehr bezahlen.',
+    resume: (H) => { const { a, b, dp, dkg } = paar(H, A, B); return `Tern baut zwei Longtails, die auf den ersten Blick fast gleich aussehen. Das Quick Haul Long D9 kostet ${b.p}, das GSD beginnt bei ${a.p}; der Abstand beträgt ${dp}. Beide haben die Bosch Cargo Line mit ${b.nm}, kleine Laufräder und einen langen Gepäckträger für zwei Kinder. Der Unterschied steckt in den Reserven: Das GSD darf insgesamt ${a.zgg} wiegen, das Quick Haul Long ${b.zgg}. Das GSD hat eine Federgabel und nimmt Akkus bis ${a.wh} auf, das Quick Haul Long fährt mit ${b.wh} und starrer Gabel. Dafür ist das Quick Haul Long mit ${b.kg} um ${dkg} leichter. Wer zwei Kinder durch die Stadt bringt und das Rad ab und zu über eine Stufe hebt, kommt mit dem Quick Haul Long gut hin. Wer täglich schwer lädt, lange Wege fährt oder schlechte Straßen hat, bekommt beim GSD mehr für sein Geld.`; },
+    faqs: (H) => { const { a, b } = paar(H, A, B); return [
+      { q: 'Trägt das Quick Haul Long genauso viele Kinder wie das GSD?', a: `Laut Tern sind beide für zwei Kinder auf dem Gepäckträger gedacht, das Quick Haul Long trägt dort bis zu neunzig Kilogramm. Entscheidend ist die Summe: Nach Abzug des Rads bleiben beim Quick Haul Long ${b.frei} und beim GSD ${a.frei} für alles zusammen. Mit zwei großen Schulkindern und schweren Taschen ist die größere Reserve des GSD beruhigend.` },
+      { q: 'Merkt man die fehlende Federgabel am Quick Haul Long?', a: 'Auf glattem Asphalt kaum, auf Kopfsteinpflaster und an Bordsteinkanten schon. Die breiten Reifen fangen einen Teil der Stöße ab, wenn der Druck stimmt. Wer täglich über alte Pflasterstraßen fährt oder empfindliche Handgelenke hat, sollte beide Räder auf genau so einer Strecke ausprobieren. Für Radwege in gutem Zustand ist die starre Gabel leichter und wartungsfrei.' },
+      { q: 'Kann ich Zubehör vom GSD am Quick Haul Long verwenden?', a: 'Tern bietet für beide Reihen ein gemeinsames Zubehörsystem mit Kindersitzen, Haltebügeln, Taschen und Regenverdecken an, doch nicht jedes Teil passt an jeden Rahmen. Die Passagier-Übersicht des Herstellers nennt die Kombinationen. Wenn Sie Zubehör gebraucht kaufen oder von einem Rad aufs andere übernehmen wollen, lassen Sie sich die Freigabe vom Händler bestätigen.' },
+      { q: 'Für welche Körpergrößen sind die beiden Tern-Longtails gemacht?', a: `Beide kommen in einer Einheitsgröße. Für das Quick Haul Long nennt Tern Menschen von ${H.num(b.m.groessen[0].von)} bis ${H.num(b.m.groessen[0].bis)} Zentimetern. Sattel und Lenker lassen sich schnell verstellen, sodass sich zwei unterschiedlich große Eltern ein Rad teilen können. Wer an der oberen oder unteren Grenze liegt, sollte die Sitzposition auf einer längeren Probefahrt prüfen, am besten mit beladenem Rad.` },
+    ]; },
+    body: (H) => { const { a, b, dp } = paar(H, A, B); return `<h2>Wofür der Aufpreis von ${dp} steht</h2>
+<p>Im Prospekt liest sich der Abstand wie eine Liste von Komfortteilen. Im Alltag sind es drei Dinge: mehr erlaubtes Gewicht, eine Federgabel und die Wahl zwischen mehreren Schaltungen und Akkus. Das Quick Haul Long gibt es mit Kettenschaltung und neun Gängen, das GSD auch mit stufenloser oder elektronischer Nabe. Wer mit Kindern ständig an Ampeln anhält, schätzt eine Nabe, die sich im Stand schalten lässt.</p>
+<h2>Reichweite im Vergleich</h2>
+<p>Für das Quick Haul Long nennt Tern je nach Unterstützung fünfzig bis gut hundert Kilometer mit ${b.wh}. Mit zwei Kindern und Gegenwind landen Sie eher am unteren Ende. Beim GSD hängt die Strecke davon ab, welchen Akku Sie bestellen; mit ${a.wh} laden Sie seltener. Einen zweiten Akku können Sie beim GSD ebenfalls anbauen. Für kurze Wege zur Kita reicht der kleinere Akku völlig, und er spart Gewicht und Geld.</p>
+<h2>Wann das einfachere Rad die klügere Wahl ist</h2>
+<p>Kinder wachsen aus dem Kindersitz heraus. Wer das Longtail voraussichtlich vier oder fünf Jahre braucht und danach wieder auf ein normales Rad umsteigt, bindet mit dem Quick Haul Long weniger Geld. Wer dagegen ein Auto ersetzen will und das Rad auch nach der Kindersitzzeit für Einkauf und Transport nutzt, wird die Reserven des GSD jeden Tag spüren. Überlegen Sie ehrlich, wie oft Sie wirklich schwer laden.</p>`; },
+  },
+});

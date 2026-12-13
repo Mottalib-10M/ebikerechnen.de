@@ -150,3 +150,51 @@ main h2 { text-decoration: none; }
 .prose h2 { border-top: none; padding-top: 0; margin-top: 1.8em; padding-bottom: .3em; border-bottom: 3px solid var(--color-accent-600); }
 .prose a { color: var(--color-accent-700); text-decoration: underline; text-decoration-color: var(--color-gold-500); text-underline-offset: 2px; }
 [data-resultat] [data-gros], .chiffre-cle { color: var(--color-accent-700); }
+
+/* ─── Catalogue (refonte du 2026-12-13) : style « étiquette de magasin ». Cartes à angles droits sur filet noir, photo 4:3,
+   étiquette de prix or posée sur la photo, deux valeurs séparées d'un filet. Grille 4 colonnes, 2 sous 900 px, jamais
+   de rangée qui défile. ─── */
+@layer components {
+  .rad-gitter { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px 18px; }
+  .rad { position: relative; display: flex; flex-direction: column; background: #fff; color: var(--color-schwarz); text-decoration: none; border-bottom: 3px solid var(--color-schwarz); }
+  .rad[hidden] { display: none; }
+  .rad:is(a):hover { border-bottom-color: var(--color-accent-500); } .rad:is(a):hover .rad-name { text-decoration: underline; text-decoration-color: var(--color-gold-500); text-underline-offset: 3px; }
+  .rad-bild { position: relative; } .rad-bild img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; background: var(--color-navy-100); }
+  .rad-preis { position: absolute; left: 0; bottom: 0; background: var(--color-gold-400); color: var(--color-schwarz); font-weight: 800; font-size: 17px; line-height: 1; padding: 8px 12px 7px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .rad-preis small { font-weight: 600; font-size: 12px; margin-right: 4px; }
+  .rad-name { font-family: var(--font-serif); font-weight: 700; font-size: 19px; line-height: 1.2; margin: 10px 0 8px; }
+  .rad-werte { display: flex; gap: 12px; margin: auto 0 12px; font-size: 15px; font-variant-numeric: tabular-nums; color: var(--color-navy-800); }
+  .rad-werte span { white-space: nowrap; } .rad-werte span + span { border-left: 1px solid var(--color-navy-300); padding-left: 12px; }
+  .rad-daten { border-top: 1px solid var(--color-navy-200); padding: 8px 0 10px; font-size: 14px; } .rad-daten summary { cursor: pointer; font-weight: 700; color: var(--color-accent-700); }
+  .rad-daten dl { margin: 8px 0; } .rad-daten dl > div { border-top: 1px solid var(--color-navy-100); padding: 5px 0; } .rad-daten dt { color: var(--color-navy-600); } .rad-daten dd { margin: 0; font-weight: 600; } .rad-daten p { margin: 8px 0 0; } .rad-daten a { color: var(--color-accent-700); text-decoration: underline; }
+  .rad { scroll-margin-top: 6rem; }
+  .kopfzeile { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 20px; border-top: 3px solid var(--color-schwarz); padding-top: 10px; margin-bottom: 16px; }
+  .kopfzeile h2 { font-size: 1.5rem; } .kopfzeile a { font-weight: 700; color: var(--color-accent-700); text-decoration: underline; text-decoration-color: var(--color-gold-500); }
+  .bedarf { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 3px; background: var(--color-schwarz); border: 3px solid var(--color-schwarz); }
+  .bedarf a { position: relative; display: block; color: #fff; text-decoration: none; background: var(--color-schwarz); }
+  .bedarf img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
+  .bedarf strong { display: block; padding: 8px 10px 0; font-size: 16px; line-height: 1.25; } .bedarf small { display: block; padding: 2px 10px 10px; font-size: 13px; color: var(--color-navy-200); } .bedarf a:hover strong { color: var(--color-gold-400); }
+  .paare { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px 18px; }
+  .paar { display: block; color: var(--color-schwarz); text-decoration: none; border-bottom: 3px solid var(--color-schwarz); padding-bottom: 10px; }
+  .paar:hover { border-bottom-color: var(--color-accent-500); }
+  .paar-bilder { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 3px; } .paar-bilder img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; background: var(--color-navy-100); }
+  .paar-bilder::after { content: "gegen"; position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); background: var(--color-schwarz); color: var(--color-gold-400); font-size: 12px; font-weight: 700; padding: 3px 9px; } :lang(en) .paar-bilder::after { content: "vs"; }
+  .paar strong { display: block; margin-top: 10px; font-family: var(--font-serif); font-size: 18px; line-height: 1.25; } .paar small { display: block; margin-top: 4px; font-size: 14px; color: var(--color-navy-700); }
+  .ring { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; } .ring figure { margin: 0; } .ring img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; background: var(--color-navy-100); }
+  .ring .rad-name { display: block; color: var(--color-schwarz); } .ring figcaption { font-size: 12px; color: var(--color-navy-600); }
+  .vorn { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); border: 1px solid var(--color-schwarz); } .vorn > div { padding: 10px 12px; border-right: 1px solid var(--color-navy-200); } .vorn small { display: block; font-size: 13px; font-weight: 600; color: var(--color-navy-700); } .vorn strong { display: block; font-size: 16px; line-height: 1.25; } .vorn span { font-size: 14px; color: var(--color-accent-700); font-weight: 600; }
+  .wahl { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: end; } .wahl label { display: block; font-size: 14px; font-weight: 600; color: var(--color-navy-800); }
+  .wahl :is(select, input), .such select { appearance: none; display: block; width: 100%; margin-top: 4px; border: 1px solid var(--color-navy-500); border-radius: 0; background-color: #fff; padding: 9px 12px; font-size: 16px; color: var(--color-schwarz); }
+  .wahl select, .such select { padding-right: 2.4rem; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23141414' stroke-width='2'%3E%3Cpath d='M5 7.5l5 5 5-5'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right .7rem center; background-size: 1.1rem; }
+  .such { display: flex; align-items: stretch; } .such select { flex: 1; min-width: 0; margin: 0; padding-top: 13px; padding-bottom: 13px; }
+  .knopf { display: inline-block; border: 0; background: var(--color-schwarz); color: #fff; font-weight: 700; font-size: 16px; padding: 12px 20px; text-decoration: none; cursor: pointer; } .knopf:hover { background: var(--color-accent-700); } .knopf[hidden] { display: none; }
+  .knopf-gold { background: var(--color-gold-400); color: var(--color-schwarz); } .knopf-gold:hover { background: var(--color-gold-500); }
+  .marken { display: flex; flex-wrap: wrap; gap: 8px; } .marken a { border: 1px solid var(--color-navy-400); background: #fff; color: var(--color-schwarz); font-weight: 600; font-size: 15px; padding: 7px 13px; text-decoration: none; } .marken a:hover { background: var(--color-gold-400); border-color: var(--color-gold-400); }
+  .gross { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 24px; align-items: start; } .gross img { display: block; width: 100%; height: auto; }
+  @media (max-width: 900px) { .rad-gitter, .bedarf, .paare { grid-template-columns: repeat(2, minmax(0, 1fr)); } .gross { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 560px) {
+    .rad-gitter, .paare { gap: 16px 10px; } .rad-name { font-size: 16px; margin: 8px 0 4px; } .rad-werte { flex-direction: column; gap: 0; font-size: 14px; margin-bottom: 8px; } .rad-werte span + span { border: 0; padding: 0; }
+    .rad-preis { font-size: 15px; padding: 6px 8px 5px; } .paar strong { font-size: 16px; } .bedarf strong { font-size: 15px; } .wahl > label { width: 100% !important; }
+    .rad:has(details[open]) { grid-column: 1 / -1; }
+  }
+}

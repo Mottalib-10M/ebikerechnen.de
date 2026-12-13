@@ -3,6 +3,7 @@
  * les sources, l'outil et les liens ; routes, menus, pied de page, sitemap et hreflang le lisent seuls.
  */
 import type { SourceKey, Params } from './engine/params';
+import type { Kategorie } from './engine/modelle';
 
 export type Lang = 'de' | 'en';
 export type Group = 'dienstrad' | 'kaufen' | 'typen' | 'lastenrad' | 'regeln' | 'marken' | 'modelle';
@@ -46,8 +47,12 @@ export interface PageDef {
   id: string;
   group: Group;
   order: number;
-  /** Mini-simulateur de la page (`lib/minis/<mini>.ts`) : c'est l'outil de la page. */
-  mini: string;
+  /** Mini-simulateur de la page (`lib/minis/<mini>.ts`) : seulement s'il répond à une question propre à la page. */
+  mini?: string;
+  /** Liste de vélos en cartes photo, en tête de page : par type (et types voisins), par marque, par prix maximal. */
+  liste?: { kat?: Kategorie; auch?: Kategorie[]; marke?: string; max?: number; tief?: boolean; sortiere?: 'preis' | 'akku' | 'gewicht' };
+  /** Page « votre propre duel » : deux vélos au choix, état dans l'adresse. */
+  duell?: boolean;
   /** Valeurs données par la page et champs qu'elle fixe (page d'un modèle). */
   outil?: Record<string, number>;
   locked?: string[];
@@ -58,4 +63,7 @@ export interface PageDef {
   de: PageText;
   en: PageText;
 }
+/** Page en allemand seulement (plafond de 100 pages) : duel « A gegen B » ou fiche d'un modèle. */
+export interface DePageDef { id: string; kind: 'duell' | 'modell'; modelle: string[]; related: string[]; sources: SourceKey[]; de: Omit<PageText, 'slug'> }
+export const defineDe = (g: DePageDef): DePageDef => g;
 export const defineGuide = (g: PageDef): PageDef => g;

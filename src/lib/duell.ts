@@ -1,0 +1,76 @@
+/** Duell zweier Modelle : Tabelle, Vorsprung je Kriterium und « für wen », nur aus den Datenblättern. Dieselbe Funktion
+ *  für die geschriebenen Duelle (Build) und « Ihr eigenes Duell » (Browser). Fehlt ein Wert bei einem Modell, wird das
+ *  Kriterium nicht entschieden. */
+import { MODELLE, akkuMax, type Modell } from './engine/modelle';
+import { formatMoney, formatNumber, formatDecimal } from './format';
+
+export type L = 'de' | 'en';
+const T = (l: L, de: string, en: string) => (l === 'de' ? de : en);
+const eur = (n: number, l: L) => formatMoney(n, 0, l);
+const num = (n: number, l: L, d = 0) => (d ? formatDecimal(n, d, l) : formatNumber(n, 0, l));
+export const fehlt = (l: L) => T(l, 'nicht angegeben', 'not stated');
+const k = (n: number, l: L, u: string, d = 0) => (n > 0 ? `${num(n, l, d)} ${u}` : fehlt(l));
+export const preisText = (m: Modell, l: L) => (m.preis_bis > m.preis_ab ? `${eur(m.preis_ab, l)} – ${eur(m.preis_bis, l)}` : eur(m.preis_ab, l));
+/** Was nach Abzug des Rads vom zulässigen Gesamtgewicht für Fahrer und Gepäck bleibt. */
+export const frei = (m: Modell) => (m.zgg > 0 && m.gewicht > 0 ? m.zgg - m.gewicht : 0);
+
+/** Datenblatt eines Modells : [Angabe, Wert]. */
+export function datenblatt(m: Modell, l: L): Array<[string, string]> {
+  return [
+    [T(l, 'Preisempfehlung', 'List price'), preisText(m, l)],
+    ['Motor', m.nm > 0 ? `${m.motor}, ${T(l, 'bis', 'up to')} ${num(m.nm, l)} Nm` : m.motor],
+    [T(l, 'Akku', 'Battery'), m.wh.length ? m.wh.map((w) => `${num(w, l)} Wh`).join(' / ') : fehlt(l)],
+    [T(l, 'Reichweite laut Hersteller bis', 'Maker’s range up to'), k(m.reichweite ?? 0, l, 'km')],
+    [T(l, 'Gewicht', 'Weight'), k(m.gewicht, l, 'kg', 1)],
+    [T(l, 'Zulässiges Gesamtgewicht', 'Permissible total weight'), k(m.zgg, l, 'kg')],
+    [T(l, 'Bleibt für Fahrer und Gepäck', 'Left for rider and luggage'), k(frei(m), l, 'kg')],
+    [T(l, 'Unterstützung bis', 'Assists up to'), `${num(m.kmh, l)} km/h`],
+    [T(l, 'Schaltung', 'Gears'), m.antrieb[l] || fehlt(l)],
+    [T(l, 'Rahmengrößen', 'Frame sizes'), m.groessen.length ? m.groessen.map((g) => `${g.name}: ${num(g.von, l)}–${num(g.bis, l)} cm`).join(' · ') : fehlt(l)],
+  ];
+}
+export function zeilen(ms: Modell[], l: L): Array<[string, ...string[]]> {
+  const d = ms.map((m) => datenblatt(m, l));
+  return d[0].map(([a], i) => [a, ...d.map((x) => x[i][1])]);
+}
+
+type Krit = { id: string; wert: (m: Modell) => number; klein: boolean; d?: number; u: string; titel: [string, string]; profil: [string, string] };
+const KRIT: Krit[] = [
+  { id: 'preis', wert: (m) => m.preis_ab, klein: true, u: '€', titel: ['Günstiger', 'Cheaper'], profil: ['der Preis zählt', 'price matters most'] },
+  { id: 'akku', wert: akkuMax, klein: false, u: 'Wh', titel: ['Größerer Akku', 'Bigger battery'], profil: ['lange Strecken ohne Steckdose anstehen', 'you ride long distances between sockets'] },
+  { id: 'gewicht', wert: (m) => m.gewicht, klein: true, d: 1, u: 'kg', titel: ['Leichter', 'Lighter'], profil: ['Sie das Rad oft tragen oder heben', 'you often carry or lift the bike'] },
+  { id: 'nm', wert: (m) => m.nm, klein: false, u: 'Nm', titel: ['Stärkerer Motor', 'Stronger motor'], profil: ['Steigungen oder Last zum Alltag gehören', 'hills or loads are part of your day'] },
+  { id: 'frei', wert: frei, klein: false, u: 'kg', titel: ['Mehr Zuladung', 'More payload'], profil: ['viel Gewicht mitfährt', 'you carry a lot of weight'] },
+];
+/** Vorsprung je Kriterium : das Modell vorn und der Abstand ; Gleichstand und fehlende Werte entfallen. */
+export function vorsprung(ms: Modell[], l: L): Array<{ id: string; titel: string; m: Modell; detail: string }> {
+  const out: Array<{ id: string; titel: string; m: Modell; detail: string }> = [];
+  for (const c of KRIT) {
+    const w = ms.map(c.wert); if (w.some((x) => !(x > 0))) continue;
+    const best = c.klein ? Math.min(...w) : Math.max(...w); if (w.filter((x) => x === best).length > 1) continue;
+    const zweit = [...w].sort((a, b) => (c.klein ? a - b : b - a))[1];
+    const f = (x: number) => (c.id === 'preis' ? eur(x, l) : `${num(x, l, c.d)} ${c.u}`);
+    out.push({ id: c.id, titel: c.titel[l === 'de' ? 0 : 1], m: ms[w.indexOf(best)], detail: c.id === 'preis' ? T(l, `${f(zweit - best)} weniger`, `${f(zweit - best)} less`) : T(l, `${f(best)} statt ${f(zweit)}`, `${f(best)} rather than ${f(zweit)}`) });
+  }
+  return out;
+}
+export function fuerWen(ms: Modell[], l: L): Array<[Modell, string]> {
+  const v = vorsprung(ms, l);
+  return ms.map((m) => {
+    const p = v.filter((x) => x.m.id === m.id).map((x) => KRIT.find((c) => c.id === x.id)!.profil[l === 'de' ? 0 : 1]);
+    const liste = p.length > 1 ? `${p.slice(0, -1).join(', ')} ${T(l, 'und', 'and')} ${p[p.length - 1]}` : p[0];
+    return [m, p.length ? T(l, `wenn ${liste}.`, `if ${liste}.`) : T(l, 'liegt bei keiner dieser Zahlen vorn; dann entscheiden Probefahrt, Passform und Händler.', 'leads on none of these figures; then the test ride, fit and dealer decide.')];
+  });
+}
+/** Stärken und Schwächen : Platz unter den Modellen derselben Hauptkategorie mit Angabe ; oberstes bzw. unterstes Drittel. */
+export function plaetze(m: Modell, l: L): Array<{ gut: boolean; text: string }> {
+  const g = MODELLE.filter((x) => x.kategorie[0] === m.kategorie[0]);
+  return KRIT.flatMap((c) => {
+    const w = c.wert(m), alle = g.map(c.wert).filter((x) => x > 0); if (!(w > 0) || alle.length < 4) return [];
+    const platz = 1 + alle.filter((x) => (c.klein ? x < w : x > w)).length, n = alle.length, dr = Math.ceil(n / 3);
+    if (platz > dr && platz <= n - dr) return [];
+    const name = { preis: T(l, 'Preis', 'Price'), akku: T(l, 'Akku', 'Battery'), gewicht: T(l, 'Gewicht', 'Weight'), nm: T(l, 'Drehmoment', 'Torque'), frei: T(l, 'Zuladung', 'Payload') }[c.id]!;
+    const val = c.id === 'preis' ? `${T(l, 'ab', 'from')} ${eur(w, l)}` : `${num(w, l, c.d)} ${c.u}`;
+    return [{ gut: platz <= dr, text: `${name}: ${val}, ${T(l, `Platz ${platz} von ${n}`, `rank ${platz} of ${n}`)}` }];
+  });
+}

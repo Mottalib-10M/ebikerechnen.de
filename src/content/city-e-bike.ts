@@ -1,7 +1,7 @@
 import { defineGuide } from '../lib/guide-types';
 import { familien, modelle, spanneFam } from './_tabellen';
 export default defineGuide({
-  id: 'city-e-bike', group: 'typen', order: 30, mini: 'finder', outil: { kat: 2 }, locked: ['kat'],
+  id: 'city-e-bike', group: 'typen', order: 30, liste: { kat: 'city', auch: ['kompakt'] },
   sources: ['marke_gazelle', 'marke_kalkhoff', 'marke_cube', 'hersteller_specialized_turbo_tero'],
   related: ['gazelle-e-bike', 'e-bike-damen', 'e-bike-guenstig', 'pedelec'],
   de: {
@@ -10,7 +10,7 @@ export default defineGuide({
     description: 'City-E-Bike 2026: Stadt- und Komfortreihen von Gazelle, Kalkhoff, Cube und Riese & Müller mit Preis, Motor und Akku, und was ein Stadtrad wirklich braucht.',
     h1: 'City-E-Bike: das Rad für die Stadt',
     h2: 'City-E-Bikes der großen Marken: Preise und Ausstattung',
-    intro: 'Ein City-E-Bike ist für kurze Wege, häufiges Anhalten und Absteigen gebaut: tiefer Einstieg, aufrechte Sitzposition, wartungsarme Technik. Geben Sie Budget und Gewicht ein: Sie sehen passende Modelle.',
+    intro: 'Ein City-E-Bike ist für kurze Wege, häufiges Anhalten und Absteigen gebaut: tiefer Einstieg, aufrechte Sitzposition, wartungsarme Technik. Unten sehen Sie City- und Kompakträder mit Foto und Datenblatt.',
     resume: (H) => { const s = spanneFam(H, undefined, 'city'); return `Ein City-E-Bike muss in der Stadt vor allem praktisch sein: schnell auf- und absteigen, an der Ampel sicher anfahren, im Regen funktionieren und im Hausflur nicht zu schwer sein. Typisch sind ein tiefer Einstieg, eine aufrechte Sitzposition, eine Nabenschaltung, oft mit Rücktrittbremse oder Riemen, und ein kleinerer Akku, weil die Wege kurz sind. Die ${H.num(s.n)} City- und Komfortreihen, die wir bei Gazelle, Kalkhoff, Cube, Haibike und Riese & Müller gelesen haben, kosten laut Hersteller von ${H.eur(s.von)} bis ${H.eur(s.bis)}. Viele günstige Reihen setzen auf einen Nabenmotor, der leise und unauffällig unterstützt; teurere auf einen Mittelmotor, der am Berg und mit Gepäck stärker ist. Für die Stadt zählt außerdem ein gutes Schloss mehr als jedes Ausstattungsdetail, denn hier werden die meisten Räder gestohlen.`; },
     faqs: (H) => [
       { q: 'Reicht für die Stadt ein E-Bike mit kleinem Akku?', a: 'Für kurze Wege meist ja: Wer täglich wenige Kilometer fährt, lädt einen kleinen Akku einfach öfter. Ein kleiner Akku macht das Rad leichter und günstiger, was beim Tragen in den Keller zählt. Wer am Wochenende auch längere Ausflüge plant, wählt eine Stufe größer.' },
@@ -33,7 +33,7 @@ ${modelle(H, 'city')}
     description: 'City e-bikes in Germany 2026: city and comfort lines from Gazelle, Kalkhoff, Cube and Riese & Müller with price, motor and battery, and what a town bike needs.',
     h1: 'City e-bike: the bike for town',
     h2: 'City e-bikes from the big brands: prices and equipment',
-    intro: 'A city e-bike is built for short trips, frequent stops and getting on and off: low step-through, upright position, low-maintenance parts. Enter your budget and weight to see matching models.',
+    intro: 'A city e-bike is built for short trips, frequent stops and getting on and off: low step-through, upright position, low-maintenance parts. Below are city and compact bikes with photo and data sheet.',
     resume: (H) => { const s = spanneFam(H, undefined, 'city'); return `A city e-bike above all has to be practical in town: quick to get on and off, steady when pulling away at lights, reliable in the rain and not too heavy for the hallway. Typical features are a low step-through, an upright position, a hub gear, often with a coaster brake or belt, and a smaller battery, because trips are short. The ${H.num(s.n)} city and comfort lines we read at Gazelle, Kalkhoff, Cube, Haibike and Riese & Müller cost from ${H.eur(s.von)} to ${H.eur(s.bis)} according to the manufacturers. Many cheaper lines use a hub motor that assists quietly; dearer ones use a mid-drive that is stronger on hills and with luggage. In town a good lock counts for more than any equipment detail, because this is where most bikes are stolen.`; },
     faqs: (H) => [
       { q: 'Is a small battery enough for a city e-bike?', a: 'For short trips usually yes: if you ride a few kilometres a day you simply charge a small battery more often. A small battery makes the bike lighter and cheaper, which matters when carrying it into a cellar. If you also plan longer weekend trips, choose one size up.' },

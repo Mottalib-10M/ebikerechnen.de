@@ -1,0 +1,26 @@
+import { defineDe } from '../../lib/guide-types';
+import { paar } from './_h';
+const A = 'isy-n38', B = 'momentum-compakt-e-plus';
+export default defineDe({
+  id: 'isy-n38-gegen-momentum-compakt', kind: 'duell', modelle: [A, B], sources: ['bosch_drive_units'], related: ['city-e-bike', 'isy-n38', 'e-bike-damen', 'dienstrad-rechner'],
+  de: {
+    nav: 'i:SY N3.8 gegen Momentum Compakt E+', card: 'Zwei Kompakträder mit 20-Zoll-Rädern und stufenloser Nabe.',
+    title: 'i:SY N3.8 oder Momentum Compakt E+: Kompakträder im Duell',
+    description: 'i:SY N3.8 oder Momentum Compakt E+: zwei kompakte E-Bikes nach Datenblatt, mit Preis, Motor, Akku, Zuladung, Körpergröße und Kosten im Dienstrad-Leasing.',
+    h1: 'i:SY N3.8 oder Momentum Compakt E+?', h2: 'Kleine Räder, ein Rahmen für alle: zwei Kompakträder im Vergleich',
+    intro: 'Kompakträder haben kleine Laufräder, einen tiefen Einstieg und eine Größe für fast alle. Das i:SY gilt in Deutschland als Vorbild, das Compakt E+ kommt von der Giant-Tochter Momentum.',
+    resume: (H) => { const { a, b, dp } = paar(H, A, B); return `Ein Kompaktrad teilen sich oft mehrere Menschen: Sattel und Lenker lassen sich schnell verstellen, das Rad passt quer in ein Zugabteil und hinten auf das Wohnmobil. Das i:SY N3.8 ZR kostet ${a.p}, das Momentum Compakt E+ ${b.p}, der Abstand beträgt ${dp}. Beide haben eine stufenlose Enviolo-Nabe und Riemenantrieb, also wenig Pflege. Der Motor leistet bei beiden ${a.nm}: beim i:SY kommt er von Bosch, beim Momentum von Yamaha. Der Akku des i:SY ist mit ${a.wh} etwas größer als der des Momentum mit ${b.wh}. Dafür darf das Compakt E+ insgesamt ${b.zgg} wiegen, das i:SY ${a.zgg}, und es schaltet automatisch. i:SY nennt für sein Rad Menschen ab ${H.num(a.m.groessen[0].von)} Zentimetern, Momentum ab ${H.num(b.m.groessen[0].von)}. Wer Zubehör und viele Varianten will, ist beim i:SY richtig, wer schwer lädt, beim Momentum.`; },
+    faqs: (H) => { const { a, b } = paar(H, A, B); return [
+      { q: 'Fährt sich ein Rad mit kleinen Laufrädern unsicher?', a: 'Nein, aber anders. Kleine Räder reagieren schneller auf den Lenker, das fühlt sich in den ersten Minuten nervös an und ist danach in der Stadt ein Vorteil. Über Schlaglöcher rollen sie schlechter, deshalb haben gute Kompakträder breite Reifen mit wenig Druck. Auf langen Landstraßen fährt ein Trekkingrad ruhiger. Für den Alltag zwischen Haustür, Markt und Bahnhof passt das kleine Format sehr gut.' },
+      { q: 'Lässt sich ein i:SY oder Compakt E+ im Auto mitnehmen?', a: `Beide sind keine Falträder, werden aber schmal, wenn Sie den Lenker querstellen und den Sattel absenken. In einen Kombi passen sie liegend, in viele Wohnmobile stehend in die Garage. Das i:SY wiegt ${a.kg}; nehmen Sie vor dem Heben den Akku heraus. Wer das Rad täglich in den Zug trägt, sollte eher ein echtes Faltrad oder das leichtere i:SY Skyfly ansehen.` },
+      { q: 'Wie groß und wie schwer darf man für diese Kompakträder sein?', a: `Beim i:SY N3.8 nennt der Hersteller bis ${H.num(a.m.groessen[0].bis)} Zentimeter Körpergröße, beim Momentum bis ${H.num(b.m.groessen[0].bis)}. Nach Abzug des Rads bleiben beim i:SY ${a.frei} für Sie und Ihr Gepäck. Für größere und schwerere Menschen gibt es von i:SY eine XXL-Reihe mit höherem Rahmen. Das Momentum hat von Haus aus die höhere Freigabe.` },
+      { q: 'Was kann die automatische Schaltung am Compakt E+?', a: 'Sie stellen einmal ein, wie schnell Sie treten möchten, und die Nabe passt die Übersetzung selbst an. Am Berg wird es leichter, bergab schwerer, ohne dass Sie etwas tun. Beim i:SY N3.8 drehen Sie am Griff, eine Automatikversion gibt es gegen Aufpreis. Wer nie gern geschaltet hat, wird die Automatik lieben; wer sportlich fährt, schaltet lieber selbst und spart Geld.' },
+    ]; },
+    body: (H) => { const { a, b, dp } = paar(H, A, B); return `<h2>Zwei Wege zum selben Rad</h2>
+<p>i:SY baut nur Kompakträder und bietet das Grundmodell in vielen Farben und mit verschiedenen Schaltungen an, von der einfachen Nabe bis zum Getriebemotor. Momentum hat eine einzige Plattform und setzt auf ein fertiges Paket mit eingebautem Schloss und breitem Doppelständer. Beim i:SY zahlen Sie für Körbe, Taschen und Träger oft extra, bekommen aber genau, was Sie brauchen. Vergleichen Sie deshalb den Preis mit Zubehör.</p>
+<h2>Motor und Service</h2>
+<p>Für den Bosch-Motor im i:SY finden Sie fast überall eine Werkstatt. Der SyncDrive-Motor im Momentum stammt von Yamaha und wird von Händlern der Giant-Gruppe betreut, davon gibt es viele, aber nicht in jeder Kleinstadt. Wer mit dem Wohnmobil durch Europa fährt, rechnet mit Pannen weit weg vom Heimathändler und schaut vorher auf die Händlerkarte. Beide Riemen halten lange, sollten aber nicht geknickt oder geölt werden.</p>
+<h2>Für wen ${dp} Unterschied zählen</h2>
+<p>Wer das Rad selbst zahlt und vor allem kurze Wege fährt, kommt mit dem günstigsten i:SY weit, auch das E5 mit fünf Gängen ist ein gutes Rad. Wer Kinder im Sitz und Taschen zugleich transportiert, sollte die höhere Freigabe des Momentum von ${b.zgg} ernst nehmen. Beim i:SY in der Grundform sind es ${a.zgg}. Beim Dienstrad schrumpft der Abstand netto auf wenige Euro im Monat, dann entscheidet die Ausstattung.</p>`; },
+  },
+});

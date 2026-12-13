@@ -1,9 +1,10 @@
 ---
-/** Pages de contenu : un fichier de `src/content/` = une page. */
+/** Pages de contenu : un fichier de `src/content/` = une page ; duels et fiches en allemand seulement : DePage. */
 import ContentPage from '../../components/ContentPage.astro';
-import { PAGES } from '../../lib/guides';
-import type { PageDef } from '../../lib/guide-types';
-export function getStaticPaths() { return PAGES.map((page) => ({ params: { slug: page.de.slug }, props: { page } })); }
-const { page } = Astro.props as { page: PageDef };
+import DePage from '../../components/DePage.astro';
+import { PAGES, DE_PAGES } from '../../lib/guides';
+import type { PageDef, DePageDef } from '../../lib/guide-types';
+export function getStaticPaths() { return [...PAGES.map((page) => ({ params: { slug: page.de.slug }, props: { page, nurDe: null } })), ...DE_PAGES.map((p) => ({ params: { slug: p.id }, props: { page: null, nurDe: p } }))]; }
+const { page, nurDe } = Astro.props as { page: PageDef | null; nurDe: DePageDef | null };
 ---
-<ContentPage page={page} lang="de" />
+{page ? <ContentPage page={page} lang="de" /> : <DePage page={nurDe!} />}

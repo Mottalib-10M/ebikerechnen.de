@@ -1,5 +1,5 @@
 import { makeRouter, type RouteDef } from './routes-core';
-import { PAGES } from '../lib/guides';
+import { PAGES, DE_PAGES } from '../lib/guides';
 export const LOCALES = ['de', 'en'] as const;
 export type Locale = (typeof LOCALES)[number];
 export const DEFAULT_LOCALE: Locale = 'de';
@@ -7,6 +7,7 @@ const R = (id: string, de: string, en: string, noindex = false): RouteDef<Locale
 /** Pages de service. Les pages de contenu viennent de `src/content/` (lib/guides.ts). */
 const CORE: RouteDef<Locale>[] = [
   { id: 'home', paths: { de: '/de/', en: '/en/' } },
+  R('e-bike-modelle', 'e-bike-modelle', 'e-bike-models-germany'),
   R('method', 'methodik', 'method'),
   R('about', 'ueber-uns', 'about'),
   R('contact', 'kontakt', 'contact', true),
@@ -16,5 +17,5 @@ const CORE: RouteDef<Locale>[] = [
   R('terms', 'impressum', 'legal-notice', true),
   R('cookies', 'cookies', 'cookies', true),
 ];
-export const ROUTES: RouteDef<Locale>[] = [CORE[0], ...PAGES.map((p) => R(p.id, p.de.slug, p.en.slug)), ...CORE.slice(1)];
+export const ROUTES: RouteDef<Locale>[] = [CORE[0], ...PAGES.map((p) => R(p.id, p.de.slug, p.en.slug)), ...DE_PAGES.map((p) => ({ id: p.id, paths: { de: `/de/${p.id}/` } })), ...CORE.slice(1)];
 export const { NOINDEX_PATHS, route, altPaths } = makeRouter(LOCALES, ROUTES);

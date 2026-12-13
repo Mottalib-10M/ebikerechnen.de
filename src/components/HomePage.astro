@@ -1,77 +1,87 @@
 ---
-/**
- * Accueil d'une langue (page pilier, RECETTE §5) : bandeau avec le chercheur de modèle, puis les modèles en photo (fiches du
- * fabricant), trois chiffres datés, le résumé citable, les rubriques et le texte de fond replié. Texte : src/content/accueil.ts.
- */
+/** Accueil d'une langue : recherche d'un vélo et les deux outils forts (Dienstrad, duel) sur le bandeau, puis les vélos des
+ *  marques les plus cherchées, les moins chers, les besoins en photo, les duels, les marques, les guides ; texte replié en bas. */
 import PageLayout from '../layouts/PageLayout.astro';
-import MiniSim from './calc/MiniSim';
 import Clamp from './Clamp.astro';
+import RadKarte from './RadKarte.astro';
+import PaarKarte from './PaarKarte.astro';
 import { HOME } from '../content/accueil';
 import { route, type Locale } from '../i18n/routes';
-import { navCategories, label } from '../i18n/nav';
+import { label } from '../i18n/nav';
 import { helpers } from '../lib/helpers';
 import { P } from '../lib/engine/params';
-import { MODELLE } from '../lib/engine';
-import { pageById } from '../lib/guides';
+import { MODELLE, modell } from '../lib/engine/modelle';
+import { DUELLE } from '../lib/duelle';
+import { radHref } from '../lib/rad-link';
 import { AUTHOR_NAME } from '../data/site-config';
-import { faqSchema, organizationSchema, websiteSchema, webPageSchema, webApplicationSchema } from '../lib/seo';
+import { faqSchema, organizationSchema, websiteSchema, webPageSchema } from '../lib/seo';
 interface Props { lang: Locale }
 const { lang } = Astro.props;
-const x = HOME[lang];
-const H = helpers(lang);
-const de = lang === 'de';
-const path = route('home', lang);
+const x = HOME[lang], H = helpers(lang), de = lang === 'de', path = route('home', lang);
 const brut = (s: string) => s.replace(/<[^>]+>/g, '');
-const intro = brut(typeof x.intro === 'function' ? x.intro(H) : x.intro);
-const resume = brut(x.resume(H));
+const intro = brut(typeof x.intro === 'function' ? x.intro(H) : x.intro), resume = brut(x.resume(H));
 const faqs = x.faqs(H).map((f) => ({ q: brut(f.q), a: brut(f.a) }));
 const sources = HOME.sources.map((k) => ({ name: P.sources[k].label[lang], url: P.sources[k].url }));
-const jsonLd = [websiteSchema(lang), organizationSchema(lang), webPageSchema({ name: x.h1, description: x.description, path, lang }), webApplicationSchema({ name: x.h1, description: x.description, path, lang }), faqSchema(faqs, lang)];
-const cats = navCategories(lang);
-const V = P.exemple.valeurs;
-const ex = H.M.dienstrad({ brutto: V.brutto, stkl: V.stkl, kinder: V.kinder, kirche: V.kirche, kvzusatz: V.kvzusatz, sachsen: V.sachsen }, { upe: V.upe, rate: V.rate, zuschuss: V.zuschuss, uebernahme: V.uebernahme, laufzeit: V.laufzeit });
-const zahlen = [
-  { href: route('dienstrad-rechner', lang), titre: de ? `Dienstrad mit ${H.eur(V.upe)} UVP: so viel weniger netto im Monat` : `Company bike with a ${H.eur(V.upe)} list price: net cost`, chiffre: H.eur(ex.monat), detail: de ? `statt ${H.eur(V.rate)} Rate, bei ${H.eur(V.brutto)} brutto, Klasse I` : `instead of a ${H.eur(V.rate)} rate, on ${H.eur(V.brutto)} gross, class I` },
-  { href: route('e-bike-akku', lang), titre: de ? 'Strom für eine Akkuladung' : 'Electricity for one battery charge', chiffre: H.eur(H.M.ladung(V.akku_wh), 2), detail: de ? `${H.num(V.akku_wh)} Wh zum Haushaltsstrompreis ${P.energie.strompreis_stand} (Destatis)` : `${H.num(V.akku_wh)} Wh at the household price, ${P.energie.strompreis_stand_en} (Destatis)` },
-  { href: route('s-pedelec', lang), titre: de ? 'Darüber gelten Kennzeichen und Helmpflicht (S-Pedelec)' : 'Above this, a plate and helmet are required (S-pedelec)', chiffre: `${H.num(P.recht.pedelec_abschalt_kmh)} km/h`, detail: de ? 'Unterstützung darüber: S-Pedelec, Klasse AM' : 'assistance beyond this: S-Pedelec, class AM' },
+const jsonLd = [websiteSchema(lang), organizationSchema(lang), webPageSchema({ name: x.h1, description: x.description, path, lang }), faqSchema(faqs, lang)];
+const alle = [...MODELLE].sort((a, b) => a.name.localeCompare(b.name, 'de'));
+const katalog = route('e-bike-modelle', lang);
+/** Marken mit dem größten gemessenen Suchvolumen (Keyword Planner, 12.12.2026 : Cube, Riese & Müller, Kalkhoff je 10 000 bis 100 000 im Monat). */
+const GEFRAGT = ['cube-ams-hybrid-one44', 'riese-mueller-delite5', 'kalkhoff-entice-3', 'riese-mueller-charger4', 'riese-mueller-culture-mixte', 'cube-trike-family-hybrid', 'kalkhoff-image-3-advance', 'riese-mueller-delite4'].map((id) => modell(id)!);
+const billig = [...MODELLE].sort((a, b) => a.preis_ab - b.preis_ab).slice(0, 4);
+const bedarf: Array<[string, string, string, string]> = [
+  ['city-e-bike', 'ego-movement-curie', de ? 'Stadt und Alltag' : 'Town and everyday', de ? 'City- und Kompakträder' : 'City and compact bikes'],
+  ['trekking-e-bike', 'specialized-turbo-vado-3', de ? 'Pendeln und Touren' : 'Commuting and touring', de ? 'Trekkingräder' : 'Trekking bikes'],
+  ['e-mtb', 'moustache-game-160', de ? 'Gelände' : 'Off-road', 'E-MTB'],
+  ['lastenrad', 'urban-arrow-family', de ? 'Kinder und Einkauf' : 'Children and shopping', de ? 'Lastenräder' : 'Cargo bikes'],
+  ['e-bike-guenstig', 'tern-quick-haul', de ? 'Kleines Budget' : 'Small budget', de ? 'Günstige E-Bikes' : 'Budget e-bikes'],
+  ['e-bike-damen', 'kalkhoff-image-3-advance', de ? 'Tiefer Einstieg' : 'Low step-through', de ? 'Passende Rahmengröße' : 'The right frame size'],
+  ['e-bike-herren', 'specialized-turbo-tero', de ? 'Viel Gewicht' : 'Heavy loads', de ? 'Räder nach Zuladung' : 'Bikes by payload'],
+  ['s-pedelec', 'stromer-st5', de ? 'Schneller als 25 km/h' : 'Faster than 25 km/h', 'S-Pedelec'],
 ];
+const markenSeite: Record<string, string> = { Cube: 'cube-e-bike', 'Riese & Müller': 'riese-und-mueller', Kalkhoff: 'kalkhoff-e-bike' };
+const marken: Array<[string, string]> = [...[...new Set(MODELLE.map((m) => m.marke))].map((mk): [string, string] => [mk, markenSeite[mk] ? route(markenSeite[mk], lang) : `${katalog}?marke=${encodeURIComponent(mk)}`]), ['Bosch', route('bosch-e-bike', lang)], ['Gazelle', route('gazelle-e-bike', lang)], ['Haibike', route('haibike', lang)]].sort((a, b) => a[0].localeCompare(b[0], 'de')) as Array<[string, string]>;
+const ratgeber = ['e-bike-kaufen', 'e-bike-leasing', 'e-bike-gebraucht', 'e-bike-versicherung', 'lastenrad-foerderung', 'e-bike-akku', 'pedelec', 's-pedelec'];
 ---
 <PageLayout title={x.title} description={x.description} lang={lang} jsonLd={jsonLd} faqs={faqs} sources={sources} hero={{ h1: x.h1, intro }}>
-  <div slot="hero" id="finder" data-outil class="carte-outil scroll-mt-24"><MiniSim client:load kind="finder" lang={lang} idPrefix="home" /></div>
-  {x.h2 && <h2 class="border-b-[3px] border-accent-500 pb-1 text-xl font-bold text-navy-900">{x.h2}</h2>}
-  <Clamp text={resume} lang={lang} id="clamp-home" sentences={2} class="mt-4" />
-  <aside aria-label={de ? 'Drei Zahlen' : 'Three figures'} class="mt-6 grid gap-3 sm:grid-cols-3" data-chrome>
-    {zahlen.map((z) => (
-      <a href={z.href} class="block rounded-lg border-t-4 border-gold-400 bg-accent-50 p-4 no-underline">
-        <span class="block text-sm font-medium text-navy-900 underline">{z.titre}</span>
-        <span class="chiffre-cle mt-1 block text-3xl font-bold tabular-nums">{z.chiffre}</span>
-        <span class="mt-1 block text-sm text-navy-800">{z.detail}</span>
-      </a>
-    ))}
-  </aside>
-  <div class="mt-8" data-chrome>
-    <h2 id="modelle-titel" class="text-2xl font-bold text-navy-900">{de ? 'E-Bike-Modelle mit Datenblatt und Foto' : 'E-bike models with data sheet and photo'}</h2>
-    <p class="mt-1 text-sm text-navy-700">{de ? `Preise und Technik von den Websites der Hersteller, gelesen am ${H.date(P.retrieved_at)}. Fotos unter freier Lizenz.` : `Prices and specs from the manufacturers’ websites, read on ${H.date(P.retrieved_at)}. Photos under free licences.`}</p>
-    <div class="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-      {MODELLE.map((m) => (
-        <figure class="m-0 overflow-hidden rounded-lg border border-navy-200 bg-white">
-          <a href={route(m.seite, lang)} class="block no-underline">
-            <img src={m.foto.datei} width={m.foto.breite} height={m.foto.hoehe} alt={m.foto.alt[lang]} loading="lazy" class="aspect-[4/3] h-auto w-full object-cover" />
-            <figcaption class="block px-3 pb-3 pt-2"><span class="block font-semibold text-navy-900 underline decoration-gold-400">{m.name}</span><span class="block text-sm text-navy-700">{de ? 'ab' : 'from'} {H.eur(m.preis_ab)} · {H.num(m.nm)} Nm · {H.num(Math.max(...m.wh))} Wh{m.kmh > 25 ? ' · 45 km/h' : ''}</span></figcaption>
-          </a>
-        </figure>
-      ))}
+  <div slot="hero" id="finder" data-outil class="carte-outil scroll-mt-24">
+    <form data-radsuche action={route('e-bike-vergleich', lang)} method="get" class="m-0" role="search">
+      <label for="rad" class="mb-1 block font-bold text-navy-900">{de ? 'Welches E-Bike interessiert Sie?' : 'Which e-bike are you looking at?'}</label>
+      <div class="such"><select id="rad" name="a"><option value="" selected>{de ? `Eines von ${alle.length} Modellen wählen` : `Choose one of ${alle.length} models`}</option>{alle.map((m) => <option value={m.id} data-href={radHref(m, lang)}>{m.name}</option>)}</select><button type="submit" class="knopf">{de ? 'Ansehen' : 'View'}</button></div>
+    </form>
+    <div data-resultat class="mt-4 grid gap-3 sm:grid-cols-2">
+      <a href={route('dienstrad-rechner', lang)} class="knopf knopf-gold block"><span class="block text-lg">{de ? 'Dienstrad-Rechner' : 'Company bike calculator'}</span><span class="block text-sm font-medium">{de ? 'Was das Rad Sie netto im Monat kostet' : 'What the bike costs you net each month'}</span></a>
+      <a href={route('e-bike-vergleich', lang)} class="knopf block"><span class="block text-lg">{de ? 'Zwei Räder im Duell' : 'Two bikes in a duel'}</span><span class="block text-sm font-medium">{de ? 'Ihr eigener Vergleich nach Datenblatt' : 'Your own comparison by data sheet'}</span></a>
     </div>
   </div>
-  <p class="mt-4 text-sm text-navy-700">{de ? 'Werte gelesen am' : 'Figures read on'} <time datetime={P.retrieved_at}>{H.date(P.retrieved_at)}</time> · {de ? 'Herausgeber:' : 'Published by'} <a href={route('about', lang)} class="underline">{AUTHOR_NAME}</a>{de ? ', unabhängig von Händlern, Herstellern und Leasinganbietern' : ', independent of dealers, manufacturers and leasing companies'} · <a href={route('method', lang)} class="underline">{label('method', lang)}</a></p>
-  <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3" data-chrome>
-    {cats.map((c) => (
-      <div class="rounded-lg border border-navy-200 bg-white p-4">
-        <h3 class="text-base font-semibold text-navy-900">{c.label}</h3>
-        <p class="text-sm text-navy-700">{c.sub}</p>
-        <p class="mt-2 flex flex-col gap-1 text-sm">{c.links.map((k) => <a href={k.href} class="text-accent-700 underline">{k.label}</a>)}</p>
-      </div>
-    ))}
-  </div>
+  <script>
+    document.querySelectorAll<HTMLFormElement>('form[data-radsuche]').forEach((f) => f.addEventListener('submit', (e) => { const o = f.querySelector('select')!.selectedOptions[0]; e.preventDefault(); location.href = o?.dataset.href ?? document.querySelector<HTMLAnchorElement>('[data-katalog]')!.href; }));
+  </script>
+  <section aria-labelledby="gefragt" data-chrome>
+    <div class="kopfzeile"><h2 id="gefragt">{de ? 'Räder der meistgesuchten Marken' : 'Bikes from the most searched brands'}</h2><a href={katalog} data-katalog>{de ? `Alle ${alle.length} Räder` : `All ${alle.length} bikes`}</a></div>
+    <div class="rad-gitter">{GEFRAGT.map((m, i) => <RadKarte m={m} lang={lang} eager={i < 4} />)}</div>
+  </section>
+  <section class="mt-12" aria-labelledby="billig" data-chrome>
+    <div class="kopfzeile"><h2 id="billig">{de ? 'Die günstigsten' : 'The cheapest'}</h2><a href={route('e-bike-guenstig', lang)}>{label('e-bike-guenstig', lang)}</a></div>
+    <div class="rad-gitter">{billig.map((m) => <RadKarte m={m} lang={lang} />)}</div>
+  </section>
+  <section class="mt-12" aria-labelledby="bedarf" data-chrome>
+    <div class="kopfzeile"><h2 id="bedarf">{de ? 'Wofür brauchen Sie das Rad?' : 'What do you need the bike for?'}</h2></div>
+    <div class="bedarf">{bedarf.map(([id, foto, t, s]) => { const m = modell(foto)!; return <a href={route(id, lang)}><img src={m.foto.datei.replace('/modelle/', '/modelle/klein/')} width="480" height={Math.round(480 * m.foto.hoehe / m.foto.breite)} alt="" loading="lazy" decoding="async" /><strong>{t}</strong><small>{s}</small></a>; })}</div>
+  </section>
+  {de && <section class="mt-12" aria-labelledby="duelle" data-chrome>
+    <div class="kopfzeile"><h2 id="duelle">Duelle nach Datenblatt</h2><a href={route('e-bike-vergleich', lang)}>Eigenes Duell</a></div>
+    <div class="paare">{DUELLE.slice(0, 6).map((d) => <PaarKarte d={d} />)}</div>
+  </section>}
+  <section class="mt-12" aria-labelledby="marken" data-chrome>
+    <div class="kopfzeile"><h2 id="marken">{de ? 'Nach Marke' : 'By brand'}</h2></div>
+    <div class="marken">{marken.map(([mk, h]) => <a href={h}>{mk}</a>)}</div>
+  </section>
+  <section class="mt-12" aria-labelledby="ratgeber" data-chrome>
+    <div class="kopfzeile"><h2 id="ratgeber">{de ? 'Rechnen und nachlesen' : 'Work it out and read up'}</h2></div>
+    <ul class="m-0 grid list-none gap-x-8 p-0 sm:grid-cols-2">{ratgeber.map((id) => <li class="border-b border-navy-200"><a href={route(id, lang)} class="block py-2.5 font-semibold text-navy-900 hover:text-accent-700">{label(id, lang)}</a></li>)}</ul>
+  </section>
+  {x.h2 && <h2 class="mt-12 border-b-[3px] border-accent-500 pb-1 text-xl font-bold text-navy-900">{x.h2}</h2>}
+  <Clamp text={resume} lang={lang} id="clamp-home" sentences={2} class="mt-4" />
+  <p class="mt-4 text-sm text-navy-700">{de ? 'Herausgeber:' : 'Published by'} <a href={route('about', lang)} class="underline">{AUTHOR_NAME}</a>{de ? ', unabhängig von Händlern, Herstellern und Leasinganbietern' : ', independent of dealers, manufacturers and leasing companies'} · <a href={route('method', lang)} class="underline">{label('method', lang)}</a></p>
   <Fragment slot="fond"><Fragment set:html={x.body(H)} /></Fragment>
 </PageLayout>

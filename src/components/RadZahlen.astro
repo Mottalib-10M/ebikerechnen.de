@@ -1,0 +1,39 @@
+---
+/** Unter dem Kopf einer Modellseite : Dienstrad vorgerechnet, Stärken und Schwächen, Datenblatt, Duelle, ähnliche Räder. */
+import { modell, MODELLE } from '../lib/engine/modelle';
+import { datenblatt, plaetze } from '../lib/duell';
+import { duelleMit } from '../lib/duelle';
+import { rateModell } from '../content/_fiche-rate';
+import { KAT_LABEL } from '../lib/minis/_modelle';
+import { helpers } from '../lib/helpers';
+import { route, type Locale } from '../i18n/routes';
+import RadKarte from './RadKarte.astro';
+import PaarKarte from './PaarKarte.astro';
+interface Props { id: string; lang: Locale }
+const { id, lang } = Astro.props;
+const m = modell(id)!, H = helpers(lang), de = lang === 'de';
+const pedelec = m.kmh <= 25, r = rateModell(H, id), V = H.P.exemple.valeurs;
+const st = plaetze(m, lang), ds = duelleMit(id);
+const aehnlich = MODELLE.filter((x) => x.id !== id).sort((a, b) => Number(a.kategorie[0] !== m.kategorie[0]) - Number(b.kategorie[0] !== m.kategorie[0]) || Math.abs(a.preis_ab - m.preis_ab) - Math.abs(b.preis_ab - m.preis_ab)).slice(0, 4);
+---
+{pedelec && (
+  <section class="mt-8" aria-labelledby="gerechnet">
+    <div class="kopfzeile"><h2 id="gerechnet">{de ? `${m.name} als Dienstrad, vorgerechnet` : `${m.name} as a company bike, worked out`}</h2><a href={`${route('dienstrad-rechner', lang)}?upe=${m.preis_ab}`}>{de ? 'Mit Ihrem Gehalt rechnen' : 'Use your own salary'}</a></div>
+    <div class="vorn"><div><small>{de ? 'Weniger netto im Monat' : 'Less net pay a month'}</small><strong class="text-2xl">{H.eur(r.monat)}</strong></div><div><small>{de ? `Leasing samt Übernahme, ${H.num(r.laufzeit)} Monate` : `Lease with buy-out, ${H.num(r.laufzeit)} months`}</small><strong class="text-2xl">{H.eur(r.leasingGesamt)}</strong></div><div><small>{de ? 'Sofort kaufen' : 'Buying outright'}</small><strong class="text-2xl">{H.eur(r.kauf)}</strong></div></div>
+    <p class="mt-2 text-sm text-navy-700">{de ? `Beispielperson: ${H.eur(V.brutto)} brutto im Monat, Steuerklasse I, ohne Kinder; Rate von ${H.eur(r.umwandlung)} geschätzt nach dem Preis, ohne Zuschuss des Arbeitgebers.` : `Example person: ${H.eur(V.brutto)} gross a month, tax class I, no children; rate of ${H.eur(r.umwandlung)} estimated from the price, without an employer contribution.`}</p>
+  </section>
+)}
+{st.length > 0 && (
+  <section class="mt-8" aria-labelledby="plus">
+    <div class="kopfzeile"><h2 id="plus">{de ? 'Stärken und Schwächen nach Datenblatt' : 'Strengths and weaknesses by data sheet'}</h2></div>
+    <div class="grid gap-x-8 gap-y-4 sm:grid-cols-2">{[true, false].map((g) => <div><p class="font-bold text-navy-900">{g ? (de ? 'Stark' : 'Strong') : (de ? 'Schwach' : 'Weak')}</p><ul class="m-0 mt-1 list-none space-y-1 p-0 text-navy-900">{st.filter((x) => x.gut === g).map((x) => <li>{g ? '+' : '−'} {x.text}</li>)}{!st.some((x) => x.gut === g) && <li>{de ? 'Keine Zahl im ' : 'No figure in the '}{g ? (de ? 'oberen' : 'top') : (de ? 'unteren' : 'bottom')}{de ? ' Drittel.' : ' third.'}</li>}</ul></div>)}</div>
+    <p class="mt-2 text-sm text-navy-700">{de ? `Verglichen mit den Rädern vom Typ ${KAT_LABEL[m.kategorie[0]][0]} auf dieser Website, soweit der Hersteller die Zahl nennt.` : `Compared with the ${KAT_LABEL[m.kategorie[0]][1]} models on this website, where the manufacturer states the figure.`}</p>
+  </section>
+)}
+<section class="mt-8" aria-labelledby="daten">
+  <div class="kopfzeile"><h2 id="daten">{de ? `Datenblatt ${m.name}` : `${m.name} data sheet`}</h2></div>
+  <Fragment set:html={H.table([de ? 'Angabe' : 'Item', de ? 'Laut Hersteller' : 'Per the manufacturer'], [...datenblatt(m, lang), [de ? 'Außerdem' : 'Also', m.extra[lang]]])} />
+  <p class="text-sm text-navy-700">{m.gewicht ? `${de ? 'Gewicht' : 'Weight'}: ${m.gewicht_info[lang]}. ` : ''}{de ? 'Stand' : 'Version'}: {m.jahr}. {de ? 'Händlerpreise können abweichen.' : 'Dealer prices may differ.'}</p>
+</section>
+{de && ds.length > 0 && <section class="mt-10" data-chrome><div class="kopfzeile"><h2>Duelle mit dem {m.name}</h2><a href={`${route('e-bike-vergleich', lang)}?a=${m.id}`}>Eigenes Duell</a></div><div class="paare">{ds.slice(0, 3).map((d) => <PaarKarte d={d} />)}</div></section>}
+<section class="mt-10" data-chrome><div class="kopfzeile"><h2>{de ? 'Ähnliche Räder' : 'Similar bikes'}</h2><a href={route('e-bike-modelle', lang)}>{de ? 'Alle Räder' : 'All bikes'}</a></div><div class="rad-gitter">{aehnlich.map((x) => <RadKarte m={x} lang={lang} />)}</div></section>

@@ -1,0 +1,26 @@
+import { defineDe } from '../../lib/guide-types';
+import { paar } from './_h';
+const A = 'tern-gsd', B = 'urban-arrow-family';
+export default defineDe({
+  id: 'tern-gsd-gegen-urban-arrow-family', kind: 'duell', modelle: [A, B], sources: ['bosch_drive_units'], related: ['lastenrad', 'lastenrad-foerderung', 'tern-gsd', 'urban-arrow-family', 'dienstrad-rechner'],
+  de: {
+    nav: 'Tern GSD gegen Urban Arrow Family', card: 'Longtail gegen Boxrad: Preis, Zuladung, Gewicht und Platz für Kinder.',
+    title: 'Tern GSD oder Urban Arrow Family: Lastenräder im Duell',
+    description: 'Tern GSD oder Urban Arrow Family: Longtail gegen Boxrad nach Datenblatt, mit Preis, Akku, Gewicht, Zuladung, Stellplatz, Kindersitz und Dienstrad-Kosten.',
+    h1: 'Tern GSD oder Urban Arrow Family?', h2: 'Longtail oder Kiste: worin sich GSD und Family wirklich unterscheiden',
+    intro: 'Das Tern GSD trägt Kinder hinten auf dem verlängerten Gepäckträger, das Urban Arrow Family vorn in einer gepolsterten Kiste. Wer bei Preis, Gewicht und Zuladung vorn liegt, sehen Sie direkt unter den Fotos.',
+    resume: (H) => { const { a, b, dp, dkg } = paar(H, A, B); return `Das Tern GSD und das Urban Arrow Family lösen dieselbe Aufgabe auf zwei Wegen. Das GSD ist ein Longtail: kurze Laufräder, langer Gepäckträger, kaum länger als ein gewöhnliches Fahrrad. Das Family ist ein Boxrad, bei dem die Kinder vor dem Lenker sitzen. Beim Einstiegspreis trennen beide ${dp}: ${a.p} beim Tern, ${b.p} beim Urban Arrow. Das Tern wiegt ${a.kg}, das Family ${b.kg}, also ${dkg} mehr, dafür darf das Family insgesamt ${b.zgg} schwer sein, das GSD ${a.zgg}. Beim Motor liegt das GSD mit ${a.nm} vor den ${b.nm} des Family, und es nimmt Akkus bis ${a.wh} auf, während das Family in der Grundversion ${b.wh} mitbringt. Für kleine Kinder, die Sie im Blick haben wollen, spricht die Kiste; für ältere Kinder, enge Kellertüren und den Aufzug spricht das Longtail. Beide sollten Sie beladen Probe fahren.`; },
+    faqs: (H) => { const { a, b } = paar(H, A, B); return [
+      { q: 'Passt das Tern GSD eher in den Keller als das Urban Arrow?', a: `Ja, in den meisten Häusern. Das GSD ist etwa so lang wie ein normales Fahrrad und lässt sich laut Tern zum Parken hochkant stellen. Das Family braucht wegen der Kiste vor dem Lenker deutlich mehr Länge und wiegt ${b.kg}. Messen Sie Tür, Kurve und Stellplatz, bevor Sie sich entscheiden, denn ein Lastenrad draußen zu lassen kostet Nerven und Versicherung.` },
+      { q: 'In welchem der beiden Räder sitzen kleine Kinder besser?', a: 'In der Kiste des Urban Arrow Family. Dort sitzen sie angeschnallt auf einer Bank vor Ihnen, Sie sehen sie und können mit ihnen reden, und das Regenverdeck schützt alle zugleich. Beim GSD sitzen sie hinter Ihnen in Kindersitzen oder auf Polstern mit Haltebügel. Das klappt gut, sobald Kinder stabil sitzen und mitmachen.' },
+      { q: 'Reicht der kleinere Akku des Urban Arrow Family?', a: `Für den Alltag in der Stadt meist ja: Kita, Schule und Einkauf bleiben oft unter zwanzig Kilometern am Tag. Mit ${b.wh} laden Sie dann alle paar Tage. Wer am Hang wohnt, viel Last fährt oder am Wochenende Touren plant, ist mit den größeren Akkus des GSD entspannter. Kälte und Anfahren mit Last kosten zusätzlich Energie.` },
+      { q: 'Wie viel Gewicht bleibt bei GSD und Family für die Familie?', a: `Ziehen Sie das Rad vom zulässigen Gesamtgewicht ab: Beim GSD bleiben ${a.frei}, beim Family ${b.frei} für Fahrerin, Kinder, Sitze und Einkauf. Das klingt nach viel, doch zwei Schulkinder mit Ranzen und ein Wocheneinkauf verbrauchen schnell einen großen Teil davon. Rechnen Sie Zubehör wie Kindersitze und Verdeck mit ein, denn es zählt ebenfalls zur Ladung.` },
+    ]; },
+    body: (H) => { const { a, b } = paar(H, A, B); return `<h2>Fahrgefühl: kurz und wendig oder lang und ruhig</h2>
+<p>Das GSD fährt sich fast wie ein normales E-Bike, nur schwerer. Sie lenken direkt über dem Vorderrad und schlängeln sich durch Poller und enge Höfe. Beim Family liegt das Vorderrad weit vor Ihnen und wird über ein Gestänge gelenkt. Die ersten Meter fühlen sich ungewohnt an, danach rollt das Rad sehr ruhig, weil die Last tief liegt. Planen Sie für die Probefahrt mindestens eine halbe Stunde ein und laden Sie etwas ein.</p>
+<h2>Was die Preise nicht zeigen</h2>
+<p>Beide Preise gelten für das Rad ohne die Teile, mit denen es erst zum Kindertaxi wird. Beim GSD kommen Sitze oder Polster, Haltebügel und Fußrasten dazu, beim Family je nach Alter der Kinder Maxi-Cosi-Halter oder zweite Bank und fast immer ein Verdeck. Lassen Sie sich ein Komplettangebot schreiben und vergleichen Sie erst dann. Beim Dienstrad lässt sich fest montiertes Zubehör oft in den Vertrag nehmen; fragen Sie den Anbieter, bevor Sie es privat bezahlen.</p>
+<h2>Welche Version des GSD vergleichen?</h2>
+<p>Das GSD gibt es von ${a.p} bis ${a.pb}. Die teuren Versionen haben eine elektronische Nabe oder ABS. Wer das Family mit seiner stufenlosen Enviolo-Nabe als Maßstab nimmt, sollte auch beim Tern eine Version mit Enviolo ansehen, sonst vergleicht er Kettenschaltung mit Nabe. Beide Naben lassen sich im Stand schalten, was mit Kindern an der Ampel mehr wert ist als jedes Newtonmeter.</p>`; },
+  },
+});

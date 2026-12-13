@@ -1,0 +1,31 @@
+---
+/** « Alle E-Bikes » : der ganze Katalog mit Suche, Filtern und Sortierung ; Räder ohne eigene Seite klappen hier ihre Daten auf. */
+import PageLayout from '../layouts/PageLayout.astro';
+import RadGitter from './RadGitter.astro';
+import Clamp from './Clamp.astro';
+import { KATALOG } from '../content/_katalog';
+import { MODELLE } from '../lib/engine/modelle';
+import { helpers } from '../lib/helpers';
+import { route, type Locale } from '../i18n/routes';
+import { t } from '../i18n/ui';
+import { label } from '../i18n/nav';
+import { pageById } from '../lib/guides';
+import { AUTHOR_NAME } from '../data/site-config';
+import { articleSchema, faqSchema, breadcrumbSchema, webPageSchema } from '../lib/seo';
+interface Props { lang: Locale }
+const { lang } = Astro.props;
+const x = KATALOG[lang], H = helpers(lang), path = route('e-bike-modelle', lang), de = lang === 'de';
+const faqs = x.faqs(H), intro = typeof x.intro === 'function' ? x.intro(H) : x.intro;
+const jsonLd = [articleSchema({ title: x.h1, description: x.description, path, lang }), webPageSchema({ name: x.h1, description: x.description, path, lang }), breadcrumbSchema([{ name: t(lang).breadcrumbHome, path: route('home', lang) }, { name: x.nav, path }]), faqSchema(faqs, lang)];
+const sources = [...new Map(MODELLE.map((m) => [m.marke, { name: `${m.marke} (${de ? 'Website des Herstellers' : 'manufacturer’s website'})`, url: m.quelle }])).values()].sort((a, b) => a.name.localeCompare(b.name, 'de'));
+const related = ['dienstrad-rechner', 'e-bike-vergleich', 'e-bike-kaufen'].map((id) => ({ href: route(id, lang), name: label(id, lang), description: pageById(id)![lang].card }));
+---
+<PageLayout title={x.title} description={x.description} lang={lang} jsonLd={jsonLd} faqs={faqs} related={related} sources={sources} breadcrumbs={[{ label: x.nav }]} hero={{ h1: x.h1, intro }}>
+  <div slot="hero" id="outil" data-outil class="carte-outil scroll-mt-24"><RadGitter ms={MODELLE} lang={lang} voll eager /></div>
+  <article>
+    <p class="text-sm text-navy-700">{de ? 'Preise der deutschen Hersteller-Websites, gelesen am 12. und 13. Dezember 2026. Herausgeber:' : 'Prices from the manufacturers’ German websites, read on 12 and 13 December 2026. Published by'} <a href={route('about', lang)} class="underline">{AUTHOR_NAME}</a></p>
+    {x.h2 && <h2 class="mt-6 border-b-[3px] border-accent-500 pb-1 text-xl font-bold text-navy-900">{x.h2}</h2>}
+    <Clamp text={x.resume(H)} lang={lang} id="clamp-katalog" sentences={2} class="mb-3 mt-5" />
+  </article>
+  <Fragment slot="fond"><Fragment set:html={x.body(H)} /></Fragment>
+</PageLayout>
