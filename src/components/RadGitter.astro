@@ -32,6 +32,7 @@ const filter = voll || preise.length > 0 || akkus.length > 0, filterId = `filter
 <slot />
 <p class="mb-3 mt-4 text-sm font-semibold text-navy-900" data-chrome><span data-anzahl>{liste.length}</span> {de ? 'Räder' : 'bikes'}</p>
 <div data-resultat={zweit ? undefined : ''} data-liste aria-live="polite" class="rad-gitter" data-chrome data-schritt={zweit ? 12 : 24}>{liste.map((m, i) => <RadKarte m={m} lang={lang} voll={voll} eager={eager && i < 4} />)}</div>
+{voll && <dialog data-fenster class="rad-fenster" aria-labelledby="fenster-name" data-chrome><button type="button" class="fenster-zu" data-zu aria-label={de ? 'Schließen' : 'Close'}>×</button><div data-inhalt></div></dialog>}
 <p data-leer hidden class="mt-3 font-medium text-navy-900">{de ? 'Kein Rad erfüllt alle Filter. Lockern Sie Preis oder Akku.' : 'No bike meets every filter. Relax the price or battery filter.'}</p>
 <p class="mt-5 text-center"><button type="button" class="knopf" data-mehr hidden>{de ? 'Weitere Räder zeigen' : 'Show more bikes'}</button></p>
 <script>
@@ -61,11 +62,27 @@ const filter = voll || preise.length > 0 || akkus.length > 0, filterId = `filter
     f.addEventListener('change', neu); f.querySelector('[data-f="suche"]')?.addEventListener('input', neu);
     f.querySelector('[data-filterknopf]')?.addEventListener('click', (e) => { const b = e.currentTarget as HTMLElement; b.setAttribute('aria-expanded', String(b.getAttribute('aria-expanded') !== 'true')); });
     mehr.addEventListener('click', () => { grenze += schritt * 2; los(); });
-    /** Link auf ein Rad ohne eigene Seite (#id) : Karte zeigen und Daten aufklappen. */
+    /** Rad ohne eigene Seite : ein Klick irgendwo auf die Karte öffnet alle Daten in einem Fenster. */
+    const fenster = w.querySelector<HTMLDialogElement>('[data-fenster]');
+    const oeffne = (k: HTMLElement) => {
+      const daten = k.querySelector('details'); if (!fenster || !daten) return;
+      const bild = k.querySelector('.rad-bild')!.cloneNode(true) as HTMLElement, foto = bild.querySelector('img')!, titel = document.createElement('h2');
+      foto.sizes = '(max-width: 760px) 100vw, 720px'; foto.loading = 'eager';
+      titel.id = 'fenster-name'; titel.textContent = k.dataset.name!;
+      const teile = ['.rad-werte', '.rad-knoepfe', 'dl', '.rad-quelle'].map((x) => k.querySelector(x)!.cloneNode(true));
+      fenster.querySelector('[data-inhalt]')!.replaceChildren(bild, titel, ...teile);
+      if (!fenster.open) fenster.showModal();
+      fenster.scrollTop = 0;
+    };
+    grid.addEventListener('click', (e) => { const s = (e.target as HTMLElement).closest('summary'); if (s && fenster) { e.preventDefault(); oeffne(s.closest<HTMLElement>('.rad')!); } });
+    fenster?.addEventListener('click', (e) => { if (e.target === fenster || (e.target as HTMLElement).closest('[data-zu]')) fenster.close(); });
+    // Adresse ohne #id, damit derselbe Link das Fenster wieder öffnet.
+    fenster?.addEventListener('close', () => { if (location.hash) history.replaceState(null, '', location.pathname + location.search); });
+    /** Link auf ein Rad ohne eigene Seite (#id) : Karte zeigen und ihr Fenster öffnen. */
     const ziel = () => {
       const k = location.hash.length > 1 ? document.getElementById(decodeURIComponent(location.hash.slice(1))) : null;
       if (!k || k.parentElement !== grid) return;
-      f.reset(); grenze = Infinity; los(); k.querySelector('details')?.setAttribute('open', ''); k.scrollIntoView({ block: 'center' });
+      f.reset(); grenze = Infinity; los(); k.scrollIntoView({ block: 'center', behavior: 'instant' }); oeffne(k);
     };
     const m = new URLSearchParams(location.search).get('marke'), sel = f.querySelector<HTMLSelectElement>('[data-f="marke"]');
     if (m && sel) sel.value = m;

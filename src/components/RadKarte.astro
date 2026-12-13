@@ -1,6 +1,6 @@
 ---
-/** Karte eines Rads : Foto, Preis als Etikett, Name, Akku und Gewicht. Im Katalog (`voll`) klappt die Karte alle Daten mit Quelle und
- *  Bildnachweis auf ; sonst ist die ganze Karte der Link. */
+/** Karte eines Rads : Foto, Preis als Etikett, Name, Akku und Gewicht. Im Katalog (`voll`) führt jede Karte sofort weiter : Rad mit
+ *  eigener Seite zur Seite, sonst öffnet RadGitter das Datenfenster ; das <details> ist nur der Weg ohne JavaScript. */
 import { akkuSicher, type Modell } from '../lib/engine/modelle';
 import { datenblatt, akkuText } from '../lib/duell';
 import { radHref } from '../lib/rad-link';
@@ -12,18 +12,19 @@ const { m, lang, eager = false, voll = false } = Astro.props;
 const H = helpers(lang), de = lang === 'de';
 const href = radHref(m, lang), auf = voll && href.includes('#');
 const Tag = auf ? 'div' : 'a';
+const mehr = de ? 'Rad ansehen' : 'View bike';
 const klein = m.foto.datei.replace('/modelle/', '/modelle/klein/');
 ---
 <Tag {...(auf ? { id: m.id } : { href })} class="rad" data-name={m.name} data-marke={m.marke} data-preis={m.preis_ab} data-akku={akkuSicher(m)} data-gewicht={m.gewicht || 999} data-tief={m.tiefeinsteiger ? 1 : 0} data-kat={m.kategorie.join(' ')}>
   <div class="rad-bild"><img src={klein} srcset={`${klein} 480w, ${m.foto.datei} ${m.foto.breite}w`} sizes="(max-width: 900px) 46vw, 270px" width="480" height={Math.round(480 * m.foto.hoehe / m.foto.breite)} alt={m.foto.alt[lang]} loading={eager ? 'eager' : 'lazy'} decoding="async" /><span class="rad-preis"><small>{de ? 'ab' : 'from'}</small>{H.eur(m.preis_ab)}</span></div>
   <h3 class="rad-name">{m.name}</h3>
   <p class="rad-werte"><span>{akkuText(m, lang) ? `${de ? 'Akku' : 'Battery'} ${akkuText(m, lang)}` : m.reichweite ? `${de ? 'bis' : 'up to'} ${H.num(m.reichweite)} km` : (de ? 'Akku k. A.' : 'Battery n/a')}</span><span>{m.gewicht ? `${H.num(m.gewicht, 1)} kg` : (de ? 'Gewicht k. A.' : 'Weight n/a')}</span></p>
-  {voll && !auf && <p class="rad-daten m-0 font-bold text-accent-700">{de ? 'Eigene Seite mit allen Daten' : 'Own page with all data'}</p>}
+  {voll && !auf && <p class="rad-daten m-0 font-bold text-accent-700">{mehr}</p>}
   {auf && (
-    <details class="rad-daten"><summary>{de ? 'Alle Daten' : 'All data'}</summary>
+    <details class="rad-daten"><summary aria-haspopup="dialog">{mehr}<span class="sr-only"> {m.name}</span></summary>
       <dl>{[[de ? 'Radtyp' : 'Bike type', m.kategorie.map((k) => KAT_LABEL[k][de ? 0 : 1]).join(', ')], ...datenblatt(m, lang), [de ? 'Außerdem' : 'Also', m.extra[lang]]].map(([a, b]) => <div><dt>{a}</dt><dd>{b}</dd></div>)}</dl>
-      <p><a href={`${route('dienstrad-rechner', lang)}?upe=${m.preis_ab}`}>{de ? 'Als Dienstrad rechnen' : 'Work it out as a company bike'}</a> · <a href={`${route('e-bike-vergleich', lang)}?a=${m.id}`}>{de ? 'Vergleichen' : 'Compare'}</a></p>
-      <p>{de ? 'Quelle' : 'Source'}: <a href={m.quelle} target="_blank" rel="nofollow noopener">{m.marke}</a>, {de ? 'gelesen am' : 'read on'} {H.date(m.gelesen)}. {de ? 'Foto' : 'Photo'}: <a href={m.foto.seite} target="_blank" rel="nofollow noopener">{m.foto.autor}</a>, <a href={m.foto.lizenzUrl} target="_blank" rel="nofollow noopener">{m.foto.lizenz}</a>.</p>
+      <p class="rad-knoepfe"><a class="knopf" href={`${route('e-bike-vergleich', lang)}?a=${m.id}`}>{de ? 'Mit einem anderen Rad vergleichen' : 'Compare with another bike'}</a>{m.kmh <= 25 && <a class="knopf knopf-gold" href={`${route('dienstrad-rechner', lang)}?upe=${m.preis_ab}`}>{de ? 'Als Dienstrad rechnen' : 'Work it out as a company bike'}</a>}</p>
+      <p class="rad-quelle">{de ? 'Quelle' : 'Source'}: <a href={m.quelle} target="_blank" rel="nofollow noopener">{m.marke}</a>, {de ? 'gelesen am' : 'read on'} {H.date(m.gelesen)}. {de ? 'Foto' : 'Photo'}: <a href={m.foto.seite} target="_blank" rel="nofollow noopener">{m.foto.autor}</a>, <a href={m.foto.lizenzUrl} target="_blank" rel="nofollow noopener">{m.foto.lizenz}</a>.</p>
     </details>
   )}
 </Tag>
