@@ -50,7 +50,7 @@ const raten = duell ? ms.map((m) => rateModell(H, m.id)) : [];
       <h2 class="mb-3 text-2xl font-bold text-navy-900">{ms.map((m) => m.name).join(' oder ')}: alle Angaben</h2>
       <Tabelle ms={ms} l="de" />
       <div class="mt-2"><Quellen ms={ms} l="de" datum={H.date('2026-12-13')} /></div>
-      <Urteil ms={ms} l="de" links={links} />
+      <Urteil ms={ms} l="de" links={links} fuer={x.fuer?.(H)} />
       <h2 class="mb-3 mt-8 text-2xl font-bold text-navy-900">Beide als Dienstrad gerechnet</h2>
       <p class="mb-2 text-sm text-navy-700">Beispiel für {H.eur(P.exemple.valeurs.brutto)} brutto im Monat, Steuerklasse I, {H.num(raten[0].laufzeit)} Monate, nicht Ihr Ergebnis; Rate nach dem Preis geschätzt.</p>
       <div class="vorn">{ms.map((m, i) => <div><small>{m.name}</small><strong class="text-2xl">{H.eur(raten[i].monat)}</strong><span>weniger netto im Monat</span></div>)}</div>

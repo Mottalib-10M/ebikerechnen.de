@@ -4,7 +4,7 @@ import { formatMoney, formatNumber } from './format';
 type Marke = { key: string; name: string; familien: Familie[] };
 const eur = (n: number) => formatMoney(n, 0, 'de'), num = (n: number) => formatNumber(n, 0, 'de');
 export const marke = (key: string): Marke => { const m = MARKEN.find((x) => x.key === key); if (!m) throw new Error(`Marke ${key} fehlt`); return m; };
-const TYPEN: Array<[string, string, string]> = [['city', 'City-E-Bike', 'ein City-E-Bike'], ['trekking', 'Trekking-E-Bike', 'ein Trekking-E-Bike'], ['suv', 'SUV-E-Bike', 'ein SUV-E-Bike'], ['emtb', 'E-Mountainbike', 'ein E-Mountainbike'], ['lastenrad', 'Lastenrad', 'ein Lastenrad'], ['klapprad', 'Klapprad', 'ein Klapprad']];
+const TYPEN: Array<[string, string]> = [['city', 'City-E-Bike'], ['trekking', 'Trekking-E-Bike'], ['suv', 'SUV-E-Bike'], ['emtb', 'E-Mountainbike'], ['lastenrad', 'Lastenrad'], ['klapprad', 'Klapprad']];
 const ab = (m: Marke, typ?: string) => Math.min(...m.familien.filter((f) => f.preis_von > 0 && (!typ || f.kategorie.includes(typ))).map((f) => f.preis_von));
 const bis = (m: Marke) => Math.max(...m.familien.map((f) => f.preis_bis));
 const akku = (m: Marke) => Math.max(...m.familien.flatMap((f) => f.wh));
@@ -38,15 +38,4 @@ export function vornMarken(keys: string[]): Array<{ titel: string; name: string;
   for (const [t, n] of TYPEN) if (t === 'city' || t === 'trekking' || t === 'lastenrad' || t === 'emtb') preis(`Günstigeres ${n}`, ab(a, t), ab(b, t));
   const n = [a.familien.length, b.familien.length]; if (Math.abs(n[0] - n[1]) / Math.max(...n) >= 0.15) out.push({ titel: 'Mehr Auswahl', name: (n[0] > n[1] ? a : b).name, detail: `${Math.max(...n)} Modellreihen statt ${Math.min(...n)}` });
   return out.slice(0, 5);
-}
-/** « Für wen » : Radtypen, die nur eine der beiden Marken baut, dazu der günstigere Einstieg. */
-export function fuerWenMarken(keys: string[]): Array<[string, string]> {
-  const ms = keys.map(marke);
-  return ms.map((m, i) => {
-    const o = ms[1 - i], nur = TYPEN.filter(([t]) => Number.isFinite(ab(m, t)) && !Number.isFinite(ab(o, t))).map(([, , x]) => x);
-    const eigen = motoren(m).split(', ').filter((x) => !motoren(o).split(', ').includes(x));
-    const alleTief = (x: Marke) => x.familien.every((f) => f.tief === true);
-    const p = [...(ab(m) < ab(o) * 0.97 ? ['der niedrigste Preis zählt'] : []), ...(alleTief(m) && !alleTief(o) ? ['Sie leicht auf- und absteigen möchten; jede Modellreihe gibt es mit tiefem Einstieg'] : []), ...(nur.length ? [`Sie ${nur.length > 1 ? `${nur.slice(0, -1).join(', ')} oder ${nur[nur.length - 1]}` : nur[0]} suchen; das führt ${o.name} nicht`] : []), ...(eigen.length ? [`Sie einen Motor von ${eigen.length > 1 ? `${eigen.slice(0, -1).join(', ')} oder ${eigen[eigen.length - 1]}` : eigen[0]} wollen`] : []), ...(zahl(m, 's45') && !zahl(o, 's45') && !offen(o, 's45') ? ['Sie schneller als 25 km/h unterstützt werden wollen'] : [])];
-    return [m.name, p.length ? `wenn ${p.join(', oder wenn ')}.` : `wenn Ihnen ein Rad bei der Probefahrt besser passt; alle Radtypen von ${m.name} gibt es auch bei ${o.name}.`];
-  });
 }

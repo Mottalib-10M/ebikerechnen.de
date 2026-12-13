@@ -61,3 +61,12 @@ describe('pages', () => {
     for (const p of [...PAGES, ...DE_PAGES]) for (const r of p.related) expect(ids.has(r), `${p.id} → ${r}`).toBe(true);
   });
 });
+
+describe('« für wen » der geschriebenen Duelle', () => {
+  it('ein eigener Satz je Rad oder Marke, nie zweimal derselbe, ohne feste Zahl ab drei Ziffern im Quelltext', () => {
+    const duelle = DE_PAGES.filter((p) => p.kind !== 'modell'), saetze = duelle.flatMap((p) => { const f = p.de.fuer?.(helpers('de')); expect(f, p.id).toHaveLength(2); expect(String(p.de.fuer), p.id).not.toMatch(/\d{3}/); return f!; });
+    expect(duelle.length).toBe(20);
+    const teile = saetze.flatMap((t) => { expect(t).toMatch(/^wenn .{50,}\.$/); expect(t).not.toMatch(/undefined|NaN|\b0 /); return t.split(/[:.;] /).filter((x) => x.length > 25); });
+    expect(new Set(teile).size).toBe(teile.length);
+  });
+});

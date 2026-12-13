@@ -8,7 +8,7 @@ import { label } from '../i18n/nav';
 import { t } from '../i18n/ui';
 import { pageById, dePageById } from '../lib/guides';
 import { MODELLE, modell } from '../lib/engine/modelle';
-import { marke, zeilenMarken, vornMarken, fuerWenMarken, kurzMarke } from '../lib/marken-duell';
+import { marke, zeilenMarken, vornMarken, kurzMarke } from '../lib/marken-duell';
 import { MARKENDUELLE } from '../lib/duelle';
 import { helpers } from '../lib/helpers';
 import { P } from '../lib/engine/params';
@@ -52,7 +52,7 @@ const karten = raeder.flatMap((r) => r.slice(0, 4)), v = vornMarken(keys);
     <h2 class="mb-3 mt-8 text-2xl font-bold text-navy-900">Wer liegt vorn?</h2>
     <div class="vorn">{v.map((y) => <div><small>{y.titel}</small><strong>{y.name}</strong><span>{y.detail}</span></div>)}</div>
     <h2 class="mb-3 mt-8 text-2xl font-bold text-navy-900">Welche Marke für wen?</h2>
-    <ul class="m-0 list-none space-y-2 p-0 text-navy-900">{fuerWenMarken(keys).map(([n, s], i) => <li><a href={route(seiten[keys[i]], lang)} class="font-semibold text-accent-700 underline">{n}</a>: {s}</li>)}</ul>
+    <ul class="m-0 list-none space-y-2 p-0 text-navy-900">{x.fuer!(H).map((s, i) => <li><a href={route(seiten[keys[i]], lang)} class="font-semibold text-accent-700 underline">{namen[i]}</a>, {s}</li>)}</ul>
     <section class="mt-10" data-chrome><div class="kopfzeile"><h2>Räder von {raeder.map((r, i) => r.length ? namen[i] : '').filter(Boolean).join(' und ')}</h2><a href={route('e-bike-modelle', lang)}>Alle Räder</a></div><p class="-mt-2 mb-4 text-sm text-navy-700">Hier stehen nur Räder, von denen es ein frei nutzbares Foto gibt. Die günstigeren Modellreihen beider Marken finden Sie in der Tabelle oben und beim Händler.</p><div class="rad-gitter">{karten.map((m) => <RadKarte m={m} lang={lang} />)}</div></section>
     <p class="mt-6 text-sm text-navy-700">Herausgeber: <a href={route('about', lang)} class="underline">{AUTHOR_NAME}</a>, unabhängig von Händlern, Herstellern und Leasinganbietern. · <a href={route('method', lang)} class="underline">{label('method', lang)}</a></p>
     {x.h2 && <h2 class="mt-6 border-b-[3px] border-accent-500 pb-1 text-xl font-bold text-navy-900">{x.h2}</h2>}

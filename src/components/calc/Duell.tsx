@@ -33,7 +33,7 @@ export function Tabelle({ ms, l }: { ms: Modell[]; l: L }) {
   );
 }
 /** Wer liegt vorn (Kacheln), was die Zahlen sagen, für wen welches Rad. */
-export function Urteil({ ms, l, links }: { ms: Modell[]; l: L; links: Record<string, string> }) {
+export function Urteil({ ms, l, links, fuer }: { ms: Modell[]; l: L; links: Record<string, string>; /** Geschriebenes Duell : eigener Satz je Rad statt der Regel. */ fuer?: string[] }) {
   const v = vorsprung(ms, l), de = l === 'de', h = 'mb-3 mt-8 text-2xl font-bold text-navy-900';
   return (<>
     <h2 className={h}>{de ? 'Wer liegt vorn?' : 'Which one leads?'}</h2>
@@ -41,7 +41,7 @@ export function Urteil({ ms, l, links }: { ms: Modell[]; l: L; links: Record<str
     <h2 className={h}>{de ? 'Was die Zahlen sagen' : 'What the figures say'}</h2>
     <ul className="m-0 list-none space-y-1.5 p-0 text-navy-900">{aussagen(ms, l).map((x) => <li key={x}>{x}</li>)}</ul>
     <h2 className={h}>{de ? 'Welches Rad für wen?' : 'Which bike for whom?'}</h2>
-    <ul className="m-0 list-none space-y-2 p-0 text-navy-900">{fuerWen(ms, l).map(([m, t]) => <li key={m.id}><a href={links[m.id]} className="font-semibold text-accent-700 underline">{m.name}</a>: {t}</li>)}</ul>
+    <ul className="m-0 list-none space-y-2 p-0 text-navy-900">{fuerWen(ms, l).map(([m, t], i) => <li key={m.id}><a href={links[m.id]} className="font-semibold text-accent-700 underline">{m.name}</a>{fuer ? `, ${fuer[i]}` : `: ${t}`}</li>)}</ul>
   </>);
 }
 export function Quellen({ ms, l, datum }: { ms: Modell[]; l: L; datum: string }) {
