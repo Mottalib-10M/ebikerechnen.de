@@ -26,6 +26,11 @@ const ds = [...eigene, ...aehnlich.filter((x) => !gehabt.has(x.id)).map((x) => (
     <div class="vorn"><div><small>{de ? 'Weniger netto im Monat' : 'Less net pay a month'}</small><strong class="text-2xl">{H.eur(r.monat)}</strong></div><div><small>{de ? `Leasing samt Übernahme, ${H.num(r.laufzeit)} Monate` : `Lease with buy-out, ${H.num(r.laufzeit)} months`}</small><strong class="text-2xl">{H.eur(r.leasingGesamt)}</strong></div><div><small>{de ? 'Sofort kaufen' : 'Buying outright'}</small><strong class="text-2xl">{H.eur(r.kauf)}</strong></div></div>
   </section>
 )}
+<section class="mt-8" aria-labelledby="daten">
+  <div class="kopfzeile"><h2 id="daten">{de ? `Datenblatt ${m.name}` : `${m.name} data sheet`}</h2></div>
+  <Fragment set:html={H.table([de ? 'Angabe' : 'Item', de ? 'Laut Hersteller' : 'Per the manufacturer'], [...datenblatt(m, lang), [de ? 'Außerdem' : 'Also', m.extra[lang]]])} />
+  <p class="text-sm text-navy-700">{m.gewicht ? `${de ? 'Gewicht' : 'Weight'}: ${m.gewicht_info[lang]}. ` : ''}{de ? 'Ausführung' : 'Version'}: {m.jahr}. {de ? 'Händlerpreise können abweichen.' : 'Dealer prices may differ.'}</p>
+</section>
 {st.length > 0 && (
   <section class="mt-8" aria-labelledby="plus">
     <div class="kopfzeile"><h2 id="plus">{de ? 'Stärken und Schwächen nach Datenblatt' : 'Strengths and weaknesses by data sheet'}</h2></div>
@@ -33,10 +38,5 @@ const ds = [...eigene, ...aehnlich.filter((x) => !gehabt.has(x.id)).map((x) => (
     <p class="mt-2 text-sm text-navy-700">{de ? `Verglichen mit den Rädern vom Typ ${KAT_LABEL[m.kategorie[0]][0]} auf dieser Website, soweit der Hersteller die Zahl nennt.` : `Compared with the ${KAT_LABEL[m.kategorie[0]][1]} models on this website, where the manufacturer states the figure.`}</p>
   </section>
 )}
-<section class="mt-8" aria-labelledby="daten">
-  <div class="kopfzeile"><h2 id="daten">{de ? `Datenblatt ${m.name}` : `${m.name} data sheet`}</h2></div>
-  <Fragment set:html={H.table([de ? 'Angabe' : 'Item', de ? 'Laut Hersteller' : 'Per the manufacturer'], [...datenblatt(m, lang), [de ? 'Außerdem' : 'Also', m.extra[lang]]])} />
-  <p class="text-sm text-navy-700">{m.gewicht ? `${de ? 'Gewicht' : 'Weight'}: ${m.gewicht_info[lang]}. ` : ''}{de ? 'Ausführung' : 'Version'}: {m.jahr}. {de ? 'Händlerpreise können abweichen.' : 'Dealer prices may differ.'}</p>
-</section>
 <section class="mt-10" data-chrome><div class="kopfzeile"><h2>{de ? `${m.name} im Duell` : `${m.name} in a duel`}</h2><a href={`${route('e-bike-vergleich', lang)}?a=${m.id}`}>{de ? 'Eigenes Duell' : 'Your own duel'}</a></div><div class="paare">{ds.filter((d) => de || d.href.startsWith('/en/')).map((d) => <PaarKarte d={d} lang={lang} />)}</div></section>
 <section class="mt-10" data-chrome><div class="kopfzeile"><h2>{de ? 'Ähnliche Räder' : 'Similar bikes'}</h2><a href={route('e-bike-modelle', lang)}>{de ? 'Alle Räder' : 'All bikes'}</a></div><div class="rad-gitter">{aehnlich.map((x) => <RadKarte m={x} lang={lang} />)}</div></section>

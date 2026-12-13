@@ -39,13 +39,14 @@ export function zeilen(ms: Modell[], l: L): Array<[string, ...string[]]> {
 
 /** Mindestabstand, ab dem ein Rad « vorn » liegt ; darunter : kein klarer Unterschied, weder Kachel noch Rat. */
 const ABSTAND: Record<string, number> = { preis: 0.03, akku: 0.15, gewicht: 0.1, nm: 0.1, frei: 0.1 };
-const knapp = (id: string, w: number[]) => (Math.max(...w) - Math.min(...w)) / Math.max(...w) < ABSTAND[id];
+/** Bestes gegen zweitbestes Rad (bei drei Rädern zählt der Abstand zum nächsten). */
+const knapp = (c: Krit, w: number[]) => { const [a, b] = [...w].sort((x, y) => (c.klein ? x - y : y - x)); return Math.abs(a - b) / Math.max(a, b) < ABSTAND[c.id]; };
 const NAME: Record<string, [string, string]> = { preis: ['Preis', 'Price'], akku: ['Akku', 'Battery'], gewicht: ['Gewicht', 'Weight'], nm: ['Drehmoment', 'Torque'], frei: ['Zuladung', 'Payload'] };
 /** Kriterien ohne klaren Abstand, « Gewicht (28 kg und 28,8 kg) ». */
 export const gleichauf = (ms: Modell[], l: L): string[] => KRIT.flatMap((c) => {
-  const w = ms.map(c.wert); if (w.some((x) => !(x > 0)) || !knapp(c.id, w)) return [];
+  const w = ms.map(c.wert); if (w.some((x) => !(x > 0)) || !knapp(c, w)) return [];
   const f = [...new Set(w.map((x) => (c.id === 'preis' ? eur(x, l) : `${num(x, l, c.d)} ${c.u}`)))];
-  return [`${NAME[c.id][l === 'de' ? 0 : 1]} (${f.length > 1 ? f.join(T(l, ' und ', ' and ')) : T(l, `beide ${f[0]}`, `both ${f[0]}`)})`];
+  return [`${NAME[c.id][l === 'de' ? 0 : 1]} (${f.length > 1 ? f.join(T(l, ' und ', ' and ')) : T(l, ms.length > 2 ? `alle ${f[0]}` : `beide ${f[0]}`, ms.length > 2 ? `all ${f[0]}` : `both ${f[0]}`)})`];
 });
 
 type Krit = { id: string; wert: (m: Modell) => number; klein: boolean; d?: number; u: string; titel: [string, string]; /** Rat, der auch absolut stimmen muss ; null = die Zahl allein begründet keinen. */ rat: (m: Modell) => [string, string] | null };
@@ -63,12 +64,26 @@ export function vorsprung(ms: Modell[], l: L): Array<{ id: string; titel: string
   const out: Array<{ id: string; titel: string; m: Modell; detail: string }> = [];
   for (const c of KRIT) {
     const w = ms.map(c.wert); if (w.some((x) => !(x > 0))) continue;
-    const best = c.klein ? Math.min(...w) : Math.max(...w); if (w.filter((x) => x === best).length > 1 || knapp(c.id, w)) continue;
+    const best = c.klein ? Math.min(...w) : Math.max(...w); if (w.filter((x) => x === best).length > 1 || knapp(c, w)) continue;
     const zweit = [...w].sort((a, b) => (c.klein ? a - b : b - a))[1];
     const f = (x: number) => (c.id === 'preis' ? eur(x, l) : `${num(x, l, c.d)} ${c.u}`);
     out.push({ id: c.id, titel: c.titel[l === 'de' ? 0 : 1], m: ms[w.indexOf(best)], detail: c.id === 'preis' ? T(l, `${f(zweit - best)} weniger`, `${f(zweit - best)} less`) : T(l, `${f(best)} statt ${f(zweit)}`, `${f(best)} rather than ${f(zweit)}`) });
   }
   return out;
+}
+/** « Was die Zahlen sagen » : je Kriterium ein Satz, dazu, wo kein Urteil möglich ist und was Wh und Nm bedeuten. */
+export function aussagen(ms: Modell[], l: L): string[] {
+  const g = gleichauf(ms, l), mehrere = ms.filter((m) => m.wh.length > 1);
+  const ohne = (m: Modell, id: string) => KRIT.find((c) => c.id === id)!.wert(m) === 0;
+  const fehlend = [['gewicht', T(l, 'Gewicht', 'weight')], ['frei', T(l, 'Zuladung', 'payload')]].map(([id, n]) => [n, ms.filter((m) => ohne(m, id))] as const).filter(([, o]) => o.length);
+  return [
+    ...(g.length ? [T(l, `Kein klarer Abstand: ${g.join(', ')}.`, `No clear gap: ${g.join(', ')}.`)] : []),
+    ...(mehrere.length ? [T(l, 'Beim Akku vergleichen wir die Größe zum Preis „ab“; größere Akkus stehen in der Tabelle.', 'For the battery we compare the size at the “from” price; bigger ones are in the table.')] : []),
+    ...mehrere.filter((m) => !m.wh_ab).map((m) => T(l, `${m.name}: Welcher Akku im Ab-Preis steckt, nennt der Hersteller nicht, deshalb kein Urteil zum Akku.`, `${m.name}: the maker does not say which battery the starting price covers, so no verdict on the battery.`)),
+    ...ms.filter((m) => m.nm_update).map((m) => T(l, `${m.name}: Der Motor lässt sich laut Hersteller per Update auf bis zu ${m.nm_update} Nm stellen, deshalb kein Urteil zur Motorkraft.`, `${m.name}: per the maker a software update raises the motor to as much as ${m.nm_update} Nm, so no verdict on motor strength.`)),
+    ...fehlend.map(([n, o]) => T(l, `${n} nicht vergleichbar: ${o.map((m) => m.name).join(', ')} ohne Angabe des Herstellers.`, `No comparison of ${n}: the maker gives no figure for ${o.map((m) => m.name).join(', ')}.`)),
+    T(l, 'Wh ist die Größe des Akkus, mehr Wh heißt mehr Reichweite; Nm ist die Kraft des Motors am Berg und beim Anfahren.', 'Wh is the size of the battery, more Wh means more range; Nm is the strength of the motor uphill and when setting off.'),
+  ];
 }
 export function fuerWen(ms: Modell[], l: L): Array<[Modell, string]> {
   const v = vorsprung(ms, l);

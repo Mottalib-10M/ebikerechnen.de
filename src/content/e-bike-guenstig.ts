@@ -11,7 +11,7 @@ const einstieg = (H: Helpers) => {
 };
 const ex = (H: Helpers) => { const V = H.P.exemple.valeurs; return H.M.gesamtkosten({ preis: V.upe, jahre: V.jahre, restwert: 0, wartung: V.wartung, kmJahr: V.km_jahr, wh: V.akku_wh, kmLadung: V.km_ladung }); };
 export default defineGuide({
-  id: 'e-bike-guenstig', group: 'kaufen', order: 20, mini: 'kosten', liste: { max: 3500, titel: ['E-Bikes bis 3.500 € Preisempfehlung', 'E-bikes up to a €3,500 list price'] },
+  id: 'e-bike-guenstig', group: 'kaufen', order: 20, mini: 'kosten', liste: { max: 3500 },
   sources: ['destatis_strom', 'marke_gazelle', 'marke_cube', 'marke_kalkhoff'],
   related: ['e-bike-gebraucht', 'e-bike-kaufen', 'dienstrad-rechner', 'city-e-bike'],
   de: {
@@ -20,7 +20,7 @@ export default defineGuide({
     description: 'E-Bike günstig kaufen: die günstigsten Modellreihen großer Marken mit Herstellerpreis, und was ein E-Bike über die Jahre pro Monat und Kilometer kostet.',
     h1: 'E-Bike günstig: wo der Einstieg liegt und was es pro Kilometer kostet',
     h2: 'Ein günstiges E-Bike: Kaufpreis gegen Kosten pro Kilometer',
-    intro: 'Ein günstiges E-Bike ist nicht unbedingt das mit dem niedrigsten Preis. Geben Sie Kaufpreis, Nutzungsdauer und Kilometer ein: Sie sehen, was das Rad pro Monat und pro Kilometer kostet.',
+    intro: 'Ein günstiges E-Bike ist nicht unbedingt das mit dem niedrigsten Preis. Hier stehen die Räder bis zu einer mittleren Preisempfehlung. Der Rechner darunter zeigt, was ein Rad pro Monat und pro Kilometer kostet.',
     resume: (H) => { const V = H.P.exemple.valeurs, g = ex(H); const min = Math.min(...H.M.MARKEN.flatMap((m) => m.familien.map((f) => f.preis_von)).filter((x) => x > 0)); return `Die günstigsten Modellreihen der großen Marken beginnen laut deren Websites bei ${H.eur(min)}; darunter liegen Discounter und Direktversender. Ob ein E-Bike günstig ist, zeigt aber erst die Rechnung über die Jahre. Ein Rad für ${H.eur(V.upe)}, das Sie ${H.num(V.jahre)} Jahre lang ${H.num(V.km_jahr)} Kilometer im Jahr fahren, kostet mit ${H.eur(V.wartung)} Wartung pro Jahr und Strom zum Haushaltspreis rund ${H.eur(g.monat)} im Monat oder ${H.eur(g.proKm, 2)} pro Kilometer. Ein billigeres Rad, das schneller verschleißt oder für das es keinen Ersatzakku gibt, kann pro Kilometer teurer werden. Sparen lässt sich bei Ausstattung, die Sie nicht brauchen: Federung für die Stadt, ein riesiger Akku für kurze Wege, eine teure Schaltung für flaches Land. Nicht sparen sollten Sie an Bremsen, am zulässigen Gesamtgewicht und an einem Händler, der das Rad wartet.`; },
     faqs: (H) => [
       { q: 'Was kostet ein gutes E-Bike mindestens?', a: `Die günstigste Reihe der fünf großen Marken, die wir gelesen haben, beginnt laut Hersteller bei ${H.eur(Math.min(...H.M.MARKEN.flatMap((m) => m.familien.map((f) => f.preis_von)).filter((x) => x > 0)))}; die meisten Einstiegsreihen liegen etwas darüber. Darunter finden Sie Räder von Discountern und Direktversendern, oft mit Nabenmotor und kleinerem Akku. Ob ein solches Rad reicht, hängt an Ihren Wegen und daran, ob es Ersatzteile und eine Werkstatt gibt.` },
@@ -42,7 +42,7 @@ ${einstieg(H)}
     description: 'Cheap e-bikes in Germany: the lowest-priced lines from big brands at maker prices, and what an e-bike really costs per month and per kilometre over the years.',
     h1: 'Cheap e-bikes: where prices start and what one costs per kilometre',
     h2: 'A cheap e-bike: purchase price against cost per kilometre',
-    intro: 'A cheap e-bike is not necessarily the one with the lowest price. Enter purchase price, years of use and kilometres to see what the bike costs per month and per kilometre.',
+    intro: 'A cheap e-bike is not necessarily the one with the lowest price. Here are the bikes at the lower end of the price range. The calculator below them shows what a bike costs per month and per kilometre.',
     resume: (H) => { const V = H.P.exemple.valeurs, g = ex(H); const min = Math.min(...H.M.MARKEN.flatMap((m) => m.familien.map((f) => f.preis_von)).filter((x) => x > 0)); return `The cheapest model lines from the big brands start at ${H.eur(min)} according to their websites; supermarket bikes and direct sellers go lower. Whether an e-bike is cheap, though, only shows over the years. A ${H.eur(V.upe)} bike ridden ${H.num(V.km_jahr)} kilometres a year for ${H.num(V.jahre)} years, with ${H.eur(V.wartung)} of servicing a year and electricity at the household price, costs about ${H.eur(g.monat)} a month or ${H.eur(g.proKm, 2)} per kilometre. A cheaper bike that wears out faster, or for which no replacement battery exists, can end up dearer per kilometre. Save on equipment you do not need: suspension for town, a huge battery for short trips, expensive gears for flat country. Do not save on brakes, on the permissible total weight, or on a dealer who will service the bike.`; },
     faqs: (H) => [
       { q: 'What does a good e-bike cost at least?', a: `The cheapest line of the five big brands we read starts, per the manufacturer, at ${H.eur(Math.min(...H.M.MARKEN.flatMap((m) => m.familien.map((f) => f.preis_von)).filter((x) => x > 0)))}; most entry lines sit a little higher. Below that you will find bikes from supermarkets and direct sellers, often with a hub motor and smaller battery. Whether one is enough depends on your routes and on whether spare parts and a workshop exist.` },

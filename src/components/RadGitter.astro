@@ -5,8 +5,8 @@ import RadKarte from './RadKarte.astro';
 import { helpers } from '../lib/helpers';
 import { KAT_LABEL } from '../lib/minis/_modelle';
 import type { Locale } from '../i18n/routes';
-interface Props { ms: Modell[]; lang: Locale; sortiere?: 'preis' | 'akku' | 'gewicht'; eager?: boolean; voll?: boolean; /** Zweite Liste einer Seite, unter ihrem Rechner. */ zweit?: boolean; /** Marke, deren Räder zuerst stehen. */ vorn?: string }
-const { ms, lang, sortiere = 'preis', eager = false, voll = false, zweit = false, vorn } = Astro.props;
+interface Props { ms: Modell[]; lang: Locale; sortiere?: 'preis' | 'akku' | 'gewicht'; eager?: boolean; voll?: boolean; /** Marke, deren Räder zuerst stehen. */ vorn?: string }
+const { ms, lang, sortiere = 'preis', eager = false, voll = false, vorn } = Astro.props;
 const de = lang === 'de', H = helpers(lang);
 const w = { preis: (m: Modell) => m.preis_ab, akku: (m: Modell) => -akkuSicher(m), gewicht: (m: Modell) => m.gewicht || 999 }[sortiere];
 const liste = [...ms].sort((a, b) => Number(b.marke === vorn) - Number(a.marke === vorn) || w(a) - w(b));
@@ -15,7 +15,7 @@ const kats = [...new Set(ms.flatMap((m) => m.kategorie))] as Kategorie[];
 const preise = [2500, 3500, 4500, 6000].filter((g) => ms.some((m) => m.preis_ab > g) && ms.some((m) => m.preis_ab <= g));
 const akkus = [500, 700].filter((g) => ms.some((m) => akkuSicher(m) >= g) && ms.some((m) => akkuSicher(m) < g));
 /** Am Telefon zugeklappt : nur Suche und Sortierung bleiben sichtbar. */
-const filter = voll || preise.length > 0 || akkus.length > 0, filterId = `filter-${vorn ?? (zweit ? 'liste' : 'alle')}`.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+const filter = voll || preise.length > 0 || akkus.length > 0, filterId = `filter-${vorn ?? 'alle'}`.toLowerCase().replace(/[^a-z0-9]+/g, '-');
 ---
 <form data-radgitter data-vorn={vorn} class="wahl m-0" onsubmit="return false" aria-label={de ? 'Räder filtern und sortieren' : 'Filter and sort the bikes'}>
   {voll && <label class="w-52">{de ? 'Modell suchen' : 'Search a model'}<input data-f="suche" type="search" autocomplete="off" placeholder={de ? 'z. B. Delite' : 'e.g. Delite'} /></label>}
@@ -31,7 +31,8 @@ const filter = voll || preise.length > 0 || akkus.length > 0, filterId = `filter
 </form>
 <slot />
 <p class="mb-3 mt-4 text-sm font-semibold text-navy-900" data-chrome><span data-anzahl>{liste.length}</span> {de ? 'Räder' : 'bikes'}</p>
-<div data-resultat={zweit ? undefined : ''} data-liste aria-live="polite" class="rad-gitter" data-chrome data-schritt={zweit ? 12 : 24}>{liste.map((m, i) => <RadKarte m={m} lang={lang} voll={voll} eager={eager && i < 4} />)}</div>
+<p class="-mt-2 mb-3 text-sm text-navy-700" data-chrome>{de ? 'Listenpreis, Akku und Gewicht der günstigsten Version; k. A. = vom Hersteller nicht angegeben.' : 'List price, battery and weight of the cheapest version; n/a = not stated by the maker.'}</p>
+<div data-resultat data-liste aria-live="polite" class="rad-gitter" data-chrome data-schritt="24">{liste.map((m, i) => <RadKarte m={m} lang={lang} voll={voll} eager={eager && i < 4} />)}</div>
 {voll && <dialog data-fenster class="rad-fenster" aria-labelledby="fenster-name" data-chrome><button type="button" class="fenster-zu" data-zu aria-label={de ? 'Schließen' : 'Close'}>×</button><div data-inhalt></div></dialog>}
 <p data-leer hidden class="mt-3 font-medium text-navy-900">{de ? 'Kein Rad erfüllt alle Filter. Lockern Sie Preis oder Akku.' : 'No bike meets every filter. Relax the price or battery filter.'}</p>
 <p class="mt-5 text-center"><button type="button" class="knopf" data-mehr hidden>{de ? 'Weitere Räder zeigen' : 'Show more bikes'}</button></p>
@@ -84,8 +85,8 @@ const filter = voll || preise.length > 0 || akkus.length > 0, filterId = `filter
       if (!k || k.parentElement !== grid) return;
       f.reset(); grenze = Infinity; los(); k.scrollIntoView({ block: 'center', behavior: 'instant' }); oeffne(k);
     };
-    const m = new URLSearchParams(location.search).get('marke'), sel = f.querySelector<HTMLSelectElement>('[data-f="marke"]');
-    if (m && sel) sel.value = m;
+    /** Filter aus der Adresse (?marke=, ?kat=, ?preis=, ?tief=1), zum Beispiel von der Startseite. */
+    new URLSearchParams(location.search).forEach((wert, k) => { const sel = f.querySelector<HTMLSelectElement>(`select[data-f="${CSS.escape(k)}"]`); if (sel && [...sel.options].some((o) => o.value === wert)) sel.value = wert; });
     los(); ziel(); addEventListener('hashchange', ziel);
   });
 </script>

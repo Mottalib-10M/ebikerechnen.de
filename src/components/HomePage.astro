@@ -38,6 +38,13 @@ const bedarf: Array<[string, string, string, string]> = [
   ['e-bike-herren', 'specialized-turbo-tero', de ? 'Hohe Zuladung' : 'High payload', de ? 'Für schwere Fahrer und Gepäck' : 'For heavy riders and luggage'],
   ['s-pedelec', 'stromer-st5', de ? 'Schneller als 25 km/h' : 'Faster than 25 km/h', 'S-Pedelec'],
 ];
+const chips: Array<[string, string]> = [2500, 3500, 4500].map((g): [string, string] => [`${katalog}?preis=${g}`, de ? `bis ${H.eur(g)}` : `up to ${H.eur(g)}`]);
+chips.push([route('lastenrad', lang), de ? 'Lastenrad' : 'Cargo bike'], [`${katalog}?kat=kompakt`, de ? 'Kompaktrad' : 'Compact bike'], [route('trekking-e-bike', lang), 'Trekking'], [route('e-mtb', lang), 'E-MTB'], [`${katalog}?tief=1`, de ? 'Tiefer Einstieg' : 'Low step-through']);
+const werkzeuge: Array<[string, string, string]> = [
+  ['dienstrad-rechner', de ? 'Dienstrad netto' : 'Company bike, net', de ? 'Was die Leasingrate vom Gehalt wirklich nimmt, mit Übernahme' : 'What the lease rate really takes from your pay, with the buy-out'],
+  ['e-bike-vergleich', de ? 'Eigenes Duell' : 'Your own duel', de ? 'Zwei oder drei Räder nach Datenblatt nebeneinander' : 'Two or three bikes side by side by data sheet'],
+  ['e-bike-gebraucht', de ? 'Gebraucht oder neu' : 'Used or new', de ? 'Was ein gebrauchtes Rad mit neuem Akku kostet' : 'What a used bike costs once it needs a new battery'],
+];
 const markenSeite: Record<string, string> = { Cube: 'cube-e-bike', 'Riese & Müller': 'riese-und-mueller', Kalkhoff: 'kalkhoff-e-bike', Gazelle: 'gazelle-e-bike' };
 const marken: Array<[string, string]> = [...[...new Set(MODELLE.map((m) => m.marke))].map((mk): [string, string] => [mk, markenSeite[mk] ? route(markenSeite[mk], lang) : `${katalog}?marke=${encodeURIComponent(mk)}`]), ['Bosch', route('bosch-e-bike', lang)], ['Haibike', route('haibike', lang)]].sort((a, b) => a[0].localeCompare(b[0], 'de')) as Array<[string, string]>;
 const ratgeber = ['e-bike-kaufen', 'e-bike-leasing', 'e-bike-gebraucht', 'e-bike-versicherung', 'lastenrad-foerderung', 'e-bike-akku', 'pedelec', 's-pedelec'];
@@ -52,6 +59,8 @@ const ratgeber = ['e-bike-kaufen', 'e-bike-leasing', 'e-bike-gebraucht', 'e-bike
       <a href={route('dienstrad-rechner', lang)} class="knopf knopf-gold block"><span class="block text-lg">{de ? 'Dienstrad-Rechner' : 'Company bike calculator'}</span><span class="block text-sm font-medium">{de ? 'Was das Rad Sie netto im Monat kostet' : 'What the bike costs you net each month'}</span></a>
       <a href={route('e-bike-vergleich', lang)} class="knopf block"><span class="block text-lg">{de ? 'Zwei Räder im Duell' : 'Two bikes in a duel'}</span><span class="block text-sm font-medium">{de ? 'Ihr eigener Vergleich nach Datenblatt' : 'Your own comparison by data sheet'}</span></a>
     </div>
+    <p class="mb-2 mt-4 text-sm font-semibold text-navy-900">{de ? 'Nach Budget und Einsatz' : 'By budget and use'}</p>
+    <div class="marken klein">{chips.map(([h, t]) => <a href={h}>{t}</a>)}</div>
   </div>
   <script>
     document.querySelectorAll<HTMLFormElement>('form[data-radsuche]').forEach((f) => f.addEventListener('submit', (e) => { const o = f.querySelector('select')!.selectedOptions[0]; e.preventDefault(); location.href = o?.dataset.href ?? document.querySelector<HTMLAnchorElement>('[data-katalog]')!.href; }));
@@ -71,13 +80,20 @@ const ratgeber = ['e-bike-kaufen', 'e-bike-leasing', 'e-bike-gebraucht', 'e-bike
   {de && <section class="mt-12" aria-labelledby="duelle" data-chrome>
     <div class="kopfzeile"><h2 id="duelle">Duelle nach Datenblatt</h2><a href={route('e-bike-vergleich', lang)}>Eigenes Duell</a></div>
     <div class="paare">{DUELLE.slice(0, 6).map((d) => <PaarKarte d={d} />)}</div>
+    <p class="mb-2 mt-6 font-semibold text-navy-900">Alle weiteren Duelle</p>
+    <ul class="m-0 grid list-none gap-x-8 gap-y-1 p-0 sm:grid-cols-2">{DUELLE.slice(6).map((d) => <li><a href={d.href} class="block py-1.5 text-accent-700 underline">{d.ms.map((m) => m.name).join(' gegen ')}</a></li>)}</ul>
   </section>}
+  <section class="mt-12" aria-labelledby="werkzeuge" data-chrome>
+    <div class="kopfzeile"><h2 id="werkzeuge">{de ? 'Rechner für Ihre Entscheidung' : 'Calculators for your decision'}</h2></div>
+    <div class="werkzeuge">{werkzeuge.map(([id, t, s]) => <a href={route(id, lang)}><strong>{t}</strong><small>{s}</small></a>)}</div>
+  </section>
   <section class="mt-12" aria-labelledby="marken" data-chrome>
     <div class="kopfzeile"><h2 id="marken">{de ? 'Nach Marke' : 'By brand'}</h2></div>
     <div class="marken">{marken.map(([mk, h]) => <a href={h}>{mk}</a>)}</div>
+    <p class="mt-6 text-center"><a href={katalog} class="knopf">{de ? `Alle ${alle.length} E-Bikes mit Suche und Filtern` : `All ${alle.length} e-bikes with search and filters`}</a></p>
   </section>
   <section class="mt-12" aria-labelledby="ratgeber" data-chrome>
-    <div class="kopfzeile"><h2 id="ratgeber">{de ? 'Rechnen und nachlesen' : 'Work it out and read up'}</h2></div>
+    <div class="kopfzeile"><h2 id="ratgeber">{de ? 'Ratgeber' : 'Guides'}</h2></div>
     <ul class="m-0 grid list-none gap-x-8 p-0 sm:grid-cols-2">{ratgeber.map((id) => <li class="border-b border-navy-200"><a href={route(id, lang)} class="block py-2.5 font-semibold text-navy-900 hover:text-accent-700">{label(id, lang)}</a></li>)}</ul>
   </section>
   {x.h2 && <h2 class="mt-12 border-b-[3px] border-accent-500 pb-1 text-xl font-bold text-navy-900">{x.h2}</h2>}

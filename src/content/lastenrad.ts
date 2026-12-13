@@ -1,7 +1,7 @@
 import { defineGuide } from '../lib/guide-types';
 import { familien, modelle, spanneFam } from './_tabellen';
 export default defineGuide({
-  id: 'lastenrad', group: 'lastenrad', order: 10, mini: 'cargo', liste: { kat: 'lastenrad', titel: ['Lastenräder mit Foto, Preis und Gewicht', 'Cargo bikes with photo, price and weight'] },
+  id: 'lastenrad', group: 'lastenrad', order: 10, mini: 'cargo', liste: { kat: 'lastenrad' },
   sources: ['hersteller_urban_arrow_family', 'hersteller_tern_gsd', 'marke_rm', 'marke_cube', 'bafa_richtlinie'],
   related: ['lastenrad-foerderung', 'dienstrad-rechner', 'riese-und-mueller', 'e-bike-herren'],
   de: {
@@ -10,7 +10,7 @@ export default defineGuide({
     description: 'E-Lastenrad 2026: Box- und Longtail-Modelle mit Herstellerpreis, zulässigem Gesamtgewicht und Kinderplätzen, Reihen großer Marken und Ihre Zuladung gerechnet.',
     h1: 'Lastenrad: welches E-Lastenrad für Kinder und Einkauf?',
     h2: 'Das E-Lastenrad: Box vorn oder Longtail hinten',
-    intro: 'Ein Lastenrad ersetzt für viele Familien das Zweitauto. Wählen Sie ein Modell, geben Sie Ihr Gewicht, das der Kinder und des Einkaufs ein: Sie sehen, ob das zulässige Gesamtgewicht reicht.',
+    intro: 'Ein Lastenrad ersetzt für viele Familien das Zweitauto. Hier stehen die Räder mit Foto, Preis und Akku. Der Rechner darunter zeigt, ob das zulässige Gesamtgewicht für Sie, die Kinder und den Einkauf reicht.',
     resume: (H) => { const s = spanneFam(H, undefined, 'lastenrad'); return `Lastenräder gibt es in zwei Grundformen. Das Long-John- oder Boxrad trägt die Last in einer Box vor dem Lenker; Kinder sitzen im Blickfeld, und die Box schluckt auch einen Wocheneinkauf. Das Longtail verlängert den Gepäckträger hinten; es ist schmaler, fährt sich wie ein normales Rad und passt eher in den Hausflur. Fast alle Lastenräder sind heute Pedelecs, denn ohne Motor sind sie beladen am Berg mühsam. Die ${H.num(s.n)} Lastenrad-Reihen, die wir bei Riese & Müller, Cube, Gazelle und anderen gelesen haben, kosten laut Hersteller von ${H.eur(s.von)} bis ${H.eur(s.bis)}. Entscheidend ist das zulässige Gesamtgewicht: Rad, Fahrer, Kinder, Sitze und Einkauf zusammen dürfen es nicht überschreiten. Eine Kaufprämie des Bundes gibt es nur für Unternehmen; für Familien ist das Lastenrad als Dienstrad oft der günstigste Weg.`; },
     faqs: (H) => [
       { q: 'Wie viele Kinder passen in ein Lastenrad?', a: `Das gibt der Hersteller vor, oft zwei Kinder im Boxrad oder auf dem Longtail, manche Modelle mit Zusatzbank drei. Bei den Modellen dieser Website nennt Urban Arrow für das Family bis zu drei Kinder, Tern für das GSD zwei. Ausschlaggebend bleibt das zulässige Gesamtgewicht mit allen Mitfahrenden.` },
@@ -31,7 +31,7 @@ ${familien(H, { kategorie: 'lastenrad', max: 14 })}
     description: 'E-cargo bikes in Germany 2026: box and longtail models with maker price, permissible total weight and child seats, big-brand lines, and your payload worked out.',
     h1: 'Cargo bike: which e-cargo bike for children and shopping?',
     h2: 'The e-cargo bike: box at the front or longtail at the back',
-    intro: 'For many families a cargo bike replaces the second car. Choose a model and enter your weight and that of the children and shopping to see whether the permissible total weight is enough.',
+    intro: 'For many families a cargo bike replaces the second car. Here are the bikes with photo, price and battery. The calculator below them shows whether the permissible total weight covers you, the children and the shopping.',
     resume: (H) => { const s = spanneFam(H, undefined, 'lastenrad'); return `Cargo bikes come in two basic forms. The long-john or box bike carries the load in a box in front of the handlebar; children sit where you can see them, and the box takes a week’s shopping too. The longtail extends the rear rack; it is narrower, rides like a normal bike and fits a hallway more easily. Almost all cargo bikes today are Pedelecs, because without a motor they are hard work loaded and on hills. The ${H.num(s.n)} cargo bike lines we read at Riese & Müller, Cube, Gazelle and others cost from ${H.eur(s.von)} to ${H.eur(s.bis)} according to the manufacturers. The permissible total weight decides: bike, rider, children, seats and shopping together must stay below it. The federal purchase grant is only for businesses; for families a cargo bike as a company bike is often the cheapest route.`; },
     faqs: (H) => [
       { q: 'How many children fit in a cargo bike?', a: 'The manufacturer sets that, often two children in a box bike or on a longtail, some models three with an extra bench. Among the models on this website, Urban Arrow states up to three children for the Family, Tern two for the GSD. The permissible total weight with everyone on board remains decisive.' },

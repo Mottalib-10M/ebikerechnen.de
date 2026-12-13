@@ -5,7 +5,7 @@ import Clamp from './Clamp.astro';
 import RadSeite from './RadSeite.astro';
 import RadZahlen from './RadZahlen.astro';
 import PaarKarte from './PaarKarte.astro';
-import { Ring, Vorn, Tabelle, FuerWen, Quellen } from './calc/Duell';
+import { Ring, Urteil, Tabelle, Quellen } from './calc/Duell';
 import { route, ROUTES } from '../i18n/routes';
 import { label } from '../i18n/nav';
 import { t } from '../i18n/ui';
@@ -42,7 +42,7 @@ const raten = duell ? ms.map((m) => rateModell(H, m.id)) : [];
         <label for="gegner" class="mb-1 block font-semibold text-navy-900">{ms[0].name} gegen ein anderes Rad</label>
         <div class="such"><select id="gegner" name="b" required><option value="" selected disabled>Rad wählen</option>{andere.map((m) => <option value={m.id}>{m.name}</option>)}</select><button type="submit" class="knopf">Duell</button></div>
       </form>
-      <div data-resultat><Ring ms={ms} l="de" links={links} /><div class="mt-4"><Vorn ms={ms} l="de" /></div></div>
+      <div data-resultat><Ring ms={ms} l="de" links={links} /></div>
     </>) : <RadSeite id={ms[0].id} lang={lang} />}
   </div>
   <article>
@@ -50,11 +50,11 @@ const raten = duell ? ms.map((m) => rateModell(H, m.id)) : [];
       <h2 class="mb-3 text-2xl font-bold text-navy-900">{ms.map((m) => m.name).join(' oder ')}: alle Angaben</h2>
       <Tabelle ms={ms} l="de" />
       <div class="mt-2"><Quellen ms={ms} l="de" datum={H.date('2026-12-13')} /></div>
-      <h2 class="mb-2 mt-8 text-2xl font-bold text-navy-900">Welches Rad für wen?</h2>
-      <FuerWen ms={ms} l="de" links={links} />
+      <Urteil ms={ms} l="de" links={links} />
       <h2 class="mb-3 mt-8 text-2xl font-bold text-navy-900">Beide als Dienstrad gerechnet</h2>
       <div class="vorn">{ms.map((m, i) => <div><small>{m.name}</small><strong class="text-2xl">{H.eur(raten[i].monat)}</strong><span>weniger netto im Monat</span></div>)}</div>
       <p class="mt-2 text-sm text-navy-700">Beispiel: {H.eur(P.exemple.valeurs.brutto)} brutto im Monat, Steuerklasse I, {H.num(raten[0].laufzeit)} Monate, Rate nach dem Preis geschätzt. <a href={`${route('dienstrad-rechner', lang)}?upe=${ms[0].preis_ab}`} class="text-accent-700 underline">Mit Ihrem Gehalt rechnen</a></p>
+      <p class="mt-3"><a href={`${route('e-bike-vergleich', lang)}?a=${ms[0].id}&b=${ms[1].id}`} class="font-semibold text-accent-700 underline">Dieses Duell anpassen oder ein drittes Rad dazunehmen</a></p>
     </>) : <RadZahlen id={ms[0].id} lang={lang} />}
     <p class="mt-6 text-sm text-navy-700">Herausgeber: <a href={route('about', lang)} class="underline">{AUTHOR_NAME}</a>, unabhängig von Händlern, Herstellern und Leasinganbietern. · <a href={route('method', lang)} class="underline">{label('method', lang)}</a></p>
     {x.h2 && <h2 class="mt-6 border-b-[3px] border-accent-500 pb-1 text-xl font-bold text-navy-900">{x.h2}</h2>}

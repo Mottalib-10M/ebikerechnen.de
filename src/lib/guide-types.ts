@@ -52,7 +52,7 @@ export interface PageDef {
   /** Mini-simulateur de la page (`lib/minis/<mini>.ts`) : seulement s'il répond à une question propre à la page. */
   mini?: string;
   /** Liste de vélos en cartes photo, en tête de page : par type (et types voisins), par marque, par prix maximal. */
-  liste?: { kat?: Kategorie; auch?: Kategorie[]; marke?: string; max?: number; tief?: boolean; /** Outil en tête, vélos sous le texte, avec ce titre (DE, EN). */ titel?: [string, string]; sortiere?: 'preis' | 'akku' | 'gewicht' };
+  liste?: { kat?: Kategorie; auch?: Kategorie[]; marke?: string; max?: number; tief?: boolean; sortiere?: 'preis' | 'akku' | 'gewicht' };
   /** Page « votre propre duel » : deux vélos au choix, état dans l'adresse. */
   duell?: boolean;
   /** Valeurs données par la page et champs qu'elle fixe (page d'un modèle). */

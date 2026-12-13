@@ -8,7 +8,7 @@ const groessen = (H: Helpers) => { const de = H.lang === 'de';
     de ? 'Größentabellen der Hersteller; Überschneidungen sind normal, dann entscheidet die Probefahrt.' : 'Manufacturers’ size charts; overlaps are normal, a test ride then decides.', ['l', 'l']); };
 const tief = (H: Helpers) => { const alle = nFam(H); return { n: alle.filter((f) => f.tief === true).length, total: alle.length }; };
 export default defineGuide({
-  id: 'e-bike-damen', group: 'typen', order: 40, mini: 'rahmen', liste: { tief: true, titel: ['E-Bikes mit tiefem Einstieg', 'E-bikes with a low step-through frame'] },
+  id: 'e-bike-damen', group: 'typen', order: 40, mini: 'rahmen', liste: { tief: true },
   sources: ['hersteller_kalkhoff_entice_3', 'hersteller_diamant_suvea', 'hersteller_tern_orox', 'marke_gazelle', 'marke_kalkhoff'],
   related: ['e-bike-herren', 'city-e-bike', 'trekking-e-bike', 'gazelle-e-bike'],
   de: {
@@ -17,7 +17,7 @@ export default defineGuide({
     description: 'E-Bike für Damen: wann ein Tiefeinsteiger hilft, wie Sie die Rahmengröße nach der Tabelle des Herstellers finden und welche Reihen es mit Wave-Rahmen gibt.',
     h1: 'E-Bike für Damen: Rahmenform und Rahmengröße',
     h2: 'Damen-E-Bike: der Rahmen ist wichtiger als die Farbe',
-    intro: 'Ein E-Bike für Damen unterscheidet sich vor allem in Rahmenform und Größe. Wählen Sie ein Modell und geben Sie Ihre Körpergröße ein: Sie sehen die passende Rahmengröße laut Hersteller.',
+    intro: 'Ein E-Bike für Damen unterscheidet sich vor allem in Rahmenform und Größe. Hier stehen die Räder mit tiefem Einstieg. Der Rechner darunter nennt zu Ihrer Körpergröße die passende Rahmengröße laut Hersteller.',
     resume: (H) => { const t = tief(H); return `Ein Damen-E-Bike ist technisch dasselbe Rad wie ein Herrenrad; der Unterschied liegt im Rahmen. Ein Tiefeinsteiger, bei den Herstellern Wave oder Low-Step genannt, hat kein hohes Oberrohr: Man steigt durch den Rahmen, statt das Bein über den Sattel zu schwingen. Das hilft beim häufigen Halten in der Stadt, mit Rock, mit Kindersitz und mit Gepäck, und es macht das Rad für viele Menschen sicherer. Von den ${H.num(t.total)} E-Bike-Reihen, die wir bei Gazelle, Haibike, Cube, Riese & Müller und Kalkhoff gelesen haben, gibt es ${H.num(t.n)} ausdrücklich mit tiefem Einstieg. Wichtiger als die Rahmenform ist die Rahmengröße: Sie richtet sich nach der Körpergröße, und jeder Hersteller veröffentlicht eine eigene Tabelle. Zwischen zwei Größen entscheidet die Probefahrt. Ein zu großer Rahmen streckt die Sitzposition, ein zu kleiner macht das Rad unruhig und belastet die Knie.`; },
     faqs: (H) => [
       { q: `Welche Rahmengröße brauche ich bei ${H.num(H.P.exemple.valeurs.koerper_cm)} cm?`, a: `Das hängt am Modell, denn jeder Hersteller misst anders. Bei ${H.num(H.P.exemple.valeurs.koerper_cm)} cm passen bei den Modellen mit Größentabelle auf dieser Website oft zwei Größen, weil sich die Bereiche überschneiden; der Rechner zeigt es für jedes Modell. Messen Sie zusätzlich Ihre Schrittlänge, wenn der Händler danach fragt.` },
@@ -40,7 +40,7 @@ ${groessen(H)}
     description: 'Women’s e-bikes in Germany: when a step-through helps, how to find your frame size from the manufacturer’s chart, and which big-brand lines have a Wave frame.',
     h1: 'Women’s e-bike: frame shape and frame size',
     h2: 'A women’s e-bike: the frame matters more than the colour',
-    intro: 'A women’s e-bike differs mainly in frame shape and size. Choose a model and enter your height to see the matching frame size according to the manufacturer.',
+    intro: 'A women’s e-bike differs mainly in frame shape and size. Here are the bikes with a low step-through. The calculator below them gives the frame size that matches your height, according to the manufacturer.',
     resume: (H) => { const t = tief(H); return `Technically a women’s e-bike is the same bike as a men’s; the difference is the frame. A step-through, called Wave or Low-Step by manufacturers, has no high top tube: you step through the frame instead of swinging a leg over the saddle. That helps with frequent stops in town, in a skirt, with a child seat or luggage, and makes the bike safer for many people. Of the ${H.num(t.total)} e-bike lines we read at Gazelle, Haibike, Cube, Riese & Müller and Kalkhoff, ${H.num(t.n)} are explicitly offered with a low step-through. More important than frame shape is frame size: it follows your height, and every manufacturer publishes its own chart. Between two sizes, a test ride decides. A frame that is too big stretches you out; one that is too small makes the bike twitchy and strains the knees.`; },
     faqs: (H) => [
       { q: `Which frame size do I need at ${H.num(H.P.exemple.valeurs.koerper_cm)} cm?`, a: `That depends on the model, because every manufacturer measures differently. At ${H.num(H.P.exemple.valeurs.koerper_cm)} cm, two sizes often fit the models with a size chart on this website, because the ranges overlap; the calculator shows it for each model. Measure your inside leg too if the dealer asks.` },
