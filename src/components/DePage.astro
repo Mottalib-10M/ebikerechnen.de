@@ -47,7 +47,7 @@ const raten = duell ? ms.map((m) => rateModell(H, m.id)) : [];
   </div>
   <article>
     {duell ? (<>
-      <h2 class="mb-3 text-2xl font-bold text-navy-900">Alle Angaben nebeneinander</h2>
+      <h2 class="mb-3 text-2xl font-bold text-navy-900">{ms.map((m) => m.name).join(' oder ')}: alle Angaben</h2>
       <Tabelle ms={ms} l="de" />
       <div class="mt-2"><Quellen ms={ms} l="de" datum={H.date('2026-12-13')} /></div>
       <h2 class="mb-2 mt-8 text-2xl font-bold text-navy-900">Welches Rad für wen?</h2>

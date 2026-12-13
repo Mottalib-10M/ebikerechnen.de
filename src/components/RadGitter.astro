@@ -23,6 +23,7 @@ const akkus = [500, 700].filter((g) => ms.some((m) => Math.max(0, ...m.wh) >= g)
   {akkus.length > 0 && <label class="w-40">{de ? 'Akku ab' : 'Battery from'}<select data-f="akku"><option value="0">{de ? 'Egal' : 'Any'}</option>{akkus.map((g) => <option value={g}>{H.num(g)} Wh</option>)}</select></label>}
   <label class="w-56">{de ? 'Sortieren nach' : 'Sort by'}<select data-f="sort"><option value="preis" selected={sortiere === 'preis'}>{de ? 'Preis, günstigste zuerst' : 'Price, cheapest first'}</option><option value="akku" selected={sortiere === 'akku'}>{de ? 'Größter Akku' : 'Biggest battery'}</option><option value="gewicht" selected={sortiere === 'gewicht'}>{de ? 'Leichteste zuerst' : 'Lightest first'}</option></select></label>
 </form>
+<slot />
 <p class="mb-3 mt-4 text-sm font-semibold text-navy-900" data-chrome><span data-anzahl>{liste.length}</span> {de ? 'Räder' : 'bikes'}</p>
 <div data-resultat data-liste aria-live="polite" class="rad-gitter" data-chrome data-schritt="24">{liste.map((m, i) => <RadKarte m={m} lang={lang} voll={voll} eager={eager && i < 4} />)}</div>
 <p data-leer hidden class="mt-3 font-medium text-navy-900">{de ? 'Kein Rad erfüllt alle Filter. Lockern Sie Preis oder Akku.' : 'No bike meets every filter. Relax the price or battery filter.'}</p>
