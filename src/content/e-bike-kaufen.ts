@@ -36,6 +36,8 @@ export default defineGuide({
     body: (H) => `<h2>Dasselbe Rad, vier Wege</h2>
 ${wege(H)}
 <p>Die Tabelle zeigt die Summe, nicht nur die Monatsrate. Eine niedrige Rate über viele Monate kann teurer sein als eine höhere über kurze Zeit. Beim Dienstrad kommt die Übernahme am Ende hinzu; ohne sie ist der Vergleich mit dem Kauf zu günstig gerechnet.</p>
+<h2>E-Bike-Finanzierung: worauf Sie beim Vertrag achten</h2>
+<p>Händler und Banken werben mit kleinen Monatsraten. Fragen Sie nach drei Angaben: effektiver Jahreszins, Summe aller Raten und Kosten einer vorzeitigen Rückzahlung. Eine Anzahlung senkt die Rate und die Zinsen. Bei einer 0-%-Finanzierung verzichtet der Händler oft auf einen Rabatt, den ein Barzahler bekäme; lassen Sie sich deshalb beide Preise nennen. Eine Restschuldversicherung ist freiwillig und macht den Kredit teurer. Den Vertrag können Sie innerhalb von vierzehn Tagen widerrufen.</p>
 <h2>Vor dem Kauf prüfen</h2>
 <p>Schreiben Sie auf, wofür Sie das Rad nutzen: tägliche Wege zur Arbeit, Einkäufe, Ausflüge am Wochenende, Touren mit Gepäck, Kinder. Daraus folgt der Radtyp. Dann zählen die Zahlen aus dem Datenblatt: zulässiges Gesamtgewicht, Akkugröße, Drehmoment, Schaltung. Fahren Sie mindestens zwei Räder Probe, und fragen Sie nach Lieferzeit, erster Inspektion und Preis eines Ersatzakkus.</p>
 <h2>Garantie und Gewährleistung</h2>
@@ -60,6 +62,8 @@ ${wege(H)}
     body: (H) => `<h2>The same bike, four routes</h2>
 ${wege(H)}
 <p>The table shows the total, not just the monthly rate. A low rate over many months can cost more than a higher one over a short term. With a company bike the buy-out at the end is added; without it, the comparison with buying looks too favourable.</p>
+<h2>E-bike finance: what to check in the contract</h2>
+<p>Dealers and banks advertise small monthly instalments. Ask for three things: the effective annual rate, the total of all instalments, and the cost of paying off early. A down payment lowers both instalment and interest. With a 0% offer the dealer often withholds a discount a cash buyer would get, so ask for both prices. Payment protection insurance is optional and makes the loan dearer. You can withdraw from the contract within fourteen days.</p>
 <h2>Checks before you buy</h2>
 <p>Write down what you will use the bike for: daily commuting, shopping, weekend trips, touring with luggage, children. That sets the bike type. Then the data sheet figures count: permissible total weight, battery size, torque, gears. Test-ride at least two bikes, and ask about delivery time, the first service and the price of a replacement battery.</p>
 <h2>Warranty and statutory guarantee</h2>

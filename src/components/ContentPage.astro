@@ -11,7 +11,7 @@ import RadSeite from './RadSeite.astro';
 import RadZahlen from './RadZahlen.astro';
 import RadGitter from './RadGitter.astro';
 import PaarKarte from './PaarKarte.astro';
-import { DUELLE } from '../lib/duelle';
+import { DUELLE, MARKENDUELLE } from '../lib/duelle';
 import { rateModell } from '../content/_fiche-rate';
 import EigenesDuell from './calc/EigenesDuell';
 import { raeder } from '../lib/liste';
@@ -40,6 +40,7 @@ const hinweis = liste && (de
   ? `${n ? `Von ${liste.marke} ${n === 1 ? 'steht hier ein Rad' : `stehen hier ${n} Räder`} mit Foto` : `Für ${liste.marke} liegt kein frei nutzbares Foto vor`}; dazu vergleichbare Räder anderer Marken. Alle Reihen von ${liste.marke} mit Preis stehen darunter.`
   : `${n ? `${n === 1 ? 'One bike' : `${n} bikes`} from ${liste.marke} with a photo` : `There is no freely usable photo for ${liste.marke}`}, plus comparable bikes from other brands. Every ${liste.marke} line with its price is listed below.`);
 const duelle = liste ? DUELLE.filter((d) => d.ms.some((m) => liste.ms.includes(m))).slice(0, 6) : [];
+const gegenMarke = page.liste?.marke ? MARKENDUELLE.filter((d) => d.keys.includes(page.liste!.marke!)) : [];
 const links = Object.fromEntries(MODELLE.map((m) => [m.id, radHref(m, lang)]));
 const raten = page.duell ? Object.fromEntries(MODELLE.filter((m) => m.kmh <= 25).map((m) => [m.id, H.eur(rateModell(H, m.id).monat)])) : {};
 const brut = (s: string) => s.replace(/<[^>]+>/g, '');
@@ -67,7 +68,7 @@ const sources = page.sources.map((k) => ({ name: P.sources[k].label[lang], url: 
     <p class="mt-4 text-sm text-navy-700">{page.mini ? (de ? 'Berechnet auf Ihrem Handy oder Computer, nichts wird gesendet. Herausgeber:' : 'Calculated on your phone or computer, nothing is sent. Site published by') : (de ? 'Herausgeber:' : 'Published by')} <a href={route('about', lang)} class="underline">{AUTHOR_NAME}</a>{de ? ', unabhängig von Händlern, Herstellern und Leasinganbietern.' : ', independent of dealers, manufacturers and leasing companies.'} · <a href={route('method', lang)} class="underline">{label('method', lang)}</a> · <a href={route('editorial', lang)} class="underline">{ui.editorialPolicy}</a></p>
     {x.h2 && <h2 class="mt-6 border-b-[3px] border-accent-500 pb-1 text-xl font-bold text-navy-900">{x.h2}</h2>}
     <Clamp text={resume} lang={lang} id={`clamp-${page.id}`} sentences={2} class="mb-3 mt-5" />
-    {de && duelle.length > 0 && <section class="mt-10" data-chrome><div class="kopfzeile"><h2>{page.liste!.marke ? `Duelle mit ${liste!.marke}` : 'Duelle mit Rädern dieser Liste'}</h2><a href={route('e-bike-vergleich', lang)}>Eigenes Duell</a></div><div class="paare">{duelle.map((d) => <PaarKarte d={d} />)}</div></section>}
+    {de && (duelle.length > 0 || gegenMarke.length > 0) && <section class="mt-10" data-chrome><div class="kopfzeile"><h2>{page.liste!.marke ? `Duelle mit ${liste!.marke}` : 'Duelle mit Rädern dieser Liste'}</h2><a href={route('e-bike-vergleich', lang)}>Eigenes Duell</a></div><div class="paare">{duelle.map((d) => <PaarKarte d={d} />)}</div>{gegenMarke.length > 0 && <div class="marken mt-4">{gegenMarke.map((d) => <a href={d.href}>{d.titel}</a>)}</div>}</section>}
   </article>
   <Fragment slot="fond"><Fragment set:html={x.body(H)} /></Fragment>
 </PageLayout>

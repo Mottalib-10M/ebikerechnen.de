@@ -1,0 +1,26 @@
+import { defineDe } from '../../lib/guide-types';
+import { zwei } from './_m';
+const A = 'cube', B = 'haibike';
+export default defineDe({
+  id: 'cube-oder-haibike', kind: 'marken', marken: [A, B], modelle: ['cube-ams-hybrid-one44', ''], sources: ['marke_cube', 'marke_haibike', 'bosch_drive_units'], related: ['cube-e-bike', 'haibike', 'e-mtb', 'trekking-e-bike'],
+  de: {
+    nav: 'Cube oder Haibike', card: 'E-MTB und Trekking: welche der beiden Marken mehr fürs Geld bietet.',
+    title: 'Cube oder Haibike: E-MTB und Trekkingrad im Vergleich',
+    description: 'Cube oder Haibike: zwei Marken für E-Mountainbikes und sportliche Trekkingräder. Alle Reihen mit Preis, Motor und Akku nebeneinander, mit ehrlichem Fazit dazu.',
+    h1: 'Cube oder Haibike: welches E-Bike für Trail und Tour?', h2: 'Cube oder Haibike: Bosch-Programm gegen freie Motorwahl',
+    intro: 'Cube und Haibike sind die Namen, die beim E-Mountainbike zuerst fallen. Beide bauen auch Trekkingräder. Hier sehen Sie Reihen, Preise und Motoren beider Marken auf einen Blick.',
+    resume: (H) => { const { a, b } = zwei(H, A, B); return `Haibike hat das E-Mountainbike in Deutschland früh groß gemacht, Cube hat es für viele bezahlbar gemacht. Heute führt Cube ${a.n} E-Bike-Reihen, Haibike ${b.n}, und der Einstieg ins E-MTB kostet bei Cube ${a.typ('emtb')}, bei Haibike ${b.typ('emtb')}. Nach oben liegt Haibike mit ${b.bis} über Cube mit ${a.bis}. Ein echter Unterschied steckt im Motor: Cube baut fast nur Bosch ein und bietet in einer Reihe den Avinox-Motor von DJI, Haibike lässt je nach Modell die Wahl zwischen Bosch, Yamaha, Fazua und Pinion. Wer Yamaha mag, weil der Motor schon bei niedriger Trittfrequenz kräftig schiebt, hat bei Cube keine Option. Beim Trekkingrad beginnt Cube bei ${a.typ('trekking')}, Haibike bei ${b.typ('trekking')}. Stadträder, Lastenräder und Klappräder führt nur Cube. Für den ersten Ausflug ins Gelände ist das Cube Reaction die günstigere Eintrittskarte, für lange Federwege und freie Motorwahl bleibt Haibike spannend.`; },
+    faqs: (H) => { const { a, b } = zwei(H, A, B); return [
+      { q: 'Was ist besser für Anfänger im Gelände, Cube oder Haibike?', a: `Für Forstwege und leichte Trails genügt ein Hardtail, also ein Rad nur mit Federgabel. Das Cube Reaction beginnt bei ${a.r('Reaction Hybrid').von}, das Haibike ALLTRACK bei ${b.r('ALLTRACK').von}. Wichtiger als die Marke sind passende Rahmengröße, gute Bremsen und griffige Reifen. Nehmen Sie eine Fahrtechnikstunde dazu, sie bringt mehr Sicherheit als zwanzig Millimeter zusätzlicher Federweg.` },
+      { q: 'Bosch oder Yamaha: wie wichtig ist der Motor bei dieser Wahl?', a: `Beide sind ausgereift und beide werden gewartet. Bosch hat das dichteste Werkstattnetz und viele Displays und Apps. Yamaha-Motoren schieben beim Anfahren direkt an, was manche am steilen Berg lieben und andere als ruppig empfinden. Fahren Sie beide auf derselben Steigung. Fragen Sie außerdem, welche Werkstatt in Ihrer Nähe Yamaha betreut, denn das ist nicht überall der Fall.` },
+      { q: 'Warum zeigen Sie hier kein Foto eines Haibike?', a: `Weil wir nur Bilder verwenden, deren Lizenz das erlaubt und auf denen das aktuelle Modell eindeutig zu erkennen ist. Für Haibike haben wir bis zum Lesetag keins gefunden. Ein Foto eines alten oder eines anderen Rads wollen wir Ihnen nicht unterschieben. Haben Sie selbst eines aufgenommen und möchten es freigeben, schreiben Sie uns über die Kontaktseite.` },
+      { q: 'Taugen Cube und Haibike auch für den Arbeitsweg?', a: `Ja, beide bauen vollausgestattete Trekkingräder mit Licht, Schutzblechen und Träger. Bei Haibike heißen sie schlicht TREKKING und kosten ab ${b.r('TREKKING (3-9)').von}, bei Cube beginnt das Touring bei ${a.r('Touring Hybrid').von}. Ein Mountainbike auf der Straße ist dagegen ein Kompromiss: Grobe Reifen brummen, es fehlt ein Platz für Taschen, und das Licht müssen Sie nachrüsten.` },
+    ]; },
+    body: (H) => { const { a, b } = zwei(H, A, B); return `<h2>Wer auf Trails fährt</h2>
+<p>Ab hier zählt das Fahrwerk. Cube bietet mit dem Stereo ab ${a.r('Stereo Hybrid').von} ein vollgefedertes Rad mit großem Akku, Haibike mit dem ALLMTN ab ${b.r('ALLMTN').von} das Gegenstück. Leichter und teurer wird es beim Cube AMS und beim Haibike LYKE, beide mit kleinem Motor und wenig Gewicht. Solche Räder verlangen eigene Kraft, belohnen aber mit einem natürlichen Fahrgefühl.</p>
+<h2>Wer selten ins Gelände fährt</h2>
+<p>Seien Sie ehrlich zu sich: Ein vollgefedertes Rad wiegt mehr, kostet mehr und will gewartet werden. Für Radwege mit gelegentlichem Schotter ist das Haibike ADVENTR oder das Cube Nuride die bessere Wahl. Beide haben breite Reifen und eine Federgabel, dazu Licht und Gepäckträger, und Sie kommen damit trotzdem in den Wald.</p>
+<h2>Was der Listenpreis verschweigt</h2>
+<p>Beide Marken haben in den vergangenen Jahren Vorjahresmodelle mit deutlichem Nachlass verkauft. Ein Rad aus dem letzten Jahrgang mit großem Akku schlägt oft das neue Einstiegsmodell. Fragen Sie nach dem Baujahr des Akkus, nicht nur des Rads, und lassen Sie sich die Garantiezeit schriftlich geben. Was ein gebrauchtes Rad wert ist, zeigt unsere Seite zum ${H.a('e-bike-gebraucht', 'gebrauchten E-Bike')}.</p>`; },
+  },
+});

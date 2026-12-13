@@ -1,0 +1,26 @@
+import { defineDe } from '../../lib/guide-types';
+import { paar } from './_h';
+const A = 'urban-arrow-family', B = 'gazelle-makki-load';
+export default defineDe({
+  id: 'urban-arrow-family-gegen-gazelle-makki-load', kind: 'duell', modelle: [A, B], sources: ['bosch_drive_units', 'bafa_seite'], related: ['lastenrad', 'lastenrad-foerderung', 'urban-arrow-family', 'tern-gsd-gegen-urban-arrow-family'],
+  de: {
+    nav: 'Urban Arrow Family gegen Gazelle Makki Load', card: 'Zwei niederländische Boxräder: Preis, Akku, Gewicht, Regenverdeck.',
+    title: 'Urban Arrow Family oder Gazelle Makki Load: Boxrad-Duell',
+    description: 'Urban Arrow Family oder Gazelle Makki Load: zwei Boxräder aus den Niederlanden nach Datenblatt, mit Preis, Akku, Gewicht, Antrieb, Platz für Kinder, Förderung.',
+    h1: 'Urban Arrow Family oder Gazelle Makki Load?', h2: 'Boxrad aus Schaum oder aus einem Guss: Family und Makki Load',
+    intro: 'Beide Räder kommen aus den Niederlanden, beide tragen die Kinder vorn in einer Box. Das Family ist der Klassiker, das Makki Load die jüngere Antwort von Gazelle mit Riemen und wählbarem Akku.',
+    resume: (H) => { const { a, b, dp } = paar(H, A, B); return `Das Urban Arrow Family hat das E-Boxrad in deutschen Städten bekannt gemacht. Es kostet ${a.p} und kommt in der Grundversion mit ${a.wh}. Gazelle verlangt für das Makki Load mit dem kleinsten Akku ${b.p}, also ${dp} mehr, und lässt Ihnen die Wahl bis ${b.wh}. Der Motor ist bei beiden ein Bosch Performance Line mit ${a.nm}, geschaltet wird stufenlos mit einer Enviolo-Nabe. Der Unterschied liegt im Antrieb dahinter: Urban Arrow nimmt eine Kette, Gazelle einen Riemen, der kein Öl braucht. Beim Gewicht nennt Urban Arrow ${a.kg}, Gazelle ${b.kg} ohne Akku; leicht ist keines, und beide gehören auf einen ebenerdigen Platz. Die Box des Family besteht aus Schaum, der Stöße dämpft und Kanten verzeiht. Beim Makki Load sind Rahmen, Box und Motor aus einem Stück gedacht. Das Family nimmt laut Hersteller bis zu drei Kinder mit und darf insgesamt ${a.zgg} wiegen, Gazelle nennt auf der Produktseite kein zulässiges Gesamtgewicht.`; },
+    faqs: (H) => { return [
+      { q: 'Wie viele Kinder passen ins Family und wie viele ins Makki Load?', a: `Urban Arrow spricht von bis zu drei Kindern in der Box, mit der passenden Zusatzbank. Beim Makki Load sitzen üblicherweise zwei Kinder nebeneinander; die genaue Freigabe nennt der Händler mit der Betriebsanleitung. Messen Sie die Box mit Ihren Kindern darin, Helm auf dem Kopf, und denken Sie zwei Jahre voraus. Kinder wachsen schneller, als ein Lastenrad abbezahlt ist.` },
+      { q: 'Riemen oder Kette am Boxrad: was hält länger?', a: `Ein Riemen rostet nicht, braucht kein Öl und läuft leise. Bei einem Rad, das das ganze Jahr draußen steht, ist das ein echter Vorteil. Eine Kette ist billiger, überall zu bekommen und lässt sich unterwegs flicken. Sie muss bei einem schweren Rad aber regelmäßig gepflegt und getauscht werden. Wer wenig Lust auf Wartung hat, zahlt für den Riemen gern etwas mehr.` },
+      { q: 'Bekommt ein Familienbetrieb für diese Räder einen Zuschuss?', a: `Der Bund fördert E-Lastenräder nur für Unternehmen, Freiberufler und öffentliche Körperschaften, und nur für den Transport von Gütern. Das Rad braucht dafür mindestens ${H.num(H.P.foerderung.bafa_zgg_min)} Kilogramm zulässiges Gesamtgewicht; das Family erfüllt das. Wer damit die eigenen Kinder fährt, bekommt nichts. Für private Käufer zahlen nur einzelne Städte, die Liste steht auf unserer Seite zur Förderung.` },
+      { q: 'Kommt man mit einem Boxrad durch normale Haustüren?', a: `Meist ist die Breite kein Problem, die Länge schon. Beide Räder sind deutlich länger als ein gewöhnliches Fahrrad und brauchen Platz zum Wenden. Durch einen geraden Flur geht es, um eine Ecke im Treppenhaus nicht. Messen Sie Tür, Flur und Abstellplatz, bevor Sie bestellen, und fragen Sie die Hausverwaltung, ob das Rad im Hof stehen darf.` },
+    ]; },
+    body: (H) => { const { b } = paar(H, A, B); return `<h2>Der erste Kilometer</h2>
+<p>Ein Boxrad lenkt über ein Gestänge, das Vorderrad liegt weit vor Ihnen. Die ersten hundert Meter wirken wackelig, nach einer Viertelstunde fährt fast jeder sicher. Üben Sie auf einem leeren Parkplatz, erst ohne Kinder, dann mit Einkauf. Achten Sie beim Vergleich darauf, wie leicht sich das Rad auf den Ständer ziehen lässt, denn das tun Sie mehrmals am Tag.</p>
+<h2>Regenverdeck, Bank, Gurte</h2>
+<p>Das Zubehör entscheidet oft über den wahren Preis. Das Makki Load auf unserem Foto trägt ein Verdeck; was davon im Preis enthalten ist, steht im Angebot des Händlers. Beim Family kaufen viele Verdeck und zweite Bank dazu. Lassen Sie sich beide Räder mit genau der Ausstattung anbieten, die Sie brauchen, und vergleichen Sie erst dann die Summe.</p>
+<h2>Akku: klein anfangen oder groß bestellen?</h2>
+<p>Für die Runde aus Kita, Arbeit und Supermarkt reicht ein kleiner Akku ein paar Tage. Hügel, Kälte und drei Kinder verkürzen das spürbar. Beim Makki Load können Sie gleich den großen Akku mit ${b.wh} nehmen, das kostet laut Gazelle einige Hundert Euro mehr. Nachträglich ist ein zweiter Akku fast immer teurer. Wer täglich weite Wege fährt, plant ihn besser von Anfang an ein.</p>`; },
+  },
+});

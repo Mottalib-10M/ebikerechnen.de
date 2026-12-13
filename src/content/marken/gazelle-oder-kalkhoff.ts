@@ -1,0 +1,26 @@
+import { defineDe } from '../../lib/guide-types';
+import { zwei } from './_m';
+const A = 'gazelle', B = 'kalkhoff';
+export default defineDe({
+  id: 'gazelle-oder-kalkhoff', kind: 'marken', marken: [A, B], modelle: ['gazelle-makki-load', 'kalkhoff-image-3-advance'], sources: ['marke_gazelle', 'marke_kalkhoff', 'bosch_drive_units'], related: ['gazelle-e-bike', 'kalkhoff-e-bike', 'city-e-bike', 'e-bike-damen'],
+  de: {
+    nav: 'Gazelle oder Kalkhoff', card: 'Hollandrad oder Stadtrad aus Cloppenburg: Preise, Einstieg, Schaltung.',
+    title: 'Gazelle oder Kalkhoff: das bessere E-Bike für die Stadt?',
+    description: 'Gazelle oder Kalkhoff: zwei Marken für bequeme E-Bikes mit tiefem Einstieg. Alle Reihen mit Preis, Motor und Akku nebeneinander, und wann welche besser passt.',
+    h1: 'Gazelle oder Kalkhoff: welches Komfortrad für den Alltag?', h2: 'Gazelle oder Kalkhoff: viele kleine Reihen gegen drei große',
+    intro: 'Aufrecht sitzen, leicht aufsteigen, wenig warten: Gazelle und Kalkhoff bauen E-Bikes für denselben Wunsch. Die Unterschiede liegen bei Auswahl, Motoren und im oberen Preisbereich.',
+    resume: (H) => { const { a, b } = zwei(H, A, B); return `Beide Marken stehen für bequeme Räder, und beim Einstiegspreis liegen sie mit jeweils ${a.ab} genau gleichauf. Danach trennen sich die Wege. Die niederländische Marke Gazelle verteilt ihr Angebot auf ${a.n} Reihen, vom schlichten Stadtrad Curb bis zum Lastenrad Cabby. Kalkhoff bündelt alles in ${b.n} Reihen, bietet darin aber viele Ausstattungen. Einen tiefen Einstieg gibt es bei beiden in jeder Reihe. Beim Motor setzt Kalkhoff ganz auf Bosch, Gazelle mischt Bosch und Shimano. Der größte Akku fasst bei beiden ${a.akku}. Nach oben reicht Gazelle bis ${a.bis}, weil dort die Lastenräder stehen, Kalkhoff bis ${b.bis}. Wer ein klassisches Hollandrad mit Kettenkasten und Nabenschaltung sucht, findet bei Gazelle mehr Charakter. Wer ein sportlicheres Rad mit Federgabel und kräftigem Motor möchte, wird eher bei Kalkhoff fündig. Beide fahren höchstens mit Unterstützung bis 25 km/h, ein Versicherungskennzeichen brauchen Sie also nicht.`; },
+    faqs: (H) => { const { a, b } = zwei(H, A, B); return [
+      { q: 'Welche Marke eignet sich besser für ältere Fahrer?', a: `Beide, denn beide bieten in jeder Reihe Rahmen mit tiefem Durchstieg. Gazelle hat mehrere Modelle mit sehr aufrechter Haltung und geschlossener Kette, bei denen man sich kaum bücken muss. Kalkhoff punktet mit kräftigen Motoren und gut ablesbaren Displays. Achten Sie auf das Gewicht: Komfort wiegt, und ein schweres Rad muss man rangieren können. Testen Sie auch das Absteigen mit vollem Korb.` },
+      { q: 'Shimano-Motor im Gazelle oder Bosch im Kalkhoff: was ist im Alltag besser?', a: `Im Alltag merken Sie vor allem, wie sanft der Motor einsetzt. Shimano-Antriebe in den Gazelle-Reihen Bloom, Chamonix und Easyflow arbeiten eng mit der Nabenschaltung zusammen. Bosch ist in mehr Werkstätten zu Hause und bietet mehr Auswahl bei Displays. Für kurze Wege genügt beides. Entscheiden Sie nach Probefahrt und danach, welche Marke Ihr Händler um die Ecke repariert.` },
+      { q: 'Gibt es von Gazelle und Kalkhoff Räder zum Transport von Kindern?', a: `Gazelle ja: Das Makki mit Box oder Längsträger kostet ab ${a.r('Makki').von}, das Cabby mit weicher Faltbox ab ${a.r('Cabby').von}. Kalkhoff führt kein Lastenrad, trägt aber auf vielen Modellen einen Kindersitz. Prüfen Sie vorher, was der Gepäckträger laut Hersteller aushält. Mit zwei kleinen Kindern ist ein Lastenrad oder ein Anhänger die sicherere Lösung.` },
+      { q: 'Wie viel Akku braucht man bei einem Komfortrad?', a: `Für Einkäufe und kurze Besuche reicht der kleinste Akku im Programm mehrere Tage. Wer täglich pendelt oder im Winter fährt, nimmt eine Stufe größer, weil Kälte Reichweite kostet. Der größte Akku lohnt sich erst für Tagestouren. Er macht das Rad schwerer und teurer. Besser ist oft ein zweites Ladegerät am Arbeitsplatz, das kostet einen Bruchteil davon.` },
+    ]; },
+    body: (H) => { const { a, b } = zwei(H, A, B); return `<h2>Drei typische Paare aus dem Laden</h2>
+<p>Curb gegen Image mit Nabenmotor: zwei leise Stadträder für flache Gegenden, beide zum selben Einstiegspreis. Arroyo ab ${a.r('Arroyo').von} gegen Image mit Mittelmotor: das häufigste Duell, hier entscheidet die Sitzposition. Ultimate ab ${a.r('Ultimate').von} gegen Endeavour: zwei Räder für Pendler, wobei das Kalkhoff in den mittleren Ausstattungen meist günstiger liegt.</p>
+<h2>Riemen, Kette, Nabe</h2>
+<p>Beide Marken verkaufen Versionen mit Nabenschaltung. Sie schaltet im Stand, sitzt geschützt im Hinterrad und braucht kaum Pflege, das passt zum Stadtverkehr. Mit Riemen statt Kette bleiben auch die Hosen sauber. Eine Kettenschaltung ist leichter und am Berg feiner abgestuft. Wenn Sie in hügeligem Gelände wohnen, nehmen Sie die Kettenschaltung auch dann, wenn sie öfter gereinigt werden will.</p>
+<h2>Auf das Datum achten</h2>
+<p>Komforträder ändern sich selten von Jahr zu Jahr. Ein Vorjahresmodell mit demselben Motor ist deshalb fast immer ein guter Kauf. Lassen Sie sich nur bestätigen, dass der Akku nicht jahrelang ungeladen im Lager lag. Wie Sie das prüfen, steht auf der Seite zum ${H.a('e-bike-akku', 'E-Bike-Akku')}.</p>`; },
+  },
+});

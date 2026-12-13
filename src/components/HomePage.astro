@@ -11,7 +11,7 @@ import { label } from '../i18n/nav';
 import { helpers } from '../lib/helpers';
 import { P } from '../lib/engine/params';
 import { MODELLE, modell } from '../lib/engine/modelle';
-import { DUELLE } from '../lib/duelle';
+import { DUELLE, MARKENDUELLE } from '../lib/duelle';
 import { radHref } from '../lib/rad-link';
 import { AUTHOR_NAME } from '../data/site-config';
 import { faqSchema, organizationSchema, websiteSchema, webPageSchema } from '../lib/seo';
@@ -35,11 +35,11 @@ const bedarf: Array<[string, string, string, string]> = [
   ['lastenrad', 'urban-arrow-family', de ? 'Kinder und Einkauf' : 'Children and shopping', de ? 'Lastenräder' : 'Cargo bikes'],
   ['e-bike-guenstig', 'tern-quick-haul', de ? 'Kleines Budget' : 'Small budget', de ? 'Günstige E-Bikes' : 'Budget e-bikes'],
   ['e-bike-damen', 'kalkhoff-image-3-advance', de ? 'Tiefer Einstieg' : 'Low step-through', de ? 'Zum leichten Aufsteigen' : 'Easy to get on'],
-  ['e-bike-herren', 'specialized-turbo-tero', de ? 'Hohe Zuladung' : 'High payload', de ? 'Für schwere Fahrer und Gepäck' : 'For heavy riders and luggage'],
+  ['e-bike-klapprad', 'brompton-electric-g-line', de ? 'Zug und Wohnmobil' : 'Train and camper', de ? 'Klapp- und Kompakträder' : 'Folding and compact bikes'],
   ['s-pedelec', 'stromer-st5', de ? 'Schneller als 25 km/h' : 'Faster than 25 km/h', 'S-Pedelec'],
 ];
 const chips: Array<[string, string]> = [2500, 3500, 4500].map((g): [string, string] => [`${katalog}?preis=${g}`, de ? `bis ${H.eur(g)}` : `up to ${H.eur(g)}`]);
-chips.push([route('lastenrad', lang), de ? 'Lastenrad' : 'Cargo bike'], [`${katalog}?kat=kompakt`, de ? 'Kompaktrad' : 'Compact bike'], [route('trekking-e-bike', lang), 'Trekking'], [route('e-mtb', lang), 'E-MTB'], [`${katalog}?tief=1`, de ? 'Tiefer Einstieg' : 'Low step-through']);
+chips.push([route('lastenrad', lang), de ? 'Lastenrad' : 'Cargo bike'], [route('e-bike-klapprad', lang), de ? 'Klapprad' : 'Folding bike'], [route('trekking-e-bike', lang), 'Trekking'], [route('e-mtb', lang), 'E-MTB'], [`${katalog}?tief=1`, de ? 'Tiefer Einstieg' : 'Low step-through']);
 const werkzeuge: Array<[string, string, string]> = [
   ['dienstrad-rechner', de ? 'Dienstrad netto' : 'Company bike, net', de ? 'Was die Leasingrate vom Gehalt wirklich nimmt, mit Übernahme' : 'What the lease rate really takes from your pay, with the buy-out'],
   ['e-bike-vergleich', de ? 'Eigenes Duell' : 'Your own duel', de ? 'Zwei oder drei Räder nach Datenblatt nebeneinander' : 'Two or three bikes side by side by data sheet'],
@@ -81,6 +81,8 @@ const ratgeber = ['e-bike-kaufen', 'e-bike-leasing', 'e-bike-gebraucht', 'e-bike
   {de && <section class="mt-12" aria-labelledby="duelle" data-chrome>
     <div class="kopfzeile"><h2 id="duelle">Duelle nach Datenblatt</h2><a href={route('e-bike-vergleich', lang)}>Eigenes Duell</a></div>
     <div class="paare">{DUELLE.slice(0, 6).map((d) => <PaarKarte d={d} />)}</div>
+    <p class="mb-2 mt-6 font-semibold text-navy-900">Marke gegen Marke</p>
+    <div class="marken">{MARKENDUELLE.map((d) => <a href={d.href}>{d.titel}</a>)}</div>
     <p class="mb-2 mt-6 font-semibold text-navy-900">Alle weiteren Duelle</p>
     <ul class="m-0 grid list-none gap-x-8 gap-y-1 p-0 sm:grid-cols-2">{DUELLE.slice(6).map((d) => <li><a href={d.href} class="block py-1.5 text-accent-700 underline">{d.ms.map((m) => m.name).join(' gegen ')}</a></li>)}</ul>
   </section>}

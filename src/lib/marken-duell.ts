@@ -1,8 +1,6 @@
 /** « Marke A oder Marke B » : Zahlen aus den Reihen der deutschen Hersteller-Websites (data/marken.json). */
 import { MARKEN, type Familie } from './engine';
 import { formatMoney, formatNumber } from './format';
-import { DE_PAGES } from './guides';
-import { route } from '../i18n/routes';
 type Marke = { key: string; name: string; familien: Familie[] };
 const eur = (n: number) => formatMoney(n, 0, 'de'), num = (n: number) => formatNumber(n, 0, 'de');
 export const marke = (key: string): Marke => { const m = MARKEN.find((x) => x.key === key); if (!m) throw new Error(`Marke ${key} fehlt`); return m; };
@@ -41,5 +39,3 @@ export function fuerWenMarken(keys: string[]): Array<[string, string]> {
     return [m.name, p.length ? `wenn ${p.join(', oder wenn ')}.` : 'wenn Ihnen Händler, Probefahrt und Ausstattung mehr sagen als der Einstiegspreis; bei den Radtypen deckt die andere Marke dasselbe ab.'];
   });
 }
-export interface MarkenEintrag { id: string; titel: string; href: string; keys: string[] }
-export const MARKENDUELLE: MarkenEintrag[] = DE_PAGES.filter((p) => p.kind === 'marken').map((p) => ({ id: p.id, titel: p.de.nav, href: route(p.id, 'de'), keys: p.marken! }));

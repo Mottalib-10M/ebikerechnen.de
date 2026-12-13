@@ -1,0 +1,26 @@
+import { defineDe } from '../../lib/guide-types';
+import { paar } from './_h';
+const A = 'kalkhoff-entice-3', B = 'kalkhoff-image-3-advance';
+export default defineDe({
+  id: 'kalkhoff-entice-3-gegen-image-3', kind: 'duell', modelle: [A, B], sources: ['marke_kalkhoff', 'bosch_drive_units'], related: ['kalkhoff-e-bike', 'kalkhoff-entice-3', 'city-e-bike', 'cube-oder-kalkhoff'],
+  de: {
+    nav: 'Kalkhoff Entice 3 gegen Image 3', card: 'Gleicher Preis, anderes Rad: Schotter oder Stadt bei Kalkhoff.',
+    title: 'Kalkhoff Entice 3 oder Image 3 Advance: gleicher Preis',
+    description: 'Kalkhoff Entice 3 oder Image 3 Advance: beide Räder kosten gleich viel. Motor, Schaltung, Sitzposition und Gewicht im Vergleich, und für welche Wege sie passen.',
+    h1: 'Kalkhoff Entice 3 oder Image 3 Advance?', h2: 'Gleicher Preis, anderer Charakter: Entice und Image im Vergleich',
+    intro: 'Kalkhoff Entice 3 oder Image 3 Advance? Zum selben Listenpreis gibt es ein Rad für Schotter und eines für die Stadt. Der Unterschied steckt in Motor, Schaltung und Haltung, nicht im Preisschild.',
+    resume: (H) => { const { a, b } = paar(H, A, B); return `Selten ist ein Vergleich so sauber: Das Entice 3 und das Image 3 Advance kosten beide ab ${a.p} und haben beide einen Akku mit ${a.whk}. Trotzdem sind es zwei verschiedene Räder. Das Entice fährt mit der Bosch Performance Line CX, die laut Kalkhoff ${a.nm} liefert, auf breiten Reifen und mit Federgabel. Das Image begnügt sich mit der Performance Line und ${b.nm}, setzt Sie dafür aufrechter hin und schaltet mit einer Nabe mit fünf Gängen. Beim Gewicht trennt sie wenig: ${a.kg} gegen ${b.kg}, wobei Kalkhoff das Image in Größe L wiegt. Für beide gibt es Rahmen mit tiefem Einstieg und einen Träger für siebenundzwanzig Kilogramm. Wer täglich über Feldwege fährt, Steigungen im Alltag hat oder am Wochenende Ausflüge macht, ist mit dem Entice besser bedient. Wer in der Stadt wohnt, oft anhält, im Stand schalten will und selten putzt, nimmt das Image. Das Geld ist kein Argument, die Wege sind es.`; },
+    faqs: (H) => { const { a } = paar(H, A, B); return [
+      { q: 'Warum kostet das Kalkhoff Entice mit stärkerem Motor nicht mehr als das Image?', a: `Weil der Preis aus vielen Teilen entsteht. Beim Entice steckt er im kräftigeren Motor und der Federgabel, die Kettenschaltung ist dafür einfach. Beim Image bezahlen Sie die Nabenschaltung, die Verkleidung der Kette und die Ausstattung für die Stadt. Vergleichen Sie auch die nächsthöheren Versionen, dort verschiebt sich das Verhältnis, und der Riemenantrieb kommt ins Spiel.` },
+      { q: 'Ist eine Nabe mit fünf Gängen in hügeliger Gegend genug?', a: `Für sanfte Hügel ja, weil der Motor einen Teil der Arbeit übernimmt. Wird es lang und steil, fehlt ein leichter Berggang, und die Nabe mag es nicht, unter voller Last geschaltet zu werden. Nehmen Sie kurz den Druck vom Pedal, dann klappt es. Wohnen Sie im Mittelgebirge, ist die Kettenschaltung des Entice mit neun Gängen die bessere Wahl.` },
+      { q: 'Entice M oder L: was gilt zwischen zwei Größen?', a: `Kalkhoff nennt für Größe M Menschen von ${H.num(a.m.groessen[0].von)} bis ${H.num(a.m.groessen[0].bis)} Zentimetern und für L von ${H.num(a.m.groessen[1].von)} bis ${H.num(a.m.groessen[1].bis)}. Im Überschneidungsbereich entscheidet die Beinlänge. Nehmen Sie im Zweifel den kleineren Rahmen, er lässt sich leichter beherrschen, und ziehen Sie den Sattel höher. Für das Image fragen Sie beim Händler nach der Größentabelle der Version.` },
+      { q: 'Lohnt sich statt Entice oder Image ein Endeavour?', a: `Das Endeavour liegt genau dazwischen: ein Trekkingrad mit schmaleren Reifen als das Entice und sportlicherer Haltung als das Image. Für lange Pendelstrecken auf Asphalt ist es oft die beste Antwort. Wir zeigen es hier nicht im Duell, weil uns ein freies Foto des aktuellen Modells fehlt. Preise und Motoren stehen in der Tabelle auf unserer Kalkhoff-Seite.` },
+    ]; },
+    body: (H) => { const { a } = paar(H, A, B); return `<h2>Eine Woche mit jedem Rad</h2>
+<p>Montag bis Freitag acht Kilometer ins Büro, dreimal einkaufen, samstags an den See: Auf dem Image sitzen Sie bequem, sehen den Verkehr gut und schalten an jeder Ampel im Stand zurück. Der Weg zum See über den Waldweg wird holprig. Auf dem Entice ist der Waldweg der schönste Teil der Woche, dafür müssen Sie vor der Ampel rechtzeitig herunterschalten und die Kette gelegentlich pflegen.</p>
+<h2>Was Sie beim Händler ausprobieren sollten</h2>
+<p>Fahren Sie beide Räder eine Bordsteinkante hinauf und eine Steigung hoch. Achten Sie darauf, wie hart der Motor einsetzt, der CX im Entice packt kräftiger zu. Stellen Sie sich beim Absteigen auf beide Füße, das zeigt, ob der Rahmen passt. Und heben Sie das Hinterrad einmal an: Beide wiegen mehr als siebenundzwanzig Kilogramm, allein in den Keller tragen will sie niemand.</p>
+<h2>Wer noch warten kann</h2>
+<p>Die Modelle eines Jahrgangs werden im Herbst und Winter oft günstiger. Weil sich Entice und Image von Jahr zu Jahr nur in Details ändern, machen Sie mit einem Lagerrad selten etwas falsch. Über den ${H.a('dienstrad-rechner', 'Dienstrad-Rechner')} sehen Sie, was dasselbe Rad netto im Monat kostet, wenn Ihr Arbeitgeber mitmacht.</p>`; },
+  },
+});
