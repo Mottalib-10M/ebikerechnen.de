@@ -8,5 +8,6 @@ export function raeder(l: NonNullable<PageDef['liste']>) {
   const ms = MODELLE.filter((m) => typ(m) && (!marke || m.marke === marke) && (!l.max || m.preis_ab <= l.max) && (!l.tief || m.tiefeinsteiger));
   if (ms.length >= 4 || !l.marke) return { ms, marke, vergleich: [] as Modell[] };
   const kat: Kategorie[] = { haibike: ['emtb', 'suv'], cube: ['emtb', 'trekking'], kalkhoff: ['trekking'] }[l.marke] as Kategorie[] ?? ['city'];
-  return { ms, marke, vergleich: MODELLE.filter((m) => m.marke !== marke && m.kategorie.includes(kat[0])).concat(MODELLE.filter((m) => m.marke !== marke && !m.kategorie.includes(kat[0]) && m.kategorie.some((k) => kat.includes(k)))).slice(0, 8 - ms.length) };
+  const andere = MODELLE.filter((m) => m.marke !== marke && !m.kategorie.includes('klapprad'));
+  return { ms, marke, vergleich: andere.filter((m) => m.kategorie.includes(kat[0])).concat(andere.filter((m) => !m.kategorie.includes(kat[0]) && m.kategorie.some((k) => kat.includes(k)))).slice(0, 8 - ms.length) };
 }
