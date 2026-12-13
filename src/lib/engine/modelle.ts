@@ -10,6 +10,8 @@ export interface Modell {
   /** Reichweite laut Hersteller in km (höchster genannter Wert) ; 0 = nicht angegeben. */
   reichweite?: number;
   preis_ab: number; preis_bis: number; motor: string; nm: number; kmh: number; wh: number[];
+  /** Nur bei mehreren Akkus : Wh zum Preis « ab » (0 = unbekannt) und was die anderen Akkus kosten. */
+  wh_ab?: number; wh_info?: { de: string; en: string };
   gewicht: number; gewicht_info: { de: string; en: string }; zgg: number; tiefeinsteiger: boolean;
   groessen: Groesse[]; antrieb: { de: string; en: string }; extra: { de: string; en: string };
   quelle: string; gelesen: string;
@@ -18,8 +20,10 @@ export interface Modell {
 export const MODELLE = (data as unknown as { modelle: Modell[] }).modelle;
 export const modell = (id: string) => MODELLE.find((m) => m.id === id);
 
-/** Größter Akku der Reihe in Wh ; 0 = nicht angegeben. */
-export const akkuMax = (m: Modell) => (m.wh.length ? Math.max(...m.wh) : 0);
+/** Akku der Version zum Preis « ab » in Wh ; 0 = nicht angegeben oder vom Hersteller keinem Preis zugeordnet. Nie der größte Akku neben dem kleinsten Preis. */
+export const akkuAb = (m: Modell) => (m.wh.length === 1 ? m.wh[0] : m.wh_ab ?? 0);
+/** Wert zum Filtern und Sortieren : ohne Zuordnung zählt der kleinste angebotene Akku. */
+export const akkuSicher = (m: Modell) => akkuAb(m) || Math.min(...(m.wh.length ? m.wh : [0]));
 
 /** Zuladung : was Fahrer, Gepäck, Kinder noch wiegen dürfen. */
 export function zuladung(m: Modell, fahrer: number, gepaeck: number) {

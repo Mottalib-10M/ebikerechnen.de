@@ -1,7 +1,7 @@
 ---
 /** Kopf und Zahlen einer Modellseite : großes Foto mit Bildnachweis, Kurzdaten, Vergleichsfeld. */
-import { modell, akkuMax, MODELLE } from '../lib/engine/modelle';
-import { frei, preisText } from '../lib/duell';
+import { modell, MODELLE } from '../lib/engine/modelle';
+import { frei, preisText, akkuText } from '../lib/duell';
 import { helpers } from '../lib/helpers';
 import { route, type Locale } from '../i18n/routes';
 interface Props { id: string; lang: Locale }
@@ -10,7 +10,7 @@ const m = modell(id)!, H = helpers(lang), de = lang === 'de', na = de ? 'k. A.' 
 const andere = MODELLE.filter((x) => x.id !== id).sort((a, b) => a.name.localeCompare(b.name, 'de'));
 const kurz: Array<[string, string]> = [
   [de ? 'Preisempfehlung' : 'List price', preisText(m, lang)],
-  [de ? 'Akku' : 'Battery', akkuMax(m) ? `${m.wh.length > 1 ? (de ? 'bis ' : 'up to ') : ''}${H.num(akkuMax(m))} Wh` : na],
+  [de ? 'Akku' : 'Battery', akkuText(m, lang) || na],
   [de ? 'Gewicht' : 'Weight', m.gewicht ? `${H.num(m.gewicht, 1)} kg` : na],
   [de ? 'Drehmoment' : 'Torque', m.nm ? `${H.num(m.nm)} Nm` : na],
   frei(m) ? [de ? 'Für Fahrer und Gepäck' : 'For rider and luggage', `${H.num(frei(m))} kg`] : [de ? 'Unterstützung bis' : 'Assists up to', `${H.num(m.kmh)} km/h`],

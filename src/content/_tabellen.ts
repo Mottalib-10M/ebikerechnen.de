@@ -1,4 +1,5 @@
 /** Tableaux communs aux pages de type, de marque et de modèle, tirés des données (aucun chiffre écrit à la main). */
+import { akkuText } from '../lib/duell';
 import type { Helpers } from '../lib/guide-types';
 type Fam = { name: string; kategorie: string[]; preis_von: number; preis_bis: number; nur_ab: boolean; motoren: string[]; wh: number[]; tief: boolean | null; s45: boolean | null };
 const preis = (H: Helpers, f: Fam) => (f.preis_von === f.preis_bis || f.nur_ab ? `${H.lang === 'de' ? 'ab' : 'from'} ${H.eur(f.preis_von)}` : `${H.eur(f.preis_von)} – ${H.eur(f.preis_bis)}`);
@@ -21,6 +22,6 @@ export function modelle(H: Helpers, kategorie?: string) {
   const de = H.lang === 'de';
   const ms = H.M.MODELLE.filter((m) => !kategorie || m.kategorie.includes(kategorie as never));
   return H.table([de ? 'Modell' : 'Model', de ? 'Preis ab' : 'Price from', de ? 'Drehmoment' : 'Torque', de ? 'Akku' : 'Battery', de ? 'Zul. Gesamtgewicht' : 'Perm. total weight'],
-    ms.map((m) => [H.a(m.seite, m.name), H.eur(m.preis_ab), `${H.num(m.nm)} Nm`, `${H.num(Math.max(...m.wh))} Wh`, m.zgg > 0 ? `${H.num(m.zgg)} kg` : (de ? 'k. A.' : 'n/a')]),
+    ms.map((m) => [H.a(m.seite, m.name), H.eur(m.preis_ab), `${H.num(m.nm)} Nm`, akkuText(m, de ? 'de' : 'en'), m.zgg > 0 ? `${H.num(m.zgg)} kg` : (de ? 'k. A.' : 'n/a')]),
     de ? 'Modelle mit Datenblatt und Foto auf dieser Website.' : 'Models with a data sheet and photo on this website.', ['l', 'r', 'r', 'r', 'r']);
 }

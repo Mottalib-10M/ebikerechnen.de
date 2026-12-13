@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { MODELLE, modell, type Modell } from './engine/modelle';
-import { vorsprung, fuerWen, zeilen, frei, gleichauf } from './duell';
+import { akkuAb } from './engine/modelle';
+import { akkuText, vorsprung, fuerWen, zeilen, frei, gleichauf } from './duell';
 const a = { ...MODELLE[0], id: 'a', preis_ab: 3000, preis_bis: 3000, wh: [500], gewicht: 20, nm: 60, zgg: 150 } as Modell;
 const b = { ...a, id: 'b', preis_ab: 4000, preis_bis: 4000, wh: [500], gewicht: 0, nm: 85 } as Modell;
 describe('Duell', () => {
@@ -12,6 +13,21 @@ describe('Duell', () => {
   it('fehlende Werte heißen « nicht angegeben »', () => { expect(zeilen([a, b], 'de').find((z) => z[0] === 'Gewicht')![2]).toBe('nicht angegeben'); expect(frei(b)).toBe(0); });
   it('unter 5 % Abstand kein Sieger, sondern gleichauf', () => { const c = { ...a, id: 'c', gewicht: 20.8 } as Modell; expect(vorsprung([a, c], 'de')).toEqual([]); expect(gleichauf([a, c], 'de').join()).toContain('Gewicht (20 kg und 20,8 kg)'); });
   it('für wen', () => expect(fuerWen([a, b], 'de')[0][1]).toMatch(/^wenn der Preis zählt/));
+  const rat = (x: string, y: string, l: 'de' | 'en' = 'de') => fuerWen([modell(x)!, modell(y)!], l).map(([, t]) => t).join(' ');
+  it('kein Rat zu langen Strecken oder zum Tragen, wenn Abstand oder Niveau nicht reichen', () => {
+    expect(rat('ca-go-cs150', 'tern-quick-haul-long')).not.toMatch(/lange Strecken|laden|tragen/);
+    expect(rat('ca-go-cs150', 'tern-quick-haul-long', 'en')).not.toMatch(/long distances|charge|carry or lift/);
+    for (const x of MODELLE) for (const y of MODELLE) if (x.id !== y.id) for (const [m, t] of fuerWen([x, y], 'de')) {
+      if (t.includes('oft tragen')) expect(m.gewicht, `${x.id}/${y.id}`).toBeLessThan(20);
+      if (t.includes('lange Strecken')) expect(m.reichweite ?? 0, `${x.id}/${y.id}`).toBeGreaterThanOrEqual(100);
+    }
+  });
+  it('rät weiter, wenn es stimmt', () => { expect(rat('brompton-electric-g-line', 'isy-n38')).toContain('oft tragen'); });
+  it('mehrere Akkus : der zum Preis « ab » zählt, unbekannt = kein Urteil', () => {
+    for (const m of MODELLE) if (m.wh.length > 1) { expect(m.wh_ab === 0 || m.wh.includes(m.wh_ab!), m.id).toBe(true); expect(m.wh_info?.en, m.id).toBeTruthy(); }
+    expect(akkuText(modell('tern-gsd')!, 'de')).toBe('500 Wh'); expect(akkuAb(modell('canyon-pathlite-on-7-suv')!)).toBe(0);
+    expect(vorsprung([modell('canyon-pathlite-on-7-suv')!, modell('kalkhoff-image-3-advance')!], 'de').some((v) => v.id === 'akku')).toBe(false);
+  });
   it('Daten : Kennung eindeutig, Preis, Quelle, Foto und Lizenz vorhanden', () => {
     expect(new Set(MODELLE.map((m) => m.id)).size).toBe(MODELLE.length);
     for (const m of MODELLE) {

@@ -1,8 +1,7 @@
 /** « Alle E-Bikes » : texte du catalogue complet, dans les deux langues. */
 import type { PageText, Helpers } from '../lib/guide-types';
-import { akkuMax } from '../lib/engine/modelle';
 const st = (H: Helpers) => { const ms = H.M.MODELLE, g = ms.filter((m) => m.gewicht > 0), kg = [...g].sort((a, b) => a.gewicht - b.gewicht), p = [...ms].sort((a, b) => a.preis_ab - b.preis_ab);
-  return { n: H.num(ms.length), marken: H.num(new Set(ms.map((m) => m.marke)).size), p0: p[0], p1: p[p.length - 1], mitte: H.eur(p[Math.floor(p.length / 2)].preis_ab), leicht: kg[0], akku: H.num(Math.max(...ms.map(akkuMax))), ohne: H.num(ms.length - g.length) }; };
+  return { n: H.num(ms.length), marken: H.num(new Set(ms.map((m) => m.marke)).size), p0: p[0], p1: p[p.length - 1], mitte: H.eur(p[Math.floor(p.length / 2)].preis_ab), leicht: kg[0], akku: H.num(Math.max(...ms.flatMap((m) => m.wh))), ohne: H.num(ms.length - g.length) }; };
 export const KATALOG: { de: PageText; en: PageText } = {
   de: {
     slug: 'e-bike-modelle', nav: 'Alle E-Bikes', card: 'Alle Räder mit Foto, Preis, Akku und Gewicht zum Filtern.',

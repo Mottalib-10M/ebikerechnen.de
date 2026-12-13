@@ -1,7 +1,7 @@
 /** Duell zweier Modelle : Tabelle, Vorsprung je Kriterium und « für wen », nur aus den Datenblättern. Dieselbe Funktion
  *  für die geschriebenen Duelle (Build) und « Ihr eigenes Duell » (Browser). Fehlt ein Wert bei einem Modell, wird das
  *  Kriterium nicht entschieden. */
-import { MODELLE, akkuMax, type Modell } from './engine/modelle';
+import { MODELLE, akkuAb, type Modell } from './engine/modelle';
 import { formatMoney, formatNumber, formatDecimal } from './format';
 
 export type L = 'de' | 'en';
@@ -14,12 +14,15 @@ export const preisText = (m: Modell, l: L) => (m.preis_bis > m.preis_ab ? `${eur
 /** Was nach Abzug des Rads vom zulässigen Gesamtgewicht für Fahrer und Gepäck bleibt. */
 export const frei = (m: Modell) => (m.zgg > 0 && m.gewicht > 0 ? m.zgg - m.gewicht : 0);
 
+/** « 500 Wh » zum Preis « ab » ; ist er keinem Akku zugeordnet, « 600 oder 800 Wh » ; '' = nicht angegeben. */
+export const akkuText = (m: Modell, l: L) => (akkuAb(m) ? `${num(akkuAb(m), l)} Wh` : m.wh.length ? `${m.wh.map((w) => num(w, l)).join(T(l, ' oder ', ' or '))} Wh` : '');
+
 /** Datenblatt eines Modells : [Angabe, Wert]. */
 export function datenblatt(m: Modell, l: L): Array<[string, string]> {
   return [
     [T(l, 'Preisempfehlung', 'List price'), preisText(m, l)],
     ['Motor', m.nm > 0 ? `${m.motor}, ${T(l, 'bis', 'up to')} ${num(m.nm, l)} Nm` : m.motor],
-    [T(l, 'Akku', 'Battery'), m.wh.length ? m.wh.map((w) => `${num(w, l)} Wh`).join(' / ') : fehlt(l)],
+    [T(l, 'Akku', 'Battery'), m.wh.length ? [akkuText(m, l), m.wh_info?.[l]].filter(Boolean).join('; ') : fehlt(l)],
     [T(l, 'Reichweite laut Hersteller bis', 'Maker’s range up to'), k(m.reichweite ?? 0, l, 'km')],
     [T(l, 'Gewicht', 'Weight'), k(m.gewicht, l, 'kg', 1)],
     [T(l, 'Zulässiges Gesamtgewicht', 'Permissible total weight'), k(m.zgg, l, 'kg')],
@@ -34,23 +37,26 @@ export function zeilen(ms: Modell[], l: L): Array<[string, ...string[]]> {
   return d[0].map(([a], i) => [a, ...d.map((x) => x[i][1])]);
 }
 
-/** Unter 5 % Abstand ist ein Rad nicht « leichter » oder « stärker » ; der Preis zählt immer. */
-const knapp = (id: string, w: number[]) => id !== 'preis' && Math.max(...w) / Math.min(...w) < 1.05;
+/** Mindestabstand, ab dem ein Rad « vorn » liegt ; darunter : kein klarer Unterschied, weder Kachel noch Rat. */
+const ABSTAND: Record<string, number> = { preis: 0.03, akku: 0.15, gewicht: 0.1, nm: 0.1, frei: 0.1 };
+const knapp = (id: string, w: number[]) => (Math.max(...w) - Math.min(...w)) / Math.max(...w) < ABSTAND[id];
 const NAME: Record<string, [string, string]> = { preis: ['Preis', 'Price'], akku: ['Akku', 'Battery'], gewicht: ['Gewicht', 'Weight'], nm: ['Drehmoment', 'Torque'], frei: ['Zuladung', 'Payload'] };
-/** Kriterien ohne Sieger : beide Werte (fast) gleich, « Gewicht (28 kg und 28,8 kg) ». */
-export const gleichauf = (ms: Modell[], l: L): string[] => KRIT.filter((c) => c.id !== 'preis').flatMap((c) => {
+/** Kriterien ohne klaren Abstand, « Gewicht (28 kg und 28,8 kg) ». */
+export const gleichauf = (ms: Modell[], l: L): string[] => KRIT.flatMap((c) => {
   const w = ms.map(c.wert); if (w.some((x) => !(x > 0)) || !knapp(c.id, w)) return [];
-  const f = [...new Set(w.map((x) => `${num(x, l, c.d)} ${c.u}`))];
+  const f = [...new Set(w.map((x) => (c.id === 'preis' ? eur(x, l) : `${num(x, l, c.d)} ${c.u}`)))];
   return [`${NAME[c.id][l === 'de' ? 0 : 1]} (${f.length > 1 ? f.join(T(l, ' und ', ' and ')) : T(l, `beide ${f[0]}`, `both ${f[0]}`)})`];
 });
 
-type Krit = { id: string; wert: (m: Modell) => number; klein: boolean; d?: number; u: string; titel: [string, string]; profil: [string, string] };
+type Krit = { id: string; wert: (m: Modell) => number; klein: boolean; d?: number; u: string; titel: [string, string]; /** Rat, der auch absolut stimmen muss ; null = die Zahl allein begründet keinen. */ rat: (m: Modell) => [string, string] | null };
+/** Ab hier trägt man ein Rad nicht mehr « oft » ; und « lange Strecken » nur mit veröffentlichter Reichweite. */
+const TRAGBAR_KG = 20, LANG_KM = 100;
 const KRIT: Krit[] = [
-  { id: 'preis', wert: (m) => m.preis_ab, klein: true, u: '€', titel: ['Günstiger', 'Cheaper'], profil: ['der Preis zählt', 'price matters most'] },
-  { id: 'akku', wert: akkuMax, klein: false, u: 'Wh', titel: ['Größerer Akku', 'Bigger battery'], profil: ['lange Strecken ohne Steckdose anstehen', 'you ride long distances between sockets'] },
-  { id: 'gewicht', wert: (m) => m.gewicht, klein: true, d: 1, u: 'kg', titel: ['Leichter', 'Lighter'], profil: ['Sie das Rad oft tragen oder heben', 'you often carry or lift the bike'] },
-  { id: 'nm', wert: (m) => m.nm, klein: false, u: 'Nm', titel: ['Stärkerer Motor', 'Stronger motor'], profil: ['Steigungen oder Last zum Alltag gehören', 'hills or loads are part of your day'] },
-  { id: 'frei', wert: frei, klein: false, u: 'kg', titel: ['Mehr Zuladung', 'More payload'], profil: ['viel Gewicht mitfährt', 'you carry a lot of weight'] },
+  { id: 'preis', wert: (m) => m.preis_ab, klein: true, u: '€', titel: ['Günstiger', 'Cheaper'], rat: () => ['der Preis zählt', 'price matters most'] },
+  { id: 'akku', wert: akkuAb, klein: false, u: 'Wh', titel: ['Größerer Akku', 'Bigger battery'], rat: (m) => ((m.reichweite ?? 0) >= LANG_KM ? ['lange Strecken ohne Steckdose anstehen', 'you ride long distances between sockets'] : ['Sie seltener laden möchten', 'you want to charge less often']) },
+  { id: 'gewicht', wert: (m) => m.gewicht, klein: true, d: 1, u: 'kg', titel: ['Leichter', 'Lighter'], rat: (m) => (m.gewicht < TRAGBAR_KG ? ['Sie das Rad oft tragen oder heben', 'you often carry or lift the bike'] : ['Ihnen leichteres Schieben und Rangieren wichtig ist', 'easier pushing and manoeuvring matters to you']) },
+  { id: 'nm', wert: (m) => m.nm, klein: false, u: 'Nm', titel: ['Stärkerer Motor', 'Stronger motor'], rat: (m) => (m.nm >= 75 ? ['Steigungen oder Last zum Alltag gehören', 'hills or loads are part of your day'] : null) },
+  { id: 'frei', wert: frei, klein: false, u: 'kg', titel: ['Mehr Zuladung', 'More payload'], rat: (m) => (frei(m) >= 130 ? ['viel Gewicht mitfährt', 'you carry a lot of weight'] : null) },
 ];
 /** Vorsprung je Kriterium : das Modell vorn und der Abstand ; Gleichstand und fehlende Werte entfallen. */
 export function vorsprung(ms: Modell[], l: L): Array<{ id: string; titel: string; m: Modell; detail: string }> {
@@ -59,7 +65,7 @@ export function vorsprung(ms: Modell[], l: L): Array<{ id: string; titel: string
     const w = ms.map(c.wert); if (w.some((x) => !(x > 0))) continue;
     const best = c.klein ? Math.min(...w) : Math.max(...w); if (w.filter((x) => x === best).length > 1 || knapp(c.id, w)) continue;
     const zweit = [...w].sort((a, b) => (c.klein ? a - b : b - a))[1];
-    const f = (x: number) => (c.id === 'preis' ? eur(x, l) : `${c.id === 'akku' && ms[w.indexOf(x)].wh.length > 1 ? T(l, 'bis ', 'up to ') : ''}${num(x, l, c.d)} ${c.u}`);
+    const f = (x: number) => (c.id === 'preis' ? eur(x, l) : `${num(x, l, c.d)} ${c.u}`);
     out.push({ id: c.id, titel: c.titel[l === 'de' ? 0 : 1], m: ms[w.indexOf(best)], detail: c.id === 'preis' ? T(l, `${f(zweit - best)} weniger`, `${f(zweit - best)} less`) : T(l, `${f(best)} statt ${f(zweit)}`, `${f(best)} rather than ${f(zweit)}`) });
   }
   return out;
@@ -67,9 +73,9 @@ export function vorsprung(ms: Modell[], l: L): Array<{ id: string; titel: string
 export function fuerWen(ms: Modell[], l: L): Array<[Modell, string]> {
   const v = vorsprung(ms, l);
   return ms.map((m) => {
-    const p = v.filter((x) => x.m.id === m.id).map((x) => KRIT.find((c) => c.id === x.id)!.profil[l === 'de' ? 0 : 1]);
+    const p = v.filter((x) => x.m.id === m.id).flatMap((x) => KRIT.find((c) => c.id === x.id)!.rat(m)?.[l === 'de' ? 0 : 1] ?? []);
     const liste = p.length > 1 ? `${p.slice(0, -1).join(', ')} ${T(l, 'und', 'and')} ${p[p.length - 1]}` : p[0];
-    return [m, p.length ? T(l, `wenn ${liste}.`, `if ${liste}.`) : T(l, 'liegt bei keiner dieser Zahlen vorn; dann entscheiden Probefahrt, Passform und Händler.', 'leads on none of these figures; then the test ride, fit and dealer decide.')];
+    return [m, p.length ? T(l, `wenn ${liste}.`, `if ${liste}.`) : T(l, 'liegt bei keiner dieser Zahlen so deutlich vorn, dass sie allein dafür spricht; dann entscheiden Probefahrt, Passform und Händler.', 'leads on none of these figures clearly enough to decide it; then the test ride, fit and dealer count.')];
   });
 }
 /** Stärken und Schwächen : Platz unter allen Modellen des Haupttyps mit Angabe (dieselbe Gruppe wie der Filter « Radtyp ») ; oberstes bzw. unterstes Drittel. */

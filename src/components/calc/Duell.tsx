@@ -1,9 +1,8 @@
 /** Duell zweier Räder : Fotos, Vorsprung, Tabelle, « für wen ». Statisch auf den geschriebenen Duellen, lebendig in
  *  « Ihr eigenes Duell ». `links` : Adresse je Modell (die Routen bleiben außerhalb des Browser-Pakets). */
 import type { Modell } from '../../lib/engine/modelle';
-import { akkuMax } from '../../lib/engine/modelle';
-import { zeilen, vorsprung, gleichauf, fuerWen, fehlt, type L } from '../../lib/duell';
-import { formatMoney, formatNumber, formatDecimal } from '../../lib/format';
+import { zeilen, vorsprung, gleichauf, akkuText, fuerWen, fehlt, type L } from '../../lib/duell';
+import { formatMoney, formatDecimal } from '../../lib/format';
 
 export function Ring({ ms, l, links }: { ms: Modell[]; l: L; links: Record<string, string> }) {
   const de = l === 'de';
@@ -13,7 +12,7 @@ export function Ring({ ms, l, links }: { ms: Modell[]; l: L; links: Record<strin
         <figure key={m.id}>
           <div className="rad-bild"><img src={m.foto.datei} width={m.foto.breite} height={m.foto.hoehe} alt={m.foto.alt[l]} decoding="async" /><span className="rad-preis"><small>{de ? 'ab' : 'from'}</small>{formatMoney(m.preis_ab, 0, l)}</span></div>
           <a href={links[m.id]} className="rad-name">{m.name}</a>
-          <p className="rad-werte"><span>{akkuMax(m) ? `${m.wh.length > 1 ? (de ? 'bis ' : 'up to ') : ''}${formatNumber(akkuMax(m), 0, l)} Wh` : de ? 'Akku k. A.' : 'Battery n/a'}</span><span>{m.gewicht ? `${formatDecimal(m.gewicht, 1, l)} kg` : de ? 'Gewicht k. A.' : 'Weight n/a'}</span></p>
+          <p className="rad-werte"><span>{akkuText(m, l) || (de ? 'Akku k. A.' : 'Battery n/a')}</span><span>{m.gewicht ? `${formatDecimal(m.gewicht, 1, l)} kg` : de ? 'Gewicht k. A.' : 'Weight n/a'}</span></p>
           <figcaption>{de ? 'Foto' : 'Photo'}: <a href={m.foto.seite} target="_blank" rel="nofollow noopener" className="underline">{m.foto.autor}</a>, <a href={m.foto.lizenzUrl} target="_blank" rel="nofollow noopener" className="underline">{m.foto.lizenz}</a></figcaption>
         </figure>
       ))}
@@ -22,9 +21,10 @@ export function Ring({ ms, l, links }: { ms: Modell[]; l: L; links: Record<strin
 }
 export function Vorn({ ms, l }: { ms: Modell[]; l: L }) {
   const v = vorsprung(ms, l), g = gleichauf(ms, l), de = l === 'de', hat = (id: string) => v.some((x) => x.id === id);
-  const hilfe = [g.length && `${de ? 'Praktisch gleichauf' : 'Practically level'}: ${g.join(', ')}.`,
+  const hilfe = [g.length && `${de ? 'Kein klarer Abstand' : 'No clear gap'}: ${g.join(', ')}.`,
     hat('akku') && (de ? 'Wh ist die Größe des Akkus: mehr Wh, mehr Reichweite.' : 'Wh is the size of the battery: more Wh, more range.'),
-    hat('akku') && ms.some((m) => m.wh.length > 1) && (de ? '„Bis“ heißt: je nach Version gibt es auch kleinere Akkus; welcher im Ab-Preis steckt, sagt der Händler.' : '“Up to” means some versions have a smaller battery; ask the dealer which one the starting price includes.'),
+    ms.some((m) => m.wh.length > 1) && (de ? 'Verglichen wird der Akku zum Preis „ab“; größere Akkus stehen in der Tabelle.' : 'The battery compared is the one at the “from” price; bigger ones are in the table.'),
+    ...ms.filter((m) => m.wh.length > 1 && !m.wh_ab).map((m) => (de ? `${m.name}: Welcher Akku im Ab-Preis steckt, nennt der Hersteller nicht, deshalb kein Urteil dazu.` : `${m.name}: the maker does not say which battery the starting price covers, so no verdict on it.`)),
     hat('nm') && (de ? 'Nm ist die Kraft des Motors, am Berg und beim Anfahren.' : 'Nm is the strength of the motor, uphill and when setting off.')].filter(Boolean);
   return (<>
     {v.length ? <div className="vorn">{v.map((x) => <div key={x.id}><small>{x.titel}</small><strong>{x.m.name}</strong><span>{x.detail}</span></div>)}</div> : <p className="text-navy-800">{de ? 'Zu wenig gemeinsame Angaben für ein Urteil.' : 'Too few shared figures for a verdict.'}</p>}

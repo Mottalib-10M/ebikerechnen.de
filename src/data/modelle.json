@@ -64,6 +64,8 @@
    "motor": "Bosch Cargo Line",
    "nm": 85,
    "kmh": 25,
+   "wh_ab": 500,
+   "wh_info": {"de": "545 Wh in der Version für 5.799 €, 800 Wh im GSD R14 für 8.999 €", "en": "545 Wh in the €5,799 version, 800 Wh in the GSD R14 at €8,999"},
    "wh": [
     500,
     545,
@@ -185,6 +187,8 @@
    "motor": "Bosch Performance Line CX (Smart System)",
    "nm": 120,
    "kmh": 25,
+   "wh_ab": 540,
+   "wh_info": {"de": "600 Wh in anderen Versionen", "en": "600 Wh in other versions"},
    "wh": [
     540,
     600
@@ -247,15 +251,14 @@
    "motor": "Specialized 3.1",
    "nm": 105,
    "kmh": 25,
+   "wh_ab": 840,
+   "wh_info": {"de": "900 Wh in der S-Works-Version für 13.999 €", "en": "900 Wh in the S-Works version at €13,999"},
    "wh": [
     840,
     900
    ],
-   "gewicht": 24.54,
-   "gewicht_info": {
-    "de": "Turbo Levo 4 Comp; Alloy 26,08 kg",
-    "en": "Turbo Levo 4 Comp; Alloy 26.08 kg"
-   },
+   "gewicht": 26.08,
+   "gewicht_info": {"de": "Turbo Levo 4 Alloy; Comp 24,54 kg", "en": "Turbo Levo 4 Alloy; Comp 24.54 kg"},
    "zgg": 0,
    "tiefeinsteiger": false,
    "groessen": [],
@@ -288,22 +291,19 @@
    "id": "specialized-turbo-tero",
    "marke": "Specialized",
    "name": "Specialized Turbo Tero",
-   "jahr": "aktuelle Serie",
+   "jahr": "Version 4.0 EQ",
    "kategorie": [
     "suv",
     "trekking",
     "city"
    ],
    "seite": "specialized-turbo-tero",
-   "preis_ab": 2799,
+   "preis_ab": 3499,
    "preis_bis": 4499,
-   "motor": "Specialized 2.0E / 2.0 / 2.2",
-   "nm": 90,
+   "motor": "Specialized 2.0",
+   "nm": 70,
    "kmh": 25,
-   "wh": [
-    530,
-    710
-   ],
+   "wh": [710],
    "gewicht": 25.6,
    "gewicht_info": {
     "de": "Turbo Tero 4.0 EQ",
@@ -316,10 +316,7 @@
     "de": "9- oder 12-Gang-Kettenschaltung",
     "en": "9- or 12-speed derailleur"
    },
-   "extra": {
-    "de": "Federgabel 110 mm, Drehmoment je Version 50 bis 90 Nm",
-    "en": "110 mm suspension fork, torque 50 to 90 Nm depending on version"
-   },
+   "extra": {"de": "Federgabel 110 mm. Darunter gibt es die Tero 3.0 mit 530 Wh und 50 Nm, Listenpreis 2.799 €; die Tero 5.0 EQ hat 90 Nm", "en": "110 mm fork. Below it sits the Tero 3.0 with 530 Wh and 50 Nm, list price €2,799; the Tero 5.0 EQ has 90 Nm"},
    "quelle": "https://www.specialized.com/de/de/turbo-tero-40-eq/p/4222099",
    "gelesen": "2026-12-12",
    "foto": {
@@ -403,6 +400,8 @@
    "motor": "Bosch Performance Line CX",
    "nm": 85,
    "kmh": 25,
+   "wh_ab": 0,
+   "wh_info": {"de": "Diamant nennt beide Akkus, ohne den Ab-Preis einem davon zuzuordnen", "en": "Diamant lists both batteries without saying which one the starting price covers"},
    "wh": [
     600,
     800
@@ -878,6 +877,8 @@
    "motor": "Bosch Cargo Line",
    "nm": 85,
    "kmh": 25,
+   "wh_ab": 750,
+   "wh_info": {"de": "1.500 Wh in der Version für 7.999 €", "en": "1,500 Wh in the €7,999 version"},
    "wh": [
     750,
     1500
@@ -931,6 +932,8 @@
    "motor": "Bosch Performance Line CX",
    "nm": 85,
    "kmh": 25,
+   "wh_ab": 0,
+   "wh_info": {"de": "Canyon lässt die Wahl, ohne den Ab-Preis einem der Akkus zuzuordnen", "en": "Canyon lets you choose without saying which battery the starting price covers"},
    "wh": [
     600,
     800
@@ -1092,10 +1095,9 @@
    "motor": "Bosch Performance Line CX",
    "nm": 120,
    "kmh": 25,
-   "wh": [
-    600,
-    800
-   ],
+   "wh_ab": 600,
+   "wh_info": {"de": "750 Wh für 250 € Aufpreis", "en": "750 Wh for €250 extra"},
+   "wh": [600, 750],
    "gewicht": 24.2,
    "gewicht_info": {
     "de": "laut Hersteller, ohne Angabe der Größe",
@@ -1195,6 +1197,8 @@
    "motor": "Shimano E6100 oder EP6 Cargo",
    "nm": 0,
    "kmh": 25,
+   "wh_ab": 418,
+   "wh_info": {"de": "630 Wh in der Version für 7.999 €", "en": "630 Wh in the €7,999 version"},
    "wh": [
     418,
     630
@@ -1247,6 +1251,8 @@
    "motor": "Shimano E6100 oder EP6 Cargo",
    "nm": 0,
    "kmh": 25,
+   "wh_ab": 418,
+   "wh_info": {"de": "630 Wh in der Version für 7.199 €", "en": "630 Wh in the €7,199 version"},
    "wh": [
     418,
     630
@@ -1967,10 +1973,7 @@
     "de": "",
     "en": ""
    },
-   "extra": {
-    "de": "Fatbike mit Sitzbank für zwei Personen",
-    "en": "Fat bike with a bench seat for two"
-   },
+   "extra": {"de": "Fatbike mit Sitzbank für zwei Personen. Pedelec laut Hersteller: 250 W, Hilfe nur beim Treten bis 25 km/h, kein Gasgriff, StVZO-konform", "en": "Fat bike with a bench seat for two. A pedelec per the maker: 250 W, assistance only while pedalling up to 25 km/h, no throttle, StVZO-compliant"},
    "quelle": "https://kobrabikes.de/",
    "gelesen": "2026-12-13",
    "foto": {
@@ -2822,8 +2825,8 @@
     "city"
    ],
    "seite": "",
-   "preis_ab": 1699,
-   "preis_bis": 1699,
+   "preis_ab": 2899,
+   "preis_bis": 2899,
    "motor": "250-W-Mittelmotor",
    "nm": 80,
    "kmh": 25,
@@ -2849,10 +2852,7 @@
     "de": "Shimano 7-Gang",
     "en": "Shimano 7-speed"
    },
-   "extra": {
-    "de": "Angebotspreis am Lesetag, durchgestrichener Listenpreis 2.899 €",
-    "en": "Offer price on the reading date, crossed-out list price €2,899"
-   },
+   "extra": {"de": "Regulärer Preis laut Website; am Lesetag dort als Angebot für 1.699 €", "en": "Regular price per the website; on offer there at €1,699 on the reading date"},
    "quelle": "https://engwe-bikes-eu.com/de/products/engwe-n1-pro-de",
    "gelesen": "2026-12-13",
    "foto": {
@@ -2935,6 +2935,8 @@
    "motor": "Bosch Performance Line",
    "nm": 75,
    "kmh": 25,
+   "wh_ab": 400,
+   "wh_info": {"de": "545 Wh für 5.999 €, 800 Wh für 6.299 €", "en": "545 Wh at €5,999, 800 Wh at €6,299"},
    "wh": [
     400,
     545,

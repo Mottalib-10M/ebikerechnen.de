@@ -1,8 +1,8 @@
 ---
 /** Karte eines Rads : Foto, Preis als Etikett, Name, Akku und Gewicht. Im Katalog (`voll`) klappt die Karte alle Daten mit Quelle und
  *  Bildnachweis auf ; sonst ist die ganze Karte der Link. */
-import { akkuMax, type Modell } from '../lib/engine/modelle';
-import { datenblatt } from '../lib/duell';
+import { akkuSicher, type Modell } from '../lib/engine/modelle';
+import { datenblatt, akkuText } from '../lib/duell';
 import { radHref } from '../lib/rad-link';
 import { route, type Locale } from '../i18n/routes';
 import { helpers } from '../lib/helpers';
@@ -14,10 +14,10 @@ const href = radHref(m, lang), auf = voll && href.includes('#');
 const Tag = auf ? 'div' : 'a';
 const klein = m.foto.datei.replace('/modelle/', '/modelle/klein/');
 ---
-<Tag {...(auf ? { id: m.id } : { href })} class="rad" data-name={m.name} data-marke={m.marke} data-preis={m.preis_ab} data-akku={akkuMax(m)} data-gewicht={m.gewicht || 999} data-tief={m.tiefeinsteiger ? 1 : 0} data-kat={m.kategorie.join(' ')}>
+<Tag {...(auf ? { id: m.id } : { href })} class="rad" data-name={m.name} data-marke={m.marke} data-preis={m.preis_ab} data-akku={akkuSicher(m)} data-gewicht={m.gewicht || 999} data-tief={m.tiefeinsteiger ? 1 : 0} data-kat={m.kategorie.join(' ')}>
   <div class="rad-bild"><img src={klein} srcset={`${klein} 480w, ${m.foto.datei} ${m.foto.breite}w`} sizes="(max-width: 900px) 46vw, 270px" width="480" height={Math.round(480 * m.foto.hoehe / m.foto.breite)} alt={m.foto.alt[lang]} loading={eager ? 'eager' : 'lazy'} decoding="async" /><span class="rad-preis"><small>{de ? 'ab' : 'from'}</small>{H.eur(m.preis_ab)}</span></div>
   <h3 class="rad-name">{m.name}</h3>
-  <p class="rad-werte"><span>{akkuMax(m) ? `${m.wh.length > 1 ? (de ? 'Akku bis' : 'Battery to') : de ? 'Akku' : 'Battery'} ${H.num(akkuMax(m))} Wh` : m.reichweite ? `${de ? 'bis' : 'up to'} ${H.num(m.reichweite)} km` : (de ? 'Akku k. A.' : 'Battery n/a')}</span><span>{m.gewicht ? `${H.num(m.gewicht, 1)} kg` : (de ? 'Gewicht k. A.' : 'Weight n/a')}</span></p>
+  <p class="rad-werte"><span>{akkuText(m, lang) ? `${de ? 'Akku' : 'Battery'} ${akkuText(m, lang)}` : m.reichweite ? `${de ? 'bis' : 'up to'} ${H.num(m.reichweite)} km` : (de ? 'Akku k. A.' : 'Battery n/a')}</span><span>{m.gewicht ? `${H.num(m.gewicht, 1)} kg` : (de ? 'Gewicht k. A.' : 'Weight n/a')}</span></p>
   {voll && !auf && <p class="rad-daten m-0 font-bold text-accent-700">{de ? 'Eigene Seite mit allen Daten' : 'Own page with all data'}</p>}
   {auf && (
     <details class="rad-daten"><summary>{de ? 'Alle Daten' : 'All data'}</summary>
