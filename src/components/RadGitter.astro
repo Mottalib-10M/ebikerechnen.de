@@ -21,6 +21,7 @@ const akkus = [500, 700].filter((g) => ms.some((m) => Math.max(0, ...m.wh) >= g)
   {voll && kats.length > 2 && <label class="w-40">{de ? 'Radtyp' : 'Bike type'}<select data-f="kat"><option value="">{de ? 'Alle' : 'All'}</option>{kats.map((k) => <option value={k}>{KAT_LABEL[k][de ? 0 : 1]}</option>)}</select></label>}
   {preise.length > 0 && <label class="w-40">{de ? 'Höchstpreis' : 'Maximum price'}<select data-f="preis"><option value="0">{de ? 'Alle Preise' : 'Any price'}</option>{preise.map((g) => <option value={g}>{de ? `bis ${H.eur(g)}` : `up to ${H.eur(g)}`}</option>)}</select></label>}
   {akkus.length > 0 && <label class="w-40">{de ? 'Akku ab' : 'Battery from'}<select data-f="akku"><option value="0">{de ? 'Egal' : 'Any'}</option>{akkus.map((g) => <option value={g}>{H.num(g)} Wh</option>)}</select></label>}
+  {voll && <label class="w-40">{de ? 'Einstieg' : 'Frame'}<select data-f="tief"><option value="0">{de ? 'Egal' : 'Any'}</option><option value="1">{de ? 'Tiefer Einstieg' : 'Low step-through'}</option></select></label>}
   <label class="w-56">{de ? 'Sortieren nach' : 'Sort by'}<select data-f="sort">{vorn && <option value="vorn" selected>{de ? `${vorn} zuerst` : `${vorn} first`}</option>}<option value="preis" selected={!vorn && sortiere === 'preis'}>{de ? 'Preis, günstigste zuerst' : 'Price, cheapest first'}</option><option value="akku" selected={sortiere === 'akku'}>{de ? 'Größter Akku' : 'Biggest battery'}</option><option value="gewicht" selected={sortiere === 'gewicht'}>{de ? 'Leichteste zuerst' : 'Lightest first'}</option></select></label>
 </form>
 <slot />
@@ -43,7 +44,7 @@ const akkus = [500, 700].filter((g) => ms.some((m) => Math.max(0, ...m.wh) >= g)
       const p = Number(v('preis')), a = Number(v('akku')), q = norm(v('suche')), mk = v('marke'), kt = v('kat');
       let n = 0;
       karten.forEach((k) => {
-        const ok = (!p || Number(k.dataset.preis) <= p) && Number(k.dataset.akku) >= a && (!mk || k.dataset.marke === mk) && (!kt || k.dataset.kat!.split(' ').includes(kt)) && (!q || norm(k.dataset.name!).includes(q));
+        const ok = (!p || Number(k.dataset.preis) <= p) && Number(k.dataset.akku) >= a && (v('tief') !== '1' || k.dataset.tief === '1') && (!mk || k.dataset.marke === mk) && (!kt || k.dataset.kat!.split(' ').includes(kt)) && (!q || norm(k.dataset.name!).includes(q));
         if (ok) n++;
         k.hidden = !ok || n > grenze;
       });

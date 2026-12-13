@@ -34,6 +34,16 @@ export function zeilen(ms: Modell[], l: L): Array<[string, ...string[]]> {
   return d[0].map(([a], i) => [a, ...d.map((x) => x[i][1])]);
 }
 
+/** Unter 5 % Abstand ist ein Rad nicht « leichter » oder « stärker » ; der Preis zählt immer. */
+const knapp = (id: string, w: number[]) => id !== 'preis' && Math.max(...w) / Math.min(...w) < 1.05;
+const NAME: Record<string, [string, string]> = { preis: ['Preis', 'Price'], akku: ['Akku', 'Battery'], gewicht: ['Gewicht', 'Weight'], nm: ['Drehmoment', 'Torque'], frei: ['Zuladung', 'Payload'] };
+/** Kriterien ohne Sieger : beide Werte (fast) gleich, « Gewicht (28 kg und 28,8 kg) ». */
+export const gleichauf = (ms: Modell[], l: L): string[] => KRIT.filter((c) => c.id !== 'preis').flatMap((c) => {
+  const w = ms.map(c.wert); if (w.some((x) => !(x > 0)) || !knapp(c.id, w)) return [];
+  const f = [...new Set(w.map((x) => `${num(x, l, c.d)} ${c.u}`))];
+  return [`${NAME[c.id][l === 'de' ? 0 : 1]} (${f.length > 1 ? f.join(T(l, ' und ', ' and ')) : T(l, `beide ${f[0]}`, `both ${f[0]}`)})`];
+});
+
 type Krit = { id: string; wert: (m: Modell) => number; klein: boolean; d?: number; u: string; titel: [string, string]; profil: [string, string] };
 const KRIT: Krit[] = [
   { id: 'preis', wert: (m) => m.preis_ab, klein: true, u: '€', titel: ['Günstiger', 'Cheaper'], profil: ['der Preis zählt', 'price matters most'] },
@@ -47,9 +57,9 @@ export function vorsprung(ms: Modell[], l: L): Array<{ id: string; titel: string
   const out: Array<{ id: string; titel: string; m: Modell; detail: string }> = [];
   for (const c of KRIT) {
     const w = ms.map(c.wert); if (w.some((x) => !(x > 0))) continue;
-    const best = c.klein ? Math.min(...w) : Math.max(...w); if (w.filter((x) => x === best).length > 1) continue;
+    const best = c.klein ? Math.min(...w) : Math.max(...w); if (w.filter((x) => x === best).length > 1 || knapp(c.id, w)) continue;
     const zweit = [...w].sort((a, b) => (c.klein ? a - b : b - a))[1];
-    const f = (x: number) => (c.id === 'preis' ? eur(x, l) : `${num(x, l, c.d)} ${c.u}`);
+    const f = (x: number) => (c.id === 'preis' ? eur(x, l) : `${c.id === 'akku' && ms[w.indexOf(x)].wh.length > 1 ? T(l, 'bis ', 'up to ') : ''}${num(x, l, c.d)} ${c.u}`);
     out.push({ id: c.id, titel: c.titel[l === 'de' ? 0 : 1], m: ms[w.indexOf(best)], detail: c.id === 'preis' ? T(l, `${f(zweit - best)} weniger`, `${f(zweit - best)} less`) : T(l, `${f(best)} statt ${f(zweit)}`, `${f(best)} rather than ${f(zweit)}`) });
   }
   return out;
@@ -62,14 +72,14 @@ export function fuerWen(ms: Modell[], l: L): Array<[Modell, string]> {
     return [m, p.length ? T(l, `wenn ${liste}.`, `if ${liste}.`) : T(l, 'liegt bei keiner dieser Zahlen vorn; dann entscheiden Probefahrt, Passform und Händler.', 'leads on none of these figures; then the test ride, fit and dealer decide.')];
   });
 }
-/** Stärken und Schwächen : Platz unter den Modellen derselben Hauptkategorie mit Angabe ; oberstes bzw. unterstes Drittel. */
+/** Stärken und Schwächen : Platz unter allen Modellen des Haupttyps mit Angabe (dieselbe Gruppe wie der Filter « Radtyp ») ; oberstes bzw. unterstes Drittel. */
 export function plaetze(m: Modell, l: L): Array<{ gut: boolean; text: string }> {
-  const g = MODELLE.filter((x) => x.kategorie[0] === m.kategorie[0]);
+  const g = MODELLE.filter((x) => x.kategorie.includes(m.kategorie[0]));
   return KRIT.flatMap((c) => {
     const w = c.wert(m), alle = g.map(c.wert).filter((x) => x > 0); if (!(w > 0) || alle.length < 4) return [];
     const platz = 1 + alle.filter((x) => (c.klein ? x < w : x > w)).length, n = alle.length, dr = Math.ceil(n / 3);
     if (platz > dr && platz <= n - dr) return [];
-    const name = { preis: T(l, 'Preis', 'Price'), akku: T(l, 'Akku', 'Battery'), gewicht: T(l, 'Gewicht', 'Weight'), nm: T(l, 'Drehmoment', 'Torque'), frei: T(l, 'Zuladung', 'Payload') }[c.id]!;
+    const name = NAME[c.id][l === 'de' ? 0 : 1];
     const val = c.id === 'preis' ? `${T(l, 'ab', 'from')} ${eur(w, l)}` : `${num(w, l, c.d)} ${c.u}`;
     return [{ gut: platz <= dr, text: `${name}: ${val}, ${T(l, `Platz ${platz} von ${n}`, `rank ${platz} of ${n}`)}` }];
   });

@@ -2,7 +2,7 @@
  *  « Ihr eigenes Duell ». `links` : Adresse je Modell (die Routen bleiben außerhalb des Browser-Pakets). */
 import type { Modell } from '../../lib/engine/modelle';
 import { akkuMax } from '../../lib/engine/modelle';
-import { zeilen, vorsprung, fuerWen, fehlt, type L } from '../../lib/duell';
+import { zeilen, vorsprung, gleichauf, fuerWen, fehlt, type L } from '../../lib/duell';
 import { formatMoney, formatNumber, formatDecimal } from '../../lib/format';
 
 export function Ring({ ms, l, links }: { ms: Modell[]; l: L; links: Record<string, string> }) {
@@ -21,9 +21,15 @@ export function Ring({ ms, l, links }: { ms: Modell[]; l: L; links: Record<strin
   );
 }
 export function Vorn({ ms, l }: { ms: Modell[]; l: L }) {
-  const v = vorsprung(ms, l);
-  if (!v.length) return <p className="text-navy-800">{l === 'de' ? 'Zu wenig gemeinsame Angaben für ein Urteil.' : 'Too few shared figures for a verdict.'}</p>;
-  return <div className="vorn">{v.map((x) => <div key={x.id}><small>{x.titel}</small><strong>{x.m.name}</strong><span>{x.detail}</span></div>)}</div>;
+  const v = vorsprung(ms, l), g = gleichauf(ms, l), de = l === 'de', hat = (id: string) => v.some((x) => x.id === id);
+  const hilfe = [g.length && `${de ? 'Praktisch gleichauf' : 'Practically level'}: ${g.join(', ')}.`,
+    hat('akku') && (de ? 'Wh ist die Größe des Akkus: mehr Wh, mehr Reichweite.' : 'Wh is the size of the battery: more Wh, more range.'),
+    hat('akku') && ms.some((m) => m.wh.length > 1) && (de ? '„Bis“ heißt: je nach Version gibt es auch kleinere Akkus; welcher im Ab-Preis steckt, sagt der Händler.' : '“Up to” means some versions have a smaller battery; ask the dealer which one the starting price includes.'),
+    hat('nm') && (de ? 'Nm ist die Kraft des Motors, am Berg und beim Anfahren.' : 'Nm is the strength of the motor, uphill and when setting off.')].filter(Boolean);
+  return (<>
+    {v.length ? <div className="vorn">{v.map((x) => <div key={x.id}><small>{x.titel}</small><strong>{x.m.name}</strong><span>{x.detail}</span></div>)}</div> : <p className="text-navy-800">{de ? 'Zu wenig gemeinsame Angaben für ein Urteil.' : 'Too few shared figures for a verdict.'}</p>}
+    {hilfe.length > 0 && <p className="mt-2 text-sm text-navy-700">{hilfe.join(' ')}</p>}
+  </>);
 }
 export function Tabelle({ ms, l }: { ms: Modell[]; l: L }) {
   const nv = fehlt(l);

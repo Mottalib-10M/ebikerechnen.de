@@ -34,7 +34,7 @@ const andere = MODELLE.filter((m) => !page.modelle.includes(m.id)).sort((a, b) =
 const weitere = duell ? [...DUELLE].filter((d) => d.id !== page.id).sort((a, b) => Number(b.ms.some((m) => m.kategorie[0] === ms[0].kategorie[0])) - Number(a.ms.some((m) => m.kategorie[0] === ms[0].kategorie[0]))).slice(0, 3) : [];
 const raten = duell ? ms.map((m) => rateModell(H, m.id)) : [];
 ---
-<PageLayout title={x.title} description={x.description} lang={lang} jsonLd={jsonLd} faqs={faqs} related={related} sources={sources} breadcrumbs={[{ label: x.nav }]} hero={{ h1: x.h1, intro }}>
+<PageLayout title={x.title} description={x.description} lang={lang} jsonLd={jsonLd} faqs={faqs} related={related} sources={sources} breadcrumbs={[duell ? { label: label('e-bike-vergleich', lang), href: route('e-bike-vergleich', lang) } : { label: label('e-bike-modelle', lang), href: route('e-bike-modelle', lang) }, { label: x.nav }]} hero={{ h1: x.h1, intro }}>
   <div slot="hero" id="outil" data-outil class="carte-outil scroll-mt-24">
     {duell ? (<>
       <form action={route('e-bike-vergleich', lang)} method="get" class="mb-4" data-chrome>

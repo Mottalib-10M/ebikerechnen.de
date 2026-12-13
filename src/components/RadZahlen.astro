@@ -22,8 +22,8 @@ const ds = [...eigene, ...aehnlich.filter((x) => !gehabt.has(x.id)).map((x) => (
 {pedelec && (
   <section class="mt-8" aria-labelledby="gerechnet">
     <div class="kopfzeile"><h2 id="gerechnet">{de ? `${m.name} als Dienstrad, vorgerechnet` : `${m.name} as a company bike, worked out`}</h2><a href={`${route('dienstrad-rechner', lang)}?upe=${m.preis_ab}`}>{de ? 'Mit Ihrem Gehalt rechnen' : 'Use your own salary'}</a></div>
+    <p class="mb-2 text-sm text-navy-700">{de ? `Beispiel für ${H.eur(V.brutto)} brutto im Monat, Steuerklasse I, ohne Kinder, nicht Ihr Ergebnis; Rate von ${H.eur(r.umwandlung)} geschätzt nach dem Preis, ohne Zuschuss des Arbeitgebers.` : `Example for ${H.eur(V.brutto)} gross a month, tax class I, no children, not your own result; rate of ${H.eur(r.umwandlung)} estimated from the price, without an employer contribution.`}</p>
     <div class="vorn"><div><small>{de ? 'Weniger netto im Monat' : 'Less net pay a month'}</small><strong class="text-2xl">{H.eur(r.monat)}</strong></div><div><small>{de ? `Leasing samt Übernahme, ${H.num(r.laufzeit)} Monate` : `Lease with buy-out, ${H.num(r.laufzeit)} months`}</small><strong class="text-2xl">{H.eur(r.leasingGesamt)}</strong></div><div><small>{de ? 'Sofort kaufen' : 'Buying outright'}</small><strong class="text-2xl">{H.eur(r.kauf)}</strong></div></div>
-    <p class="mt-2 text-sm text-navy-700">{de ? `Beispielperson: ${H.eur(V.brutto)} brutto im Monat, Steuerklasse I, ohne Kinder; Rate von ${H.eur(r.umwandlung)} geschätzt nach dem Preis, ohne Zuschuss des Arbeitgebers.` : `Example person: ${H.eur(V.brutto)} gross a month, tax class I, no children; rate of ${H.eur(r.umwandlung)} estimated from the price, without an employer contribution.`}</p>
   </section>
 )}
 {st.length > 0 && (
@@ -36,7 +36,7 @@ const ds = [...eigene, ...aehnlich.filter((x) => !gehabt.has(x.id)).map((x) => (
 <section class="mt-8" aria-labelledby="daten">
   <div class="kopfzeile"><h2 id="daten">{de ? `Datenblatt ${m.name}` : `${m.name} data sheet`}</h2></div>
   <Fragment set:html={H.table([de ? 'Angabe' : 'Item', de ? 'Laut Hersteller' : 'Per the manufacturer'], [...datenblatt(m, lang), [de ? 'Außerdem' : 'Also', m.extra[lang]]])} />
-  <p class="text-sm text-navy-700">{m.gewicht ? `${de ? 'Gewicht' : 'Weight'}: ${m.gewicht_info[lang]}. ` : ''}{de ? 'Stand' : 'Version'}: {m.jahr}. {de ? 'Händlerpreise können abweichen.' : 'Dealer prices may differ.'}</p>
+  <p class="text-sm text-navy-700">{m.gewicht ? `${de ? 'Gewicht' : 'Weight'}: ${m.gewicht_info[lang]}. ` : ''}{de ? 'Ausführung' : 'Version'}: {m.jahr}. {de ? 'Händlerpreise können abweichen.' : 'Dealer prices may differ.'}</p>
 </section>
 <section class="mt-10" data-chrome><div class="kopfzeile"><h2>{de ? `${m.name} im Duell` : `${m.name} in a duel`}</h2><a href={`${route('e-bike-vergleich', lang)}?a=${m.id}`}>{de ? 'Eigenes Duell' : 'Your own duel'}</a></div><div class="paare">{ds.filter((d) => de || d.href.startsWith('/en/')).map((d) => <PaarKarte d={d} lang={lang} />)}</div></section>
 <section class="mt-10" data-chrome><div class="kopfzeile"><h2>{de ? 'Ähnliche Räder' : 'Similar bikes'}</h2><a href={route('e-bike-modelle', lang)}>{de ? 'Alle Räder' : 'All bikes'}</a></div><div class="rad-gitter">{aehnlich.map((x) => <RadKarte m={x} lang={lang} />)}</div></section>

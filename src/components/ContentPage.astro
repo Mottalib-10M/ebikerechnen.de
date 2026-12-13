@@ -10,6 +10,7 @@ import Clamp from './Clamp.astro';
 import RadSeite from './RadSeite.astro';
 import RadZahlen from './RadZahlen.astro';
 import RadGitter from './RadGitter.astro';
+import { rateModell } from '../content/_fiche-rate';
 import EigenesDuell from './calc/EigenesDuell';
 import { raeder } from '../lib/liste';
 import { geschrieben } from '../lib/duelle';
@@ -37,6 +38,7 @@ const hinweis = liste && (de
   ? `${n ? `Von ${liste.marke} ${n === 1 ? 'steht hier ein Rad' : `stehen hier ${n} Räder`} mit Foto` : `Für ${liste.marke} liegt kein frei nutzbares Foto vor`}; dazu vergleichbare Räder anderer Marken. Alle Reihen von ${liste.marke} mit Preis stehen darunter.`
   : `${n ? `${n === 1 ? 'One bike' : `${n} bikes`} from ${liste.marke} with a photo` : `There is no freely usable photo for ${liste.marke}`}, plus comparable bikes from other brands. Every ${liste.marke} line with its price is listed below.`);
 const links = Object.fromEntries(MODELLE.map((m) => [m.id, radHref(m, lang)]));
+const raten = page.duell ? Object.fromEntries(MODELLE.filter((m) => m.kmh <= 25).map((m) => [m.id, H.eur(rateModell(H, m.id).monat)])) : {};
 const brut = (s: string) => s.replace(/<[^>]+>/g, '');
 const intro = brut(typeof x.intro === 'function' ? x.intro(H) : x.intro);
 const resume = brut(x.resume(H));
@@ -46,10 +48,10 @@ if (faqs.length) jsonLd.push(faqSchema(faqs, lang));
 const related = page.related.filter((id) => ROUTES.some((r) => r.id === id)).map((id) => ({ href: route(id, lang), name: label(id, lang), description: id === 'home' ? (de ? 'E-Bike finden: Einsatz, Budget, Modelle mit Datenblatt.' : 'Find an e-bike: use, budget, models with a data sheet.') : pageById(id)?.[lang].card ?? '' }));
 const sources = page.sources.map((k) => ({ name: P.sources[k].label[lang], url: P.sources[k].url }));
 ---
-<PageLayout title={x.title} description={x.description} lang={lang} jsonLd={jsonLd} faqs={faqs} related={related} sources={sources} breadcrumbs={[{ label: x.nav }]} hero={{ h1: x.h1, intro }}>
+<PageLayout title={x.title} description={x.description} lang={lang} jsonLd={jsonLd} faqs={faqs} related={related} sources={sources} breadcrumbs={[...(page.modell ? [{ label: label('e-bike-modelle', lang), href: route('e-bike-modelle', lang) }] : []), { label: x.nav }]} hero={{ h1: x.h1, intro }}>
   <div slot="hero" id="outil" data-outil class="carte-outil scroll-mt-24">
     {page.modell ? <RadSeite id={page.modell} lang={lang} />
-      : page.duell ? <EigenesDuell client:load lang={lang} start={['kalkhoff-entice-3', 'diamant-suvea']} links={links} geschrieben={geschrieben()} datum={H.date('2026-12-13')} />
+      : page.duell ? <EigenesDuell client:load lang={lang} start={['kalkhoff-entice-3', 'diamant-suvea']} links={links} geschrieben={geschrieben()} datum={H.date('2026-12-13')} raten={raten} rechner={{ href: route('dienstrad-rechner', lang), beispiel: de ? `Beispiel für ${H.eur(H.P.exemple.valeurs.brutto)} brutto im Monat, Steuerklasse I, nicht Ihr Ergebnis; Rate nach dem Preis geschätzt.` : `Example for ${H.eur(H.P.exemple.valeurs.brutto)} gross a month, tax class I, not your own result; rate estimated from the price.` }} />
       : liste && !page.liste!.titel ? (liste.vergleich.length
         ? <><p class="mb-4 mt-0 text-navy-800">{hinweis}</p><RadGitter ms={[...liste.ms, ...liste.vergleich]} lang={lang} vorn={n ? liste.marke : undefined} eager /></>
         : <RadGitter ms={liste.ms} lang={lang} sortiere={page.liste!.sortiere} eager />)

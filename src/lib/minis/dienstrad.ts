@@ -12,7 +12,7 @@ export default (l: L): MiniSpec => ({
     BRUTTO_IN(l), STKL_IN(l), UPE_IN(l),
     { id: 'rate', label: T(l, 'Monatliche Leasingrate laut Angebot', 'Monthly lease rate from your offer'), def: EX.rate, unit: '€', max: 2000, decisif: true, help: T(l, 'Mit Versicherung, wenn sie in der Rate steckt.', 'Including insurance if it is part of the rate.') },
     { id: 'zuschuss', label: T(l, 'Zuschuss des Arbeitgebers im Monat', 'Employer contribution per month'), def: EX.zuschuss, unit: '€', max: 2000, avance: true },
-    { id: 'uebernahme', label: T(l, 'Übernahmepreis am Ende', 'Buy-out price at the end'), def: EX.uebernahme, unit: '%', max: 100, help: T(l, 'In Prozent der UVP, steht im Angebot oder in den Bedingungen des Anbieters.', 'As a percentage of the list price, found in the offer or the provider’s terms.') },
+    { id: 'uebernahme', label: T(l, 'Übernahmepreis am Ende', 'Buy-out price at the end'), def: EX.uebernahme, unit: '%', max: 100, help: T(l, `In Prozent der UVP. ${num(EX.uebernahme, l)} % sind unsere Annahme; den genauen Wert nennt Ihr Angebot.`, `As a percentage of the list price. ${num(EX.uebernahme, l)}% is our assumption; your offer states the exact value.`) },
     { id: 'laufzeit', label: T(l, 'Laufzeit', 'Term'), def: EX.laufzeit, unit: T(l, 'Monate', 'months'), max: 72, avance: true },
     KINDER_IN(l), KIRCHE_IN(l), KVZ_IN(l), SACHSEN_IN(l),
   ],
@@ -21,14 +21,14 @@ export default (l: L): MiniSpec => ({
     const lohnt = r.ersparnis > 0;
     return {
       head: [T(l, 'Ihr Nettogehalt sinkt im Monat um', 'Your net pay falls each month by'), eur(r.monat, l)],
-      reponse: lohnt ? T(l, `Lohnt sich: ${eur(r.ersparnis, l)} günstiger als der Kauf`, `Worth it: ${eur(r.ersparnis, l)} cheaper than buying`) : T(l, `Lohnt sich nicht: ${eur(-r.ersparnis, l)} teurer als der Kauf`, `Not worth it: ${eur(-r.ersparnis, l)} more than buying`),
+      reponse: lohnt ? T(l, `${eur(r.monat, l)} weniger netto im Monat; am Ende ${eur(r.ersparnis, l)} günstiger als der Kauf`, `${eur(r.monat, l)} less net pay a month; ${eur(r.ersparnis, l)} cheaper than buying in the end`) : T(l, `${eur(r.monat, l)} weniger netto im Monat; am Ende ${eur(-r.ersparnis, l)} teurer als der Kauf`, `${eur(r.monat, l)} less net pay a month; ${eur(-r.ersparnis, l)} more than buying in the end`),
       ton: lohnt ? 'favorable' : 'defavorable',
       rows: [
         [T(l, `Übernahme am Ende (${pct(v.uebernahme, l, 0)} der UVP)`, `Buy-out at the end (${pct(v.uebernahme, l, 0)} of the list price)`), eur(r.uebernahme, l)],
         [T(l, `Gesamt über ${num(r.laufzeit, l)} Monate, mit Übernahme`, `Total over ${num(r.laufzeit, l)} months, with buy-out`), eur(r.leasingGesamt, l)],
         [T(l, 'Barkauf zur UVP', 'Cash purchase at list price'), `${eur(r.kauf, l)} (${lohnt ? T(l, 'Ersparnis', 'saving') : T(l, 'Mehrkosten', 'extra cost')} ${pct(Math.abs(r.ersparnisProzent), l, 0)})`],
       ],
-      alert: r.renteMonat >= 0.01 ? T(l, `Rente: rund ${eur(r.renteMonat, l, 2)} weniger im Monat, ein Leben lang (zum Rentenwert ab 1. Juli 2026).`, `Pension: about ${eur(r.renteMonat, l, 2)} less per month for life (at the pension value from 1 July 2026).`) : undefined,
+      alert: r.renteMonat >= 0.01 ? T(l, `Rente: rund ${eur(r.renteMonat, l, 2)} weniger im Monat, ein Leben lang. Das ist im Vergleich mit dem Kauf nicht eingerechnet.`, `Pension: about ${eur(r.renteMonat, l, 2)} less per month for life. This is not included in the comparison with buying.`) : undefined,
       details: [
         [T(l, 'Umgewandelt vom Brutto', 'Converted from gross pay'), eur(r.umwandlung, l, 2)],
         [T(l, 'Geldwerter Vorteil (1 % eines Viertels der UVP)', 'Taxable benefit (1% of a quarter of the list price)'), eur(r.vorteil, l, 2)],
