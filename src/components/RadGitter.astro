@@ -5,8 +5,8 @@ import RadKarte from './RadKarte.astro';
 import { helpers } from '../lib/helpers';
 import { KAT_LABEL } from '../lib/minis/_modelle';
 import type { Locale } from '../i18n/routes';
-interface Props { ms: Modell[]; lang: Locale; sortiere?: 'preis' | 'akku' | 'gewicht'; eager?: boolean; voll?: boolean; schritt?: number; /** Marke, deren Räder zuerst stehen. */ vorn?: string }
-const { ms, lang, sortiere = 'preis', eager = false, voll = false, schritt = 24, vorn } = Astro.props;
+interface Props { ms: Modell[]; lang: Locale; sortiere?: 'preis' | 'akku' | 'gewicht'; eager?: boolean; voll?: boolean; /** Zweite Liste einer Seite, unter ihrem Rechner. */ zweit?: boolean; /** Marke, deren Räder zuerst stehen. */ vorn?: string }
+const { ms, lang, sortiere = 'preis', eager = false, voll = false, zweit = false, vorn } = Astro.props;
 const de = lang === 'de', H = helpers(lang);
 const w = { preis: (m: Modell) => m.preis_ab, akku: (m: Modell) => -Math.max(0, ...m.wh), gewicht: (m: Modell) => m.gewicht || 999 }[sortiere];
 const liste = [...ms].sort((a, b) => Number(b.marke === vorn) - Number(a.marke === vorn) || w(a) - w(b));
@@ -25,7 +25,7 @@ const akkus = [500, 700].filter((g) => ms.some((m) => Math.max(0, ...m.wh) >= g)
 </form>
 <slot />
 <p class="mb-3 mt-4 text-sm font-semibold text-navy-900" data-chrome><span data-anzahl>{liste.length}</span> {de ? 'Räder' : 'bikes'}</p>
-<div data-resultat data-liste aria-live="polite" class="rad-gitter" data-chrome data-schritt={schritt}>{liste.map((m, i) => <RadKarte m={m} lang={lang} voll={voll} eager={eager && i < 4} />)}</div>
+<div data-resultat={zweit ? undefined : ''} data-liste aria-live="polite" class="rad-gitter" data-chrome data-schritt={zweit ? 12 : 24}>{liste.map((m, i) => <RadKarte m={m} lang={lang} voll={voll} eager={eager && i < 4} />)}</div>
 <p data-leer hidden class="mt-3 font-medium text-navy-900">{de ? 'Kein Rad erfüllt alle Filter. Lockern Sie Preis oder Akku.' : 'No bike meets every filter. Relax the price or battery filter.'}</p>
 <p class="mt-5 text-center"><button type="button" class="knopf" data-mehr hidden>{de ? 'Weitere Räder zeigen' : 'Show more bikes'}</button></p>
 <script>

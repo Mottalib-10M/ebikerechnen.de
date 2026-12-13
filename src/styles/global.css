@@ -194,7 +194,7 @@ main h2 { text-decoration: none; }
   @media (max-width: 900px) { .rad-gitter, .bedarf, .paare { grid-template-columns: repeat(2, minmax(0, 1fr)); } .gross { grid-template-columns: minmax(0, 1fr); } }
   @media (max-width: 560px) {
     .rad-gitter, .paare { gap: 16px 10px; } .rad-name { font-size: 16px; margin: 8px 0 4px; } .rad-werte { flex-direction: column; gap: 0; font-size: 14px; margin-bottom: 8px; } .rad-werte span + span { border: 0; padding: 0; }
-    .rad-preis { font-size: 15px; padding: 6px 8px 5px; } .paar strong { font-size: 16px; } .bedarf strong { font-size: 15px; } .wahl { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .wahl > label { width: 100% !important; } .wahl > label:is(:has(input), :last-child:nth-child(even)), [data-duell] .wahl > label { grid-column: 1 / -1; } .wahl select { padding-left: 9px; }
+    .rad-preis { font-size: 15px; padding: 6px 8px 5px; } .paar strong { font-size: 16px; } .bedarf strong { font-size: 15px; } .wahl { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .wahl > label { width: 100% !important; } .wahl > label:is(:has(input), :last-child), [data-duell] .wahl > label { grid-column: 1 / -1; } .wahl select { padding-left: 9px; }
     .rad:has(details[open]) { grid-column: 1 / -1; }
   }
 }

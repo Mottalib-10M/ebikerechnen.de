@@ -37,12 +37,12 @@ const raten = duell ? ms.map((m) => rateModell(H, m.id)) : [];
 <PageLayout title={x.title} description={x.description} lang={lang} jsonLd={jsonLd} faqs={faqs} related={related} sources={sources} breadcrumbs={[{ label: x.nav }]} hero={{ h1: x.h1, intro }}>
   <div slot="hero" id="outil" data-outil class="carte-outil scroll-mt-24">
     {duell ? (<>
-      <div data-resultat><Ring ms={ms} l="de" links={links} /><div class="mt-4"><Vorn ms={ms} l="de" /></div></div>
-      <form action={route('e-bike-vergleich', lang)} method="get" class="mt-5" data-chrome>
+      <form action={route('e-bike-vergleich', lang)} method="get" class="mb-4" data-chrome>
         <input type="hidden" name="a" value={ms[0].id} />
         <label for="gegner" class="mb-1 block font-semibold text-navy-900">{ms[0].name} gegen ein anderes Rad</label>
         <div class="such"><select id="gegner" name="b" required><option value="" selected disabled>Rad wählen</option>{andere.map((m) => <option value={m.id}>{m.name}</option>)}</select><button type="submit" class="knopf">Duell</button></div>
       </form>
+      <div data-resultat><Ring ms={ms} l="de" links={links} /><div class="mt-4"><Vorn ms={ms} l="de" /></div></div>
     </>) : <RadSeite id={ms[0].id} lang={lang} />}
   </div>
   <article>

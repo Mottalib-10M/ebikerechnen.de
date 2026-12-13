@@ -16,6 +16,11 @@ const kurz: Array<[string, string]> = [
   frei(m) ? [de ? 'Für Fahrer und Gepäck' : 'For rider and luggage', `${H.num(frei(m))} kg`] : [de ? 'Unterstützung bis' : 'Assists up to', `${H.num(m.kmh)} km/h`],
 ];
 ---
+<form action={route('e-bike-vergleich', lang)} method="get" class="mb-4" data-chrome>
+  <input type="hidden" name="a" value={m.id} />
+  <label for="gegner" class="mb-1 block font-semibold text-navy-900">{de ? 'Mit einem anderen Rad vergleichen' : 'Compare with another bike'}</label>
+  <div class="such"><select id="gegner" name="b" required><option value="" selected disabled>{de ? 'Rad wählen' : 'Choose a bike'}</option>{andere.map((x) => <option value={x.id}>{x.name}</option>)}</select><button type="submit" class="knopf">{de ? 'Duell' : 'Duel'}</button></div>
+</form>
 <div class="gross">
   <figure class="m-0">
     <img src={m.foto.datei} width={m.foto.breite} height={m.foto.hoehe} alt={m.foto.alt[lang]} fetchpriority="high" />
@@ -25,10 +30,5 @@ const kurz: Array<[string, string]> = [
     <dl data-resultat class="m-0 grid grid-cols-2 border border-navy-300" data-chrome>{kurz.map(([a, b], i) => <div class={`px-3 py-2 ${i === 0 ? 'col-span-2' : 'border-t border-navy-200'} ${i && i % 2 === 0 ? 'border-l border-navy-200' : ''}`}><dt class="text-sm text-navy-700">{a}</dt><dd class="chiffre-cle m-0 text-lg font-bold tabular-nums">{b}</dd></div>)}</dl>
     <p class="mt-2 text-sm text-navy-700" data-chrome>{de ? 'Laut' : 'Per'} <a href={m.quelle} rel="nofollow noopener" target="_blank" class="underline">{m.marke}</a>, {de ? 'gelesen am' : 'read on'} {H.date(m.gelesen)}.</p>
     {m.kmh <= 25 && <a href={`${route('dienstrad-rechner', lang)}?upe=${m.preis_ab}`} class="knopf knopf-gold mt-4 block text-center">{de ? 'Als Dienstrad rechnen' : 'Work it out as a company bike'}</a>}
-    <form action={route('e-bike-vergleich', lang)} method="get" class="mt-4" data-chrome>
-      <input type="hidden" name="a" value={m.id} />
-      <label for="gegner" class="mb-1 block font-semibold text-navy-900">{de ? 'Mit einem anderen Rad vergleichen' : 'Compare with another bike'}</label>
-      <div class="such"><select id="gegner" name="b" required><option value="" selected disabled>{de ? 'Rad wählen' : 'Choose a bike'}</option>{andere.map((x) => <option value={x.id}>{x.name}</option>)}</select><button type="submit" class="knopf">{de ? 'Duell' : 'Duel'}</button></div>
-    </form>
   </div>
 </div>

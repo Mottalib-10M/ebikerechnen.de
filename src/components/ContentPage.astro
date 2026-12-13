@@ -62,7 +62,7 @@ const sources = page.sources.map((k) => ({ name: P.sources[k].label[lang], url: 
     <p class="mt-4 text-sm text-navy-700">{page.mini ? (de ? 'Berechnet auf Ihrem Handy oder Computer, nichts wird gesendet. Herausgeber:' : 'Calculated on your phone or computer, nothing is sent. Site published by') : (de ? 'Herausgeber:' : 'Published by')} <a href={route('about', lang)} class="underline">{AUTHOR_NAME}</a>{de ? ', unabhängig von Händlern, Herstellern und Leasinganbietern.' : ', independent of dealers, manufacturers and leasing companies.'} · <a href={route('method', lang)} class="underline">{label('method', lang)}</a> · <a href={route('editorial', lang)} class="underline">{ui.editorialPolicy}</a></p>
     {x.h2 && <h2 class="mt-6 border-b-[3px] border-accent-500 pb-1 text-xl font-bold text-navy-900">{x.h2}</h2>}
     <Clamp text={resume} lang={lang} id={`clamp-${page.id}`} sentences={2} class="mb-3 mt-5" />
-    {liste && page.liste!.titel && <section id="raeder" class="mt-8 scroll-mt-24"><h2 class="mb-4 text-xl font-bold text-navy-900">{page.liste!.titel[de ? 0 : 1]}</h2><RadGitter ms={liste.ms} lang={lang} sortiere={page.liste!.sortiere} schritt={12} /></section>}
+    {liste && page.liste!.titel && <section id="raeder" data-simulateur-secondaire class="mt-8 scroll-mt-24"><h2 class="mb-4 text-xl font-bold text-navy-900">{page.liste!.titel[de ? 0 : 1]}</h2><RadGitter ms={liste.ms} lang={lang} sortiere={page.liste!.sortiere} zweit /></section>}
   </article>
   <Fragment slot="fond"><Fragment set:html={x.body(H)} /></Fragment>
 </PageLayout>
