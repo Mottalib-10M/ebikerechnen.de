@@ -32,6 +32,7 @@ const karten = raeder.flatMap((r) => r.slice(0, 4)), v = vornMarken(keys);
 <PageLayout title={x.title} description={x.description} lang={lang} jsonLd={jsonLd} faqs={faqs} related={related} sources={sources} breadcrumbs={[{ label: label('e-bike-vergleich', lang), href: route('e-bike-vergleich', lang) }, { label: x.nav }]} hero={{ h1: x.h1, intro }}>
   <div slot="hero" id="outil" data-outil class="carte-outil scroll-mt-24">
     <form action={route('e-bike-vergleich', lang)} method="get" class="wahl mb-4" data-chrome aria-label="Zwei Räder wählen">
+      <p class="m-0 basis-full text-sm text-navy-700">Der Markenvergleich steht schon unten. Hier wählen Sie zwei einzelne Räder; günstigere Reihen ohne Foto stehen nur in der Tabelle.</p>
       {[0, 1].map((i) => <label class="min-w-0 flex-1 basis-56">{raeder[i].length ? `Rad von ${namen[i]}` : 'Anderes Rad'}<select name={'ab'[i]}>{(raeder[i].length ? raeder[i] : alle.filter((m) => !namen.includes(m.marke))).map((m) => <option value={m.id} selected={m.id === page.modelle[i]}>{m.name}</option>)}</select></label>)}
       <button type="submit" class="knopf">Diese zwei Räder vergleichen</button>
     </form>
@@ -47,7 +48,7 @@ const karten = raeder.flatMap((r) => r.slice(0, 4)), v = vornMarken(keys);
     <h2 class="mb-3 text-2xl font-bold text-navy-900">{namen.join(' und ')}: beide Programme nebeneinander</h2>
     <div data-vergleich-tabelle class="waage zwei"><div class="waage-zeile waage-kopf">{namen.map((n) => <span>{n}</span>)}</div>{zeilenMarken(keys).map(([a, ...w]) => <div class="waage-zeile"><p>{a}</p>{w.map((y) => <span class={y === 'nicht angegeben' ? 'italic !font-normal text-navy-600' : ''}>{y}</span>)}</div>)}</div>
     <p class="mt-2 text-sm text-navy-700">Listenpreise der deutschen Websites, gelesen am {H.date(P.gelesen)}. Händlerpreise können abweichen. Wh ist die Größe des Akkus: je mehr Wh, desto seltener laden Sie.</p>
-    <p class="mt-4 flex flex-wrap gap-3" data-chrome><a href={`${route('e-bike-modelle', lang)}?tief=1`} class="knopf">Räder mit tiefem Einstieg ansehen</a><a href={`${route('e-bike-modelle', lang)}?preis=3500`} class="knopf">Räder bis 3.500 € ansehen</a></p>
+    <p class="mt-4 flex flex-wrap gap-3" data-chrome><a href={`${route('e-bike-modelle', lang)}?tief=1`} class="knopf">Räder mit tiefem Einstieg ansehen</a><a href={`${route('e-bike-modelle', lang)}?preis=3500`} class="knopf">Räder bis 3.500 € ansehen</a><a href={`${route('e-bike-modelle', lang)}?tief=1&preis=3500`} class="knopf">Beides zusammen</a></p>
     <h2 class="mb-3 mt-8 text-2xl font-bold text-navy-900">Wer liegt vorn?</h2>
     <div class="vorn">{v.map((y) => <div><small>{y.titel}</small><strong>{y.name}</strong><span>{y.detail}</span></div>)}</div>
     <h2 class="mb-3 mt-8 text-2xl font-bold text-navy-900">Welche Marke für wen?</h2>

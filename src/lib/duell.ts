@@ -82,6 +82,9 @@ export function vorsprung(ms: Modell[], l: L): Array<{ id: string; titel: string
     const f = (x: number) => (c.id === 'preis' ? eur(x, l) : `${num(x, l, c.d)} ${c.u}`);
     out.push({ id: c.id, titel: c.titel[l === 'de' ? 0 : 1], m: ms[w.indexOf(best)], detail: c.id === 'preis' ? T(l, `${f(zweit - best)} weniger`, `${f(zweit - best)} less`) : T(l, `${f(best)} statt ${f(zweit)}`, `${f(best)} rather than ${f(zweit)}`) });
   }
+  // Fest eingebauter Akku : zählt nur, wenn der Hersteller des anderen Rads « herausnehmbar » schreibt.
+  const raus = ms.filter((m) => !m.akku_fest && /herausnehmbar/.test(m.extra.de)), fest = ms.filter((m) => m.akku_fest);
+  if (raus.length === 1 && fest.length === ms.length - 1) out.unshift({ id: 'laden', titel: T(l, 'Laden in der Wohnung', 'Charging indoors'), m: raus[0], detail: T(l, 'Akku herausnehmbar statt fest eingebaut', 'removable rather than built-in battery') });
   return out;
 }
 /** « Was die Zahlen sagen » : je Kriterium ein Satz, dazu, wo kein Urteil möglich ist und was Wh und Nm bedeuten. */
@@ -95,6 +98,7 @@ export function aussagen(ms: Modell[], l: L): string[] {
     ...(mehrere.length ? [T(l, 'Beim Akku vergleichen wir die Größe zum Preis „ab“; größere Akkus stehen in der Tabelle.', 'For the battery we compare the size at the “from” price; bigger ones are in the table.')] : []),
     ...mehrere.filter((m) => !m.wh_ab).map((m) => T(l, `${m.name}: Welcher Akku im Ab-Preis steckt, nennt der Hersteller nicht, deshalb kein Urteil zum Akku.`, `${m.name}: the maker does not say which battery the starting price covers, so no verdict on the battery.`)),
     ...ms.filter((m) => m.nm_update).map((m) => T(l, `${m.name}: Der Motor lässt sich laut Hersteller per Update auf bis zu ${m.nm_update} Nm stellen, deshalb kein Urteil zur Motorkraft.`, `${m.name}: per the maker a software update raises the motor to as much as ${m.nm_update} Nm, so no verdict on motor strength.`)),
+    ...(ms.some((m) => nachBafa(m)) ? [T(l, 'Der Preis nach Bundeszuschuss gilt nur für Firmen. Privat zahlen einzelne Städte mit; das prüfen Sie auf unserer Seite zur Lastenrad-Förderung.', 'The price after the federal grant is for companies only. Private buyers may get money from some towns; check our cargo bike grant page.')] : []),
     ...fehlend.map(([n, o]) => T(l, `${n} nicht vergleichbar: ${o.map((m) => m.name).join(', ')} ohne Angabe des Herstellers.`, `No comparison of ${n}: the maker gives no figure for ${o.map((m) => m.name).join(', ')}.`)),
     T(l, 'Wh ist die Größe des Akkus, bei gleichem Verbrauch heißt mehr Wh mehr Reichweite; Nm ist die Kraft des Motors am Berg und beim Anfahren.', 'Wh is the size of the battery; at the same consumption, more Wh means more range. Nm is the strength of the motor uphill and when setting off.'),
     ...(ms.filter((m) => m.reichweite).length > 1 ? [T(l, 'Die Kilometer sind Höchstwerte der Hersteller, jeder misst anders: Für den Alltag sind sie nicht direkt vergleichbar.', 'The kilometres are the makers’ best figures and each measures differently, so they are not directly comparable in daily use.')] : []),
@@ -103,7 +107,8 @@ export function aussagen(ms: Modell[], l: L): string[] {
 export function fuerWen(ms: Modell[], l: L): Array<[Modell, string]> {
   const v = vorsprung(ms, l);
   return ms.map((m) => {
-    const p = v.filter((x) => x.m.id === m.id).flatMap((x) => KRIT.find((c) => c.id === x.id)!.rat(m)?.[l === 'de' ? 0 : 1] ?? []);
+    const p = v.filter((x) => x.m.id === m.id).flatMap((x) => x.id === 'laden' ? T(l, 'Sie den Akku in der Wohnung laden müssen, etwa ohne Aufzug', 'you have to charge the battery in your flat, for instance without a lift') : KRIT.find((c) => c.id === x.id)!.rat(m)?.[l === 'de' ? 0 : 1] ?? []);
+    if (m.akku_fest && p.length) p.push(T(l, 'am Stellplatz eine Steckdose ist', 'there is a socket where you park it'));
     const liste = p.length > 1 ? `${p.slice(0, -1).join(', ')} ${T(l, 'und', 'and')} ${p[p.length - 1]}` : p[0];
     return [m, p.length ? T(l, `wenn ${liste}.`, `if ${liste}.`) : T(l, `bei keiner dieser Zahlen deutlich vorn. Was das Rad ausmacht: ${m.extra.de}.`, `not clearly ahead on any of these figures. What sets it apart: ${m.extra.en}.`)];
   });
