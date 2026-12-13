@@ -26,7 +26,7 @@ html { font-size: 17px; } body { line-height: 1.65; } .tabular-nums { font-varia
 /* Titres : césure selon la langue de la page, jamais de débordement sur mobile (RECETTE §10.3). */
 h1, h2, h3, h4 { overflow-wrap: break-word; }
 /* Césure seulement là où les mots composés débordent (« Versicherungspflichtverhältnis ») ; en anglais elle coupait « bid-ding » (sg-car-cost, 2026-10-24). */
-:is(:lang(de), :lang(nl), :lang(fi), :lang(sv), :lang(da), :lang(nb), :lang(no), :lang(is), :lang(hu), :lang(et)) :is(h1, h2, h3, h4) { hyphens: auto; }
+:is(:lang(de), :lang(nl), :lang(fi), :lang(sv), :lang(da), :lang(nb), :lang(no), :lang(is), :lang(hu), :lang(et)) :is(h1, h2, h3, h4) { hyphens: auto; hyphenate-limit-chars: 14 6 4; }
 
 /* Rythme vertical (RECETTE §10.3) : le contenu ne touche jamais le calculateur. */
 .rechner { margin-bottom: 3rem; }
@@ -169,7 +169,7 @@ main h2 { text-decoration: none; }
   .rad-daten dl { margin: 8px 0; } .rad-daten dl > div { border-top: 1px solid var(--color-navy-100); padding: 5px 0; } .rad-daten dt { color: var(--color-navy-600); } .rad-daten dd { margin: 0; font-weight: 600; } .rad-daten p { margin: 8px 0 0; } .rad-daten a { color: var(--color-accent-700); text-decoration: underline; }
   .rad { scroll-margin-top: 6rem; }
   .kopfzeile { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 20px; border-top: 3px solid var(--color-schwarz); padding-top: 10px; margin-bottom: 16px; }
-  .kopfzeile h2 { font-size: 1.5rem; } .kopfzeile a { font-weight: 700; color: var(--color-accent-700); text-decoration: underline; text-decoration-color: var(--color-gold-500); }
+  .kopfzeile h2 { font-size: 1.5rem; line-height: 1.25; } .kopfzeile a { font-weight: 700; color: var(--color-accent-700); text-decoration: underline; text-decoration-color: var(--color-gold-500); }
   .bedarf { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 3px; background: var(--color-schwarz); border: 3px solid var(--color-schwarz); }
   .bedarf a { position: relative; display: block; color: #fff; text-decoration: none; background: var(--color-schwarz); }
   .bedarf img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
@@ -177,11 +177,11 @@ main h2 { text-decoration: none; }
   .paare { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px 18px; }
   .paar { display: block; color: var(--color-schwarz); text-decoration: none; border-bottom: 3px solid var(--color-schwarz); padding-bottom: 10px; }
   .paar:hover { border-bottom-color: var(--color-accent-500); }
-  .paar-bilder { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 3px; } .paar-bilder img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; background: var(--color-navy-100); }
+  .paar-bilder { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 3px; } .paar-bilder img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; background: var(--color-navy-100); }
   .paar-bilder::after { content: "gegen"; position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); background: var(--color-schwarz); color: var(--color-gold-400); font-size: 12px; font-weight: 700; padding: 3px 9px; } :lang(en) .paar-bilder::after { content: "vs"; }
   .paar strong { display: block; margin-top: 10px; font-family: var(--font-serif); font-size: 18px; line-height: 1.25; } .paar small { display: block; margin-top: 4px; font-size: 14px; color: var(--color-navy-700); }
-  .ring { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; } .ring figure { margin: 0; } .ring img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; background: var(--color-navy-100); }
-  .ring .rad-name { display: block; color: var(--color-schwarz); } .ring figcaption { font-size: 12px; color: var(--color-navy-600); }
+  .gegner { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; } .gegner figure { margin: 0; } .gegner img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; background: var(--color-navy-100); }
+  .gegner .rad-name { display: block; color: var(--color-schwarz); } .gegner figcaption { font-size: 12px; color: var(--color-navy-600); }
   .vorn { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); border: 1px solid var(--color-schwarz); } .vorn > div { padding: 10px 12px; border-right: 1px solid var(--color-navy-200); } .vorn small { display: block; font-size: 13px; font-weight: 600; color: var(--color-navy-700); } .vorn strong { display: block; font-size: 16px; line-height: 1.25; } .vorn span { font-size: 14px; color: var(--color-accent-700); font-weight: 600; }
   .wahl { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: end; } .wahl label { display: block; font-size: 14px; font-weight: 600; color: var(--color-navy-800); }
   .wahl :is(select, input), .such select { appearance: none; display: block; width: 100%; margin-top: 4px; border: 1px solid var(--color-navy-500); border-radius: 0; background-color: #fff; padding: 9px 12px; font-size: 16px; color: var(--color-schwarz); }
@@ -194,7 +194,7 @@ main h2 { text-decoration: none; }
   @media (max-width: 900px) { .rad-gitter, .bedarf, .paare { grid-template-columns: repeat(2, minmax(0, 1fr)); } .gross { grid-template-columns: minmax(0, 1fr); } }
   @media (max-width: 560px) {
     .rad-gitter, .paare { gap: 16px 10px; } .rad-name { font-size: 16px; margin: 8px 0 4px; } .rad-werte { flex-direction: column; gap: 0; font-size: 14px; margin-bottom: 8px; } .rad-werte span + span { border: 0; padding: 0; }
-    .rad-preis { font-size: 15px; padding: 6px 8px 5px; } .paar strong { font-size: 16px; } .bedarf strong { font-size: 15px; } .wahl > label { width: 100% !important; }
+    .rad-preis { font-size: 15px; padding: 6px 8px 5px; } .paar strong { font-size: 16px; } .bedarf strong { font-size: 15px; } .wahl { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .wahl > label { width: 100% !important; } .wahl > label:is(:has(input), :last-child:nth-child(even)), [data-duell] .wahl > label { grid-column: 1 / -1; } .wahl select { padding-left: 9px; }
     .rad:has(details[open]) { grid-column: 1 / -1; }
   }
 }

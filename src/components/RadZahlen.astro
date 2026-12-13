@@ -13,8 +13,11 @@ interface Props { id: string; lang: Locale }
 const { id, lang } = Astro.props;
 const m = modell(id)!, H = helpers(lang), de = lang === 'de';
 const pedelec = m.kmh <= 25, r = rateModell(H, id), V = H.P.exemple.valeurs;
-const st = plaetze(m, lang), ds = duelleMit(id);
+
 const aehnlich = MODELLE.filter((x) => x.id !== id).sort((a, b) => Number(a.kategorie[0] !== m.kategorie[0]) - Number(b.kategorie[0] !== m.kategorie[0]) || Math.abs(a.preis_ab - m.preis_ab) - Math.abs(b.preis_ab - m.preis_ab)).slice(0, 4);
+const st = plaetze(m, lang), eigene = duelleMit(id), gehabt = new Set(eigene.flatMap((d) => d.ms.map((x) => x.id)));
+/** Höchstens drei Karten : geschriebene Duelle zuerst, dann ähnliche Räder als « Ihr eigenes Duell ». */
+const ds = [...eigene, ...aehnlich.filter((x) => !gehabt.has(x.id)).map((x) => ({ id: x.id, titel: x.name, href: `${route('e-bike-vergleich', lang)}?a=${id}&b=${x.id}`, ms: [m, x] }))].slice(0, 3);
 ---
 {pedelec && (
   <section class="mt-8" aria-labelledby="gerechnet">
@@ -26,7 +29,7 @@ const aehnlich = MODELLE.filter((x) => x.id !== id).sort((a, b) => Number(a.kate
 {st.length > 0 && (
   <section class="mt-8" aria-labelledby="plus">
     <div class="kopfzeile"><h2 id="plus">{de ? 'Stärken und Schwächen nach Datenblatt' : 'Strengths and weaknesses by data sheet'}</h2></div>
-    <div class="grid gap-x-8 gap-y-4 sm:grid-cols-2">{[true, false].map((g) => <div><p class="font-bold text-navy-900">{g ? (de ? 'Stark' : 'Strong') : (de ? 'Schwach' : 'Weak')}</p><ul class="m-0 mt-1 list-none space-y-1 p-0 text-navy-900">{st.filter((x) => x.gut === g).map((x) => <li>{g ? '+' : '−'} {x.text}</li>)}{!st.some((x) => x.gut === g) && <li>{de ? 'Keine Zahl im ' : 'No figure in the '}{g ? (de ? 'oberen' : 'top') : (de ? 'unteren' : 'bottom')}{de ? ' Drittel.' : ' third.'}</li>}</ul></div>)}</div>
+    <div class="grid gap-x-8 gap-y-4 sm:grid-cols-2">{[true, false].map((g) => <div><p class="font-bold text-navy-900">{g ? (de ? 'Stark' : 'Strong') : (de ? 'Schwach' : 'Weak')}</p><ul class="m-0 mt-1 list-none space-y-1 p-0 text-navy-900">{st.filter((x) => x.gut === g).map((x) => <li>{`${g ? '+' : '−'}\u00a0${x.text}`}</li>)}{!st.some((x) => x.gut === g) && <li>{de ? 'Keine Zahl im ' : 'No figure in the '}{g ? (de ? 'oberen' : 'top') : (de ? 'unteren' : 'bottom')}{de ? ' Drittel.' : ' third.'}</li>}</ul></div>)}</div>
     <p class="mt-2 text-sm text-navy-700">{de ? `Verglichen mit den Rädern vom Typ ${KAT_LABEL[m.kategorie[0]][0]} auf dieser Website, soweit der Hersteller die Zahl nennt.` : `Compared with the ${KAT_LABEL[m.kategorie[0]][1]} models on this website, where the manufacturer states the figure.`}</p>
   </section>
 )}
@@ -35,5 +38,5 @@ const aehnlich = MODELLE.filter((x) => x.id !== id).sort((a, b) => Number(a.kate
   <Fragment set:html={H.table([de ? 'Angabe' : 'Item', de ? 'Laut Hersteller' : 'Per the manufacturer'], [...datenblatt(m, lang), [de ? 'Außerdem' : 'Also', m.extra[lang]]])} />
   <p class="text-sm text-navy-700">{m.gewicht ? `${de ? 'Gewicht' : 'Weight'}: ${m.gewicht_info[lang]}. ` : ''}{de ? 'Stand' : 'Version'}: {m.jahr}. {de ? 'Händlerpreise können abweichen.' : 'Dealer prices may differ.'}</p>
 </section>
-{de && ds.length > 0 && <section class="mt-10" data-chrome><div class="kopfzeile"><h2>Duelle mit dem {m.name}</h2><a href={`${route('e-bike-vergleich', lang)}?a=${m.id}`}>Eigenes Duell</a></div><div class="paare">{ds.slice(0, 3).map((d) => <PaarKarte d={d} />)}</div></section>}
+<section class="mt-10" data-chrome><div class="kopfzeile"><h2>{de ? `${m.name} im Duell` : `${m.name} in a duel`}</h2><a href={`${route('e-bike-vergleich', lang)}?a=${m.id}`}>{de ? 'Eigenes Duell' : 'Your own duel'}</a></div><div class="paare">{ds.filter((d) => de || d.href.startsWith('/en/')).map((d) => <PaarKarte d={d} lang={lang} />)}</div></section>
 <section class="mt-10" data-chrome><div class="kopfzeile"><h2>{de ? 'Ähnliche Räder' : 'Similar bikes'}</h2><a href={route('e-bike-modelle', lang)}>{de ? 'Alle Räder' : 'All bikes'}</a></div><div class="rad-gitter">{aehnlich.map((x) => <RadKarte m={x} lang={lang} />)}</div></section>

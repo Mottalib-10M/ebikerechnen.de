@@ -46,7 +46,7 @@ const ratgeber = ['e-bike-kaufen', 'e-bike-leasing', 'e-bike-gebraucht', 'e-bike
   <div slot="hero" id="finder" data-outil class="carte-outil scroll-mt-24">
     <form data-radsuche action={route('e-bike-vergleich', lang)} method="get" class="m-0" role="search">
       <label for="rad" class="mb-1 block font-bold text-navy-900">{de ? 'Welches E-Bike interessiert Sie?' : 'Which e-bike are you looking at?'}</label>
-      <div class="such"><select id="rad" name="a"><option value="" selected>{de ? `Eines von ${alle.length} Modellen wählen` : `Choose one of ${alle.length} models`}</option>{alle.map((m) => <option value={m.id} data-href={radHref(m, lang)}>{m.name}</option>)}</select><button type="submit" class="knopf">{de ? 'Ansehen' : 'View'}</button></div>
+      <div class="such"><select id="rad" name="a"><option value="" selected>{de ? 'Modell wählen' : 'Choose a model'}</option>{alle.map((m) => <option value={m.id} data-href={radHref(m, lang)}>{m.name}</option>)}</select><button type="submit" class="knopf">{de ? 'Ansehen' : 'View'}</button></div>
     </form>
     <div data-resultat class="mt-4 grid gap-3 sm:grid-cols-2">
       <a href={route('dienstrad-rechner', lang)} class="knopf knopf-gold block"><span class="block text-lg">{de ? 'Dienstrad-Rechner' : 'Company bike calculator'}</span><span class="block text-sm font-medium">{de ? 'Was das Rad Sie netto im Monat kostet' : 'What the bike costs you net each month'}</span></a>

@@ -21,10 +21,9 @@ const sources = [...new Map(MODELLE.map((m) => [m.marke, { name: `${m.marke} (${
 const related = ['dienstrad-rechner', 'e-bike-vergleich', 'e-bike-kaufen'].map((id) => ({ href: route(id, lang), name: label(id, lang), description: pageById(id)![lang].card }));
 ---
 <PageLayout title={x.title} description={x.description} lang={lang} jsonLd={jsonLd} faqs={faqs} related={related} sources={sources} breadcrumbs={[{ label: x.nav }]} hero={{ h1: x.h1, intro }}>
-  <div slot="hero" id="outil" data-outil class="carte-outil scroll-mt-24"><RadGitter ms={MODELLE} lang={lang} voll eager><Clamp text={x.resume(H)} lang={lang} id="clamp-katalog" sentences={2} class="mt-4" /></RadGitter></div>
+  <div slot="hero" id="outil" data-outil class="carte-outil scroll-mt-24"><RadGitter ms={MODELLE} lang={lang} voll eager><h2 class="mb-0 mt-5 text-lg font-bold text-navy-900">{x.h2}</h2><Clamp text={x.resume(H)} lang={lang} id="clamp-katalog" sentences={2} class="mt-1" /></RadGitter></div>
   <article>
     <p class="text-sm text-navy-700">{de ? 'Preise der deutschen Hersteller-Websites, gelesen am 12. und 13. Dezember 2026. Herausgeber:' : 'Prices from the manufacturers’ German websites, read on 12 and 13 December 2026. Published by'} <a href={route('about', lang)} class="underline">{AUTHOR_NAME}</a></p>
-    {x.h2 && <h2 class="mt-6 border-b-[3px] border-accent-500 pb-1 text-xl font-bold text-navy-900">{x.h2}</h2>}
   </article>
   <Fragment slot="fond"><Fragment set:html={x.body(H)} /></Fragment>
 </PageLayout>

@@ -17,7 +17,8 @@ const klein = m.foto.datei.replace('/modelle/', '/modelle/klein/');
 <Tag {...(auf ? { id: m.id } : { href })} class="rad" data-name={m.name} data-marke={m.marke} data-preis={m.preis_ab} data-akku={akkuMax(m)} data-gewicht={m.gewicht || 999} data-kat={m.kategorie.join(' ')}>
   <div class="rad-bild"><img src={klein} srcset={`${klein} 480w, ${m.foto.datei} ${m.foto.breite}w`} sizes="(max-width: 900px) 46vw, 270px" width="480" height={Math.round(480 * m.foto.hoehe / m.foto.breite)} alt={m.foto.alt[lang]} loading={eager ? 'eager' : 'lazy'} decoding="async" /><span class="rad-preis"><small>{de ? 'ab' : 'from'}</small>{H.eur(m.preis_ab)}</span></div>
   <h3 class="rad-name">{m.name}</h3>
-  <p class="rad-werte"><span>{akkuMax(m) ? `${de ? 'Akku' : 'Battery'} ${H.num(akkuMax(m))} Wh` : m.reichweite ? `${de ? 'bis' : 'up to'} ${H.num(m.reichweite)} km` : (de ? 'Akku k. A.' : 'Battery n/a')}</span><span>{m.gewicht ? `${H.num(m.gewicht, 1)} kg` : (de ? 'Gewicht k. A.' : 'Weight n/a')}</span></p>
+  <p class="rad-werte"><span>{akkuMax(m) ? `${m.wh.length > 1 ? (de ? 'Akku bis' : 'Battery to') : de ? 'Akku' : 'Battery'} ${H.num(akkuMax(m))} Wh` : m.reichweite ? `${de ? 'bis' : 'up to'} ${H.num(m.reichweite)} km` : (de ? 'Akku k. A.' : 'Battery n/a')}</span><span>{m.gewicht ? `${H.num(m.gewicht, 1)} kg` : (de ? 'Gewicht k. A.' : 'Weight n/a')}</span></p>
+  {voll && !auf && <p class="rad-daten m-0 font-bold text-accent-700">{de ? 'Eigene Seite mit allen Daten' : 'Own page with all data'}</p>}
   {auf && (
     <details class="rad-daten"><summary>{de ? 'Alle Daten' : 'All data'}</summary>
       <dl>{[[de ? 'Radtyp' : 'Bike type', m.kategorie.map((k) => KAT_LABEL[k][de ? 0 : 1]).join(', ')], ...datenblatt(m, lang), [de ? 'Außerdem' : 'Also', m.extra[lang]]].map(([a, b]) => <div><dt>{a}</dt><dd>{b}</dd></div>)}</dl>
