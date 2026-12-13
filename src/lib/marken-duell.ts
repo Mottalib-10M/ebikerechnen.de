@@ -35,7 +35,8 @@ export function fuerWenMarken(keys: string[]): Array<[string, string]> {
   const ms = keys.map(marke);
   return ms.map((m, i) => {
     const o = ms[1 - i], nur = TYPEN.filter(([t]) => Number.isFinite(ab(m, t)) && !Number.isFinite(ab(o, t))).map(([, , x]) => x);
-    const p = [...(ab(m) < ab(o) * 0.97 ? ['der Einstiegspreis zählt'] : []), ...(nur.length ? [`Sie ${nur.length > 1 ? `${nur.slice(0, -1).join(', ')} oder ${nur[nur.length - 1]}` : nur[0]} suchen; das führt ${o.name} nicht`] : []), ...(zahl(m, 's45') && !zahl(o, 's45') && !offen(o, 's45') ? ['Sie schneller als 25 km/h unterstützt werden wollen'] : [])];
+    const eigen = motoren(m).split(', ').filter((x) => !motoren(o).split(', ').includes(x));
+    const p = [...(ab(m) < ab(o) * 0.97 ? ['der Einstiegspreis zählt'] : []), ...(nur.length ? [`Sie ${nur.length > 1 ? `${nur.slice(0, -1).join(', ')} oder ${nur[nur.length - 1]}` : nur[0]} suchen; das führt ${o.name} nicht`] : []), ...(eigen.length ? [`Sie einen Motor von ${eigen.length > 1 ? `${eigen.slice(0, -1).join(', ')} oder ${eigen[eigen.length - 1]}` : eigen[0]} wollen`] : []), ...(zahl(m, 's45') && !zahl(o, 's45') && !offen(o, 's45') ? ['Sie schneller als 25 km/h unterstützt werden wollen'] : [])];
     return [m.name, p.length ? `wenn ${p.join(', oder wenn ')}.` : 'wenn Ihnen Händler, Probefahrt und Ausstattung mehr sagen als der Einstiegspreis; bei den Radtypen deckt die andere Marke dasselbe ab.'];
   });
 }

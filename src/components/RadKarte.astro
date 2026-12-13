@@ -16,7 +16,7 @@ const mehr = de ? 'Rad ansehen' : 'View bike';
 const klein = m.foto.datei.replace('/modelle/', '/modelle/klein/');
 ---
 <Tag {...(auf ? { id: m.id } : { href })} class="rad" data-name={m.name} data-marke={m.marke} data-preis={m.preis_ab} data-akku={akkuSicher(m)} data-gewicht={m.gewicht || 999} data-tief={m.tiefeinsteiger ? 1 : 0} data-kat={m.kategorie.join(' ')}>
-  <div class="rad-bild"><img src={klein} srcset={`${klein} 480w, ${m.foto.datei} ${m.foto.breite}w`} sizes="(max-width: 900px) 46vw, 270px" width="480" height={Math.round(480 * m.foto.hoehe / m.foto.breite)} alt={m.foto.alt[lang]} loading={eager ? 'eager' : 'lazy'} decoding="async" /><span class="rad-preis"><small>{de ? 'ab' : 'from'}</small>{H.eur(m.preis_ab)}</span></div>
+  <div class="rad-bild"><img data-hoch={m.foto.hoehe > m.foto.breite ? '' : undefined} src={klein} srcset={`${klein} 480w, ${m.foto.datei} ${m.foto.breite}w`} sizes="(max-width: 900px) 46vw, 270px" width="480" height={Math.round(480 * m.foto.hoehe / m.foto.breite)} alt={m.foto.alt[lang]} loading={eager ? 'eager' : 'lazy'} decoding="async" /><span class="rad-preis"><small>{de ? 'ab' : 'from'}</small>{H.eur(m.preis_ab)}</span></div>
   <span class="rad-typ">{m.kategorie.slice(0, 2).map((k) => KAT_LABEL[k][de ? 0 : 1]).join(' · ')}</span>
   <h3 class="rad-name">{m.name}</h3>
   <p class="rad-werte"><span>{akkuText(m, lang) ? `${de ? 'Akku' : 'Battery'} ${akkuText(m, lang)}` : m.reichweite ? `${de ? 'bis' : 'up to'} ${H.num(m.reichweite)} km` : (de ? 'Akku k. A.' : 'Battery n/a')}</span><span>{m.gewicht ? `${H.num(m.gewicht, 1)} kg` : (de ? 'Gewicht k. A.' : 'Weight n/a')}</span></p>

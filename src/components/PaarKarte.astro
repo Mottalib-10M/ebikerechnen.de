@@ -6,6 +6,6 @@ interface Props { d: DuellEintrag; lang?: 'de' | 'en' }
 const { d, lang = 'de' } = Astro.props; const H = helpers(lang);
 ---
 <a href={d.href} class="paar">
-  <div class="paar-bilder">{d.ms.map((m) => <img src={m.foto.datei.replace('/modelle/', '/modelle/klein/')} width="480" height={Math.round(480 * m.foto.hoehe / m.foto.breite)} alt="" loading="lazy" decoding="async" />)}</div>
+  <div class="paar-bilder">{d.ms.map((m) => <img data-hoch={m.foto.hoehe > m.foto.breite ? '' : undefined} src={m.foto.datei.replace('/modelle/', '/modelle/klein/')} width="480" height={Math.round(480 * m.foto.hoehe / m.foto.breite)} alt="" loading="lazy" decoding="async" />)}</div>
   <strong>{d.ms.map((m) => m.name).join(' / ')}</strong><small>{d.ms.map((m) => `${lang === 'de' ? 'ab' : 'from'} ${H.eur(m.preis_ab)}`).join(' · ')}</small>
 </a>

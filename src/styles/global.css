@@ -160,6 +160,7 @@ main h2 { text-decoration: none; }
   .rad[hidden] { display: none; }
   .rad:is(a):hover { border-bottom-color: var(--color-accent-500); } .rad:is(a):hover .rad-name { text-decoration: underline; text-decoration-color: var(--color-gold-500); text-underline-offset: 3px; }
   .rad-bild { position: relative; } .rad-bild img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; background: var(--color-navy-100); }
+  img[data-hoch] { object-fit: contain !important; }
   .rad-preis { position: absolute; left: 0; bottom: 0; background: var(--color-gold-400); color: var(--color-schwarz); font-weight: 800; font-size: 17px; line-height: 1; padding: 8px 12px 7px; font-variant-numeric: tabular-nums; white-space: nowrap; }
   .rad-preis small { font-weight: 600; font-size: 12px; margin-right: 4px; }
   .rad-name { font-family: var(--font-serif); font-weight: 700; font-size: 19px; line-height: 1.2; margin: 10px 0 8px; }

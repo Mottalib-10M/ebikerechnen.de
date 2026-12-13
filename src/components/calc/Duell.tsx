@@ -9,7 +9,7 @@ export function Ring({ ms, l, links }: { ms: Modell[]; l: L; links: Record<strin
   const de = l === 'de', na = de ? 'k. A.' : 'n/a';
   const seite = (m: Modell) => (
     <figure key={m.id}>
-      <div className="rad-bild"><img src={m.foto.datei} width={m.foto.breite} height={m.foto.hoehe} alt={m.foto.alt[l]} decoding="async" /></div>
+      <div className="rad-bild"><img data-hoch={m.foto.hoehe > m.foto.breite ? '' : undefined} src={m.foto.datei} width={m.foto.breite} height={m.foto.hoehe} alt={m.foto.alt[l]} decoding="async" /></div>
       <a href={links[m.id]} className="rad-name">{m.name}</a>
       <dl>
         <div><dd>{formatMoney(m.preis_ab, 0, l)}</dd><dt>{de ? 'Preis ab' : 'Price from'}</dt></div>

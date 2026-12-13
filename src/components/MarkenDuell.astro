@@ -39,7 +39,7 @@ const karten = raeder.flatMap((r) => r.slice(0, 4)), v = vornMarken(keys);
       <figure>
         {m ? <div class="rad-bild"><img src={m.foto.datei} width={m.foto.breite} height={m.foto.hoehe} alt={m.foto.alt.de} loading="eager" decoding="async" /></div> : <div class="marke-tafel"><span>{namen[i]}</span><small>kein frei nutzbares Foto</small></div>}
         <a href={route(seiten[k], lang)} class="rad-name">{namen[i]}</a>
-        <dl><div><dd>{f[1][i + 1]}</dd><dt>Einstieg ab</dt></div><div><dd>{f[0][i + 1]}</dd><dt>Reihen</dt></div><div><dd>{f.find((z) => z[0].startsWith('Größter'))![i + 1]}</dd><dt>größter Akku</dt></div></dl>
+        <dl><div><dd>{f[1][i + 1]}</dd><dt>Einstieg ab</dt></div><div><dd>{f[0][i + 1]}</dd><dt>Reihen</dt></div><div><dd>{f.find((z) => z[0].startsWith('Größter'))![i + 1]}</dd><dt>Akku bis</dt></div></dl>
         <figcaption>{m && <>Im Bild: {m.name}. Foto: <a href={m.foto.seite} target="_blank" rel="nofollow noopener" class="underline">{m.foto.autor}</a>, <a href={m.foto.lizenzUrl} target="_blank" rel="nofollow noopener" class="underline">{m.foto.lizenz}</a></>}</figcaption>
       </figure>); })}<span class="gegner-mitte" aria-hidden="true">oder</span></div>
   </div>
