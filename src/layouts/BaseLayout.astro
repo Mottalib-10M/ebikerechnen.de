@@ -42,6 +42,8 @@ const crumbAside = Astro.slots.has('crumb-aside') ? (await Astro.slots.render('c
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    {/* Eingaben stehen in der Adresse: Sie dürfen nicht über den Referrer der nächsten Seite zu Google gelangen. */}
+    <meta name="referrer" content="strict-origin" />
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalUrl} />
