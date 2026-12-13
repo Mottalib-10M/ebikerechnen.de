@@ -10,7 +10,7 @@ const m = modell(id)!, H = helpers(lang), de = lang === 'de', na = de ? 'k. A.' 
 const andere = MODELLE.filter((x) => x.id !== id).sort((a, b) => a.name.localeCompare(b.name, 'de'));
 const kurz: Array<[string, string]> = [
   [de ? 'Preisempfehlung' : 'List price', preisText(m, lang)],
-  [de ? 'Akku' : 'Battery', akkuMax(m) ? `${de ? 'bis' : 'up to'} ${H.num(akkuMax(m))} Wh` : na],
+  [de ? 'Akku' : 'Battery', akkuMax(m) ? `${m.wh.length > 1 ? (de ? 'bis ' : 'up to ') : ''}${H.num(akkuMax(m))} Wh` : na],
   [de ? 'Gewicht' : 'Weight', m.gewicht ? `${H.num(m.gewicht, 1)} kg` : na],
   [de ? 'Drehmoment' : 'Torque', m.nm ? `${H.num(m.nm)} Nm` : na],
   frei(m) ? [de ? 'Für Fahrer und Gepäck' : 'For rider and luggage', `${H.num(frei(m))} kg`] : [de ? 'Unterstützung bis' : 'Assists up to', `${H.num(m.kmh)} km/h`],
