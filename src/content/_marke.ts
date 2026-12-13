@@ -4,6 +4,6 @@ import { familien, spanneFam, nFam } from './_tabellen';
 type Txt = Omit<PageText, 'body'> & { body: (H: Helpers) => string };
 export const stats = (H: Helpers, key: string) => { const s = spanneFam(H, key); const f = nFam(H, key); return { ...s, tief: f.filter((x) => x.tief === true).length, s45: f.filter((x) => x.s45 === true).length }; };
 export function markenSeite(o: { id: string; key: string; order: number; sources: PageDef['sources']; related: string[]; de: Txt; en: Txt }) {
-  const wrap = (t: Txt, de: boolean): PageText => ({ ...t, body: (H) => `<h2>${de ? 'Alle E-Bike-Reihen im Überblick' : 'Every e-bike line at a glance'}</h2>\n${familien(H, { marke: o.key })}\n${t.body(H)}` });
+  const wrap = (t: Txt, de: boolean): PageText => ({ ...t, vorab: (H) => `<h2>${de ? 'Alle E-Bike-Reihen im Überblick' : 'Every e-bike line at a glance'}</h2>\n${familien(H, { marke: o.key })}` });
   return defineGuide({ id: o.id, group: 'marken', order: o.order, liste: { marke: o.key }, sources: o.sources, related: o.related, de: wrap(o.de, true), en: wrap(o.en, false) });
 }

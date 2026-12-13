@@ -38,8 +38,8 @@ const bedarf: Array<[string, string, string, string]> = [
   ['e-bike-herren', 'specialized-turbo-tero', de ? 'Viel Gewicht' : 'Heavy loads', de ? 'Räder nach Zuladung' : 'Bikes by payload'],
   ['s-pedelec', 'stromer-st5', de ? 'Schneller als 25 km/h' : 'Faster than 25 km/h', 'S-Pedelec'],
 ];
-const markenSeite: Record<string, string> = { Cube: 'cube-e-bike', 'Riese & Müller': 'riese-und-mueller', Kalkhoff: 'kalkhoff-e-bike' };
-const marken: Array<[string, string]> = [...[...new Set(MODELLE.map((m) => m.marke))].map((mk): [string, string] => [mk, markenSeite[mk] ? route(markenSeite[mk], lang) : `${katalog}?marke=${encodeURIComponent(mk)}`]), ['Bosch', route('bosch-e-bike', lang)], ['Gazelle', route('gazelle-e-bike', lang)], ['Haibike', route('haibike', lang)]].sort((a, b) => a[0].localeCompare(b[0], 'de')) as Array<[string, string]>;
+const markenSeite: Record<string, string> = { Cube: 'cube-e-bike', 'Riese & Müller': 'riese-und-mueller', Kalkhoff: 'kalkhoff-e-bike', Gazelle: 'gazelle-e-bike' };
+const marken: Array<[string, string]> = [...[...new Set(MODELLE.map((m) => m.marke))].map((mk): [string, string] => [mk, markenSeite[mk] ? route(markenSeite[mk], lang) : `${katalog}?marke=${encodeURIComponent(mk)}`]), ['Bosch', route('bosch-e-bike', lang)], ['Haibike', route('haibike', lang)]].sort((a, b) => a[0].localeCompare(b[0], 'de')) as Array<[string, string]>;
 const ratgeber = ['e-bike-kaufen', 'e-bike-leasing', 'e-bike-gebraucht', 'e-bike-versicherung', 'lastenrad-foerderung', 'e-bike-akku', 'pedelec', 's-pedelec'];
 ---
 <PageLayout title={x.title} description={x.description} lang={lang} jsonLd={jsonLd} faqs={faqs} sources={sources} hero={{ h1: x.h1, intro }}>

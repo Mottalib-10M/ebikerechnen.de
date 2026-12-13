@@ -2920,6 +2920,59 @@
     "seite": "https://commons.wikimedia.org/wiki/File:Van_Moof,_Eurobike_2025,_Frankfurt_am_Main_%28P1048305%29.jpg",
     "aufgenommen": "2025"
    }
+  },
+  {
+   "id": "gazelle-makki-load",
+   "marke": "Gazelle",
+   "name": "Gazelle Makki Load",
+   "jahr": "Modell 2025/2026",
+   "kategorie": [
+    "lastenrad"
+   ],
+   "seite": "",
+   "preis_ab": 5699,
+   "preis_bis": 6299,
+   "motor": "Bosch Performance Line",
+   "nm": 75,
+   "kmh": 25,
+   "wh": [
+    400,
+    545,
+    800
+   ],
+   "gewicht": 54.5,
+   "gewicht_info": {
+    "de": "ohne Akku, laut Hersteller",
+    "en": "without battery, per the manufacturer"
+   },
+   "zgg": 0,
+   "reichweite": 145,
+   "tiefeinsteiger": true,
+   "groessen": [],
+   "antrieb": {
+    "de": "Enviolo-Nabe, Riemen",
+    "en": "Enviolo hub, belt"
+   },
+   "extra": {
+    "de": "Boxrad mit Regenverdeck, 20-Zoll-Räder; der Preis steigt mit dem Akku",
+    "en": "Box bike with rain cover, 20-inch wheels; the price rises with the battery"
+   },
+   "quelle": "https://www.gazelle.de/ebikes/makki-load",
+   "gelesen": "2026-12-13",
+   "foto": {
+    "datei": "/images/modelle/gazelle-makki-load.webp",
+    "breite": 900,
+    "hoehe": 600,
+    "alt": {
+     "de": "Gazelle Makki Load mit Regenverdeck, Schwarz-Weiß-Foto",
+     "en": "Gazelle Makki Load with rain cover, black-and-white photo"
+    },
+    "autor": "conceptphoto.info",
+    "lizenz": "CC BY 2.0",
+    "lizenzUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "seite": "https://www.flickr.com/photos/39453974@N04/53726242635",
+    "aufgenommen": "2024"
+   }
   }
  ],
  "bosch_foto": {

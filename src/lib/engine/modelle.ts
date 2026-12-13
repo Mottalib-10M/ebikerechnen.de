@@ -35,13 +35,6 @@ export function rahmen(m: Modell, cm: number) {
   return { passt, zuKlein: m.groessen.length > 0 && cm < Math.min(...m.groessen.map((g) => g.von)), zuGross: m.groessen.length > 0 && cm > Math.max(...m.groessen.map((g) => g.bis)) };
 }
 
-/** Suche : Kategorie (0 alle), Budget (Höchstpreis ab), Fahrergewicht mit Gepäck. */
-export function finden(kategorie: Kategorie | null, budget: number, last: number, marke?: string) {
-  return MODELLE.filter((m) => (!kategorie || m.kategorie.includes(kategorie)) && (!marke || m.marke === marke))
-    .map((m) => ({ m, imBudget: m.preis_ab <= budget, traegt: m.zgg > 0 && m.gewicht > 0 ? m.zgg - m.gewicht >= last : null }))
-    .sort((a, b) => Number(b.imBudget && b.traegt !== false) - Number(a.imBudget && a.traegt !== false) || a.m.preis_ab - b.m.preis_ab);
-}
-
 /** Gammes des marques (sites des fabricants, `data/marken.json`) et moteurs Bosch. */
 import marken from '../../data/marken.json';
 export interface Familie { name: string; kategorie: string[]; preis_von: number; preis_bis: number; nur_ab: boolean; motoren: string[]; wh: number[]; tief: boolean | null; s45: boolean | null }

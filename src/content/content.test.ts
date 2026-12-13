@@ -17,7 +17,7 @@ function verifie(x: PageText, lang: 'de' | 'en', plancher: number) {
   const H = helpers(lang);
   const intro = typeof x.intro === 'function' ? x.intro(H) : x.intro;
   const faqs = x.faqs(H);
-  const total = mots(intro) + mots(x.resume(H)) + mots(x.body(H)) + faqs.reduce((s, f) => s + mots(f.q) + mots(f.a), 0);
+  const total = mots(intro) + mots(x.resume(H)) + mots(x.vorab?.(H) ?? '') + mots(x.body(H)) + faqs.reduce((s, f) => s + mots(f.q) + mots(f.a), 0);
   expect(x.title.length, `title « ${x.title} » (${x.title.length})`).toBeGreaterThanOrEqual(50);
   expect(x.title.length, `title « ${x.title} » (${x.title.length})`).toBeLessThanOrEqual(60);
   expect(x.description.length, `description (${x.description.length})`).toBeGreaterThanOrEqual(150);

@@ -41,6 +41,8 @@ export interface PageText {
   resume: (h: Helpers) => string;
   faqs: (h: Helpers) => FAQ[];
   body: (h: Helpers) => string;
+  /** Tableau toujours visible sous la liste (pages de marque : toutes les gammes). */
+  vorab?: (h: Helpers) => string;
 }
 
 export interface PageDef {

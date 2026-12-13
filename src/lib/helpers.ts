@@ -13,7 +13,7 @@ const esc = (s: string | number) => String(s).replace(/&(?!(?:[a-z]+|#\d+);)/g, 
 export function helpers(lang: Locale): Helpers {
   return {
     lang, P, M, today: BUILD_TODAY,
-    a: (id, text) => (ROUTES.some((r) => r.id === id) ? `<a href="${route(id, lang)}">${text}</a>` : text),
+    a: (id, text) => (ROUTES.some((r) => r.id === id && r.paths[lang]) ? `<a href="${route(id, lang)}">${text}</a>` : text),
     eur: (n, d = 0) => formatMoney(n, d, lang),
     // Décimales au plus `d` (« 35 », « 17,5 », « 151,67 ») ; `pct` reçoit une valeur en pour cent (27 → « 27 % »).
     num: (n, d = 0) => (d > 0 ? formatDecimal(n, d, lang) : formatNumber(n, 0, lang)),
