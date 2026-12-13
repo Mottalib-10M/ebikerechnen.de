@@ -32,7 +32,7 @@ export function vornMarken(keys: string[]): Array<{ titel: string; name: string;
   const preis = (titel: string, x: number, y: number) => { if (Number.isFinite(x) && Number.isFinite(y) && Math.abs(x - y) / Math.max(x, y) >= 0.03) out.push({ titel, name: (x < y ? a : b).name, detail: `ab ${eur(Math.min(x, y))} statt ${eur(Math.max(x, y))}` }); };
   preis('Günstigstes Rad', ab(a), ab(b));
   const tiefAb = (m: Marke) => Math.min(...m.familien.filter((f) => f.tief === true && f.preis_von > 0).map((f) => f.preis_von));
-  preis('Günstigstes Rad mit tiefem Einstieg', tiefAb(a), tiefAb(b));
+  preis('Günstigste Reihe mit tiefem Einstieg', tiefAb(a), tiefAb(b));
   const alleTief = (m: Marke) => m.familien.every((f) => f.tief === true);
   if (alleTief(a) !== alleTief(b)) { const t = alleTief(a) ? a : b; out.push({ titel: 'Leichtes Aufsteigen', name: t.name, detail: `alle ${t.familien.length} Modellreihen mit tiefem Einstieg` }); }
   for (const [t, n] of TYPEN) if (t === 'city' || t === 'trekking' || t === 'lastenrad' || t === 'emtb') preis(`Günstigeres ${n}`, ab(a, t), ab(b, t));

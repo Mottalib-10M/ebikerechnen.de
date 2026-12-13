@@ -106,6 +106,7 @@ describe('Lastenrad-Förderung', () => {
     expect(stadt(p('walldorf'), 1, 5000, h)).toBe(0); // nur Privatpersonen
     expect(stadt(p('neumarkt'), 4, 2380, h)).toBeCloseTo(500, 6); // 25 % von 2 000 netto
     expect(stadt(p('herne'), 4, 4000, h)).toBe(1800); // 45 %
+    expect(p('herne').vor_kauf).toBe(true); // Richtlinie 29.04.2026 : Kauf vor dem Bescheid schließt die Förderung aus
     expect(stadt(p('neuburg'), 4, 5000, h)).toBe(400);
     expect(stadt(p('ahaus'), 4, 3000, h)).toBe(900); expect(stadt(p('ahaus'), 4, 3000, '2027-01-01')).toBe(0);
     for (const id of ['braunschweig', 'hameln', 'verden', 'essen', 'stuttgart']) expect(stadt(p(id), 4, 5000, h), id).toBe(0);

@@ -187,6 +187,7 @@
         ],
         "anteil": 45,
         "max": 2000,
+        "vor_kauf": true,
         "quelle": "herne"
       }
     ],
