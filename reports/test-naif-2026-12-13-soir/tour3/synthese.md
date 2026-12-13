@@ -23,7 +23,7 @@ Moyennes 8,0 / 7,3 / 8,0 : seuil atteint. Deux erreurs de fait corrigées ensuit
 | T2 : poids signalé pour le seul VanMoof | **non retenu** : après ce tour, seules les erreurs de fait se corrigent ; les deux poids sont dans le tableau et les tuiles |
 | T2 : batterie amovible dans « Außerdem » | **non retenu** : après ce tour, seules les erreurs de fait se corrigent ; première tuile du verdict |
 | T2 : autonomies d'apparence contradictoire | **non retenu** : après ce tour, seules les erreurs de fait se corrigent ; phrase d'explication déjà présente |
-| T2 : un seul Cowboy | **non retenu** : après ce tour, seules les erreurs de fait se corrigent ; pas d'autre photo libre relevée |
+| T2 : un seul Cowboy | **non retenu** : après ce tour, seules les erreurs de fait se corrigent ; un seul modèle de la marque est dans nos données |
 | T2 : questions de confiance peu visibles | **non retenu** : après ce tour, seules les erreurs de fait se corrigent ; elles sont dans les questions fréquentes |
 | T2 : pas de sortie vers un vélo plus léger | **non retenu** : après ce tour, seules les erreurs de fait se corrigent ; à faire après la mise en ligne |
 | T3 : aucun Cube de ville à comparer ni dans la liste filtrée | **non retenu** : après ce tour, seules les erreurs de fait se corrigent ; aucune photo libre ; la remarque le dit |
