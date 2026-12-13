@@ -40,10 +40,10 @@ export default defineGuide({
       { q: 'Wird auch ein Lastenrad ohne Motor gefördert?', a: `Vom Bund nicht, die Richtlinie fördert nur Räder mit elektrischer Unterstützung. Mehrere Städte zahlen dagegen auch für Räder ohne Motor, meist weniger als für ein E-Lastenrad. Sachsen sah ${H.eur(H.P.foerderung.sachsen_lastenrad)} ohne und ${H.eur(H.P.foerderung.sachsen_lastenpedelec)} mit Motor vor, hat das Programm aber ausgesetzt: Im Doppelhaushalt 2025/2026 steht dafür kein Geld. Lesen Sie die Richtlinie Ihrer Stadt, bevor Sie bestellen.` },
       { q: 'Kann ich Bundes- und Landesförderung kombinieren?', a: 'Das regeln die einzelnen Programme, und meist schließen sie die doppelte Förderung derselben Ausgabe aus oder rechnen sie an. Prüfen Sie im Bewilligungsbescheid und in der Landesrichtlinie, ob eine Kumulierung erlaubt ist, und geben Sie andere Zuschüsse im Antrag immer an. Eine verschwiegene Doppelförderung kann zur Rückforderung führen.' },
     ],
-    vorab: (H) => `<h2>Alle Hilfen im Überblick: Bund, Land, Arbeitgeber</h2>
-${ueberblick(H)}
-<h2>Städte mit eigener Lastenrad-Förderung</h2>
-${staedte(H)}`,
+    vorab: (H) => `<h2>Städte mit eigener Lastenrad-Förderung</h2>
+${staedte(H)}
+<h2>Alle Hilfen im Überblick: Bund, Land, Arbeitgeber</h2>
+${ueberblick(H)}`,
     body: (H) => `<h2>So gehen Sie vor</h2>
 <p>Die Reihenfolge ist fast überall gleich: Angebot einholen, Antrag stellen, Zusage abwarten, dann kaufen. Puchheim und Walldorf nehmen Anträge auch nach dem Kauf an. Was 2027 in den Töpfen liegt, hatten die meisten Städte bis zum 13. Dezember 2026 noch nicht veröffentlicht; Verden nennt den ${H.date('2027-01-01')} als Neustart.</p>
 <h2>E-Bike-Förderung ohne Lastenrad</h2>
@@ -71,10 +71,10 @@ ${staedte(H)}`,
       { q: 'Are cargo bikes without a motor funded?', a: `Not by the federal government, whose guideline funds only electrically assisted bikes. Several cities do pay for bikes without a motor, usually less than for an electric one. Saxony provided for ${H.eur(H.P.foerderung.sachsen_lastenrad)} without and ${H.eur(H.P.foerderung.sachsen_lastenpedelec)} with a motor but has suspended the scheme, because its 2025/2026 budget contains no money for it. Read your city’s guideline before you order.` },
       { q: 'Can I combine federal and state grants?', a: 'Each scheme sets its own rule, and most exclude funding the same expense twice or offset one grant against the other. Check the approval notice and the state guideline to see whether combining is allowed, and always declare other grants in your application. Undeclared double funding can lead to repayment.' },
     ],
-    vorab: (H) => `<h2>Every kind of help: federal, state, employer</h2>
-${ueberblick(H)}
-<h2>Cities with their own cargo bike grant</h2>
-${staedte(H)}`,
+    vorab: (H) => `<h2>Cities with their own cargo bike grant</h2>
+${staedte(H)}
+<h2>Every kind of help: federal, state, employer</h2>
+${ueberblick(H)}`,
     body: (H) => `<h2>How to proceed</h2>
 <p>The order is nearly always the same: get a quote, apply, wait for approval, then buy. Puchheim and Walldorf also accept applications after the purchase. Most cities had not published their 2027 budgets by 13 December 2026; Verden gives ${H.date('2027-01-01')} as its restart date.</p>
 <h2>Grants for an ordinary e-bike</h2>

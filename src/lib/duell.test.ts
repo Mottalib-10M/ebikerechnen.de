@@ -32,7 +32,7 @@ describe('Duell', () => {
   it('Preis nach Bundeszuschuss nur bei geeigneten Lastenrädern, Zeilen bleiben passend', () => {
     expect(nachBafa(modell('urban-arrow-family')!)).toBeCloseTo(4999 * 0.75, 2); expect(nachBafa(modell('kalkhoff-entice-3')!)).toBe(0);
     const z = zeilen([modell('gazelle-makki-load')!, modell('urban-arrow-family')!], 'de');
-    expect(z[1]).toEqual(['Für Firmen nach Bundeszuschuss', 'nicht bestätigt', expect.stringContaining('BAFA')]); expect(z.find((x) => x[0] === 'Gewicht')![2]).toBe('50 kg');
+    expect(z[z.length - 1]).toEqual(['Für Firmen nach Bundeszuschuss', 'nicht bestätigt', expect.stringContaining('BAFA')]); expect(z.find((x) => x[0] === 'Gewicht')![2]).toBe('50 kg');
     expect(datenblatt(modell('kalkhoff-entice-3')!, 'de').some(([a]) => a.includes('Bundeszuschuss'))).toBe(false);
   });
   it('Daten : Kennung eindeutig, Preis, Quelle, Foto und Lizenz vorhanden', () => {

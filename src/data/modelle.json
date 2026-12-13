@@ -1563,8 +1563,8 @@
     "en": "No gears, belt"
    },
    "extra": {
-    "de": "Vernetztes Stadtrad mit Federgabel, Anpassung der Hilfe ohne Schalten",
-    "en": "Connected city bike with suspension fork, assistance adapts without shifting"
+    "de": "Vernetztes Stadtrad mit Federgabel, Akku herausnehmbar, Hilfe passt sich ohne Schalten an",
+    "en": "Connected city bike with suspension fork, removable battery, assistance adapts without shifting"
    },
    "quelle": "https://de.cowboy.com/products/e-bike-cowboy-cross",
    "gelesen": "2026-12-13",
@@ -2191,8 +2191,8 @@
     "en": "Shimano Altus 8-speed"
    },
    "extra": {
-    "de": "Cruiser mit breitem Lenker und dicken Reifen, Akku iPowerFit 400",
-    "en": "Cruiser with wide handlebar and fat tyres, iPowerFit 400 battery"
+    "de": "Cruiser mit breitem Lenker und dicken Reifen, Akku heißt iPowerFit 400, der Hersteller nennt keine Wh",
+    "en": "Cruiser with wide handlebar and fat tyres, battery called iPowerFit 400, no Wh figure from the maker"
    },
    "quelle": "https://www.o2feel.com/de/ipop/",
    "gelesen": "2026-12-13",
@@ -2886,6 +2886,7 @@
    "motor": "VanMoof Vorderradnabe",
    "nm": 68,
    "kmh": 25,
+   "akku_fest": true,
    "wh": [
     487
    ],

@@ -11,7 +11,7 @@ export interface Modell {
   reichweite?: number;
   preis_ab: number; preis_bis: number; motor: string; nm: number; /** Laut Hersteller per Software freischaltbar : dann kein Urteil « stärkerer Motor ». */ nm_update?: number; kmh: number; wh: number[];
   /** Nur bei mehreren Akkus : Wh zum Preis « ab » (0 = unbekannt) und was die anderen Akkus kosten. */
-  wh_ab?: number; wh_info?: { de: string; en: string };
+  wh_ab?: number; /** Akku laut Hersteller nicht herausnehmbar. */ akku_fest?: boolean; wh_info?: { de: string; en: string };
   gewicht: number; gewicht_info: { de: string; en: string }; zgg: number; tiefeinsteiger: boolean;
   groessen: Groesse[]; antrieb: { de: string; en: string }; extra: { de: string; en: string };
   quelle: string; gelesen: string;

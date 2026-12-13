@@ -4,7 +4,7 @@ import { akkuSicher, type Modell, type Kategorie } from '../lib/engine/modelle';
 import RadKarte from './RadKarte.astro';
 import { helpers } from '../lib/helpers';
 import { KAT_LABEL } from '../lib/minis/_modelle';
-import type { Locale } from '../i18n/routes';
+import { route, type Locale } from '../i18n/routes';
 interface Props { ms: Modell[]; lang: Locale; sortiere?: 'preis' | 'akku' | 'gewicht'; eager?: boolean; voll?: boolean; /** Marke, deren Räder zuerst stehen. */ vorn?: string }
 const { ms, lang, sortiere = 'preis', eager = false, voll = false, vorn } = Astro.props;
 const de = lang === 'de', H = helpers(lang);
@@ -32,6 +32,7 @@ const filter = voll || preise.length > 0 || akkus.length > 0, filterId = `filter
 <slot />
 <p class="mb-3 mt-4 text-sm font-semibold text-navy-900" data-chrome><span data-anzahl>{liste.length}</span> {de ? 'Räder' : 'bikes'}</p>
 <p class="-mt-2 mb-3 text-sm text-navy-700" data-chrome>{de ? 'Listenpreis, Akku und Gewicht der günstigsten Version; k. A. = vom Hersteller nicht angegeben.' : 'List price, battery and weight of the cheapest version; n/a = not stated by the maker.'}</p>
+{voll && <p data-tiefhinweis hidden class="mb-3 border-l-4 border-gold-400 pl-3 text-sm text-navy-800">{de ? 'Diese Räder gibt es auch mit tiefem Einstieg; das Foto zeigt manchmal die Version mit Stange. Weitere Tiefeinsteiger ohne freies Foto bauen ' : 'These bikes also come with a low step-through; the photo sometimes shows the version with a crossbar. More step-through bikes without a free photo come from '}<a class="underline" href={route('cube-e-bike', lang)}>Cube</a>, <a class="underline" href={route('gazelle-e-bike', lang)}>Gazelle</a> {de ? 'und' : 'and'} <a class="underline" href={route('kalkhoff-e-bike', lang)}>Kalkhoff</a>.</p>}
 <div data-resultat data-liste aria-live="polite" class="rad-gitter" data-chrome data-schritt="24">{liste.map((m, i) => <RadKarte m={m} lang={lang} voll={voll} eager={eager && i < 4} />)}</div>
 {voll && <dialog data-fenster class="rad-fenster" aria-labelledby="fenster-name" data-chrome><button type="button" class="fenster-zu" data-zu aria-label={de ? 'Schließen' : 'Close'}>×</button><div data-inhalt></div></dialog>}
 <p data-leer hidden class="mt-3 font-medium text-navy-900">{de ? 'Kein Rad erfüllt alle Filter. Lockern Sie Preis oder Akku.' : 'No bike meets every filter. Relax the price or battery filter.'}</p>
@@ -57,6 +58,7 @@ const filter = voll || preise.length > 0 || akkus.length > 0, filterId = `filter
       });
       const aktiv = f.querySelectorAll<HTMLSelectElement>('.filter select'), z2 = [...aktiv].filter((x) => x.value && x.value !== '0').length;
       const schild = f.querySelector('[data-aktiv]'); if (schild) schild.textContent = z2 ? ` (${z2})` : '';
+      const tiefhinweis = w.querySelector<HTMLElement>('[data-tiefhinweis]'); if (tiefhinweis) tiefhinweis.hidden = v('tief') !== '1';
       anzahl.textContent = String(n); leer.hidden = n > 0; mehr.hidden = n <= grenze;
     };
     const neu = () => { grenze = schritt; los(); };

@@ -52,8 +52,9 @@ const raten = duell ? ms.map((m) => rateModell(H, m.id)) : [];
       <div class="mt-2"><Quellen ms={ms} l="de" datum={H.date('2026-12-13')} /></div>
       <Urteil ms={ms} l="de" links={links} />
       <h2 class="mb-3 mt-8 text-2xl font-bold text-navy-900">Beide als Dienstrad gerechnet</h2>
+      <p class="mb-2 text-sm text-navy-700">Beispiel für {H.eur(P.exemple.valeurs.brutto)} brutto im Monat, Steuerklasse I, {H.num(raten[0].laufzeit)} Monate, nicht Ihr Ergebnis; Rate nach dem Preis geschätzt.</p>
       <div class="vorn">{ms.map((m, i) => <div><small>{m.name}</small><strong class="text-2xl">{H.eur(raten[i].monat)}</strong><span>weniger netto im Monat</span></div>)}</div>
-      <p class="mt-2 text-sm text-navy-700">Beispiel: {H.eur(P.exemple.valeurs.brutto)} brutto im Monat, Steuerklasse I, {H.num(raten[0].laufzeit)} Monate, Rate nach dem Preis geschätzt. <a href={`${route('dienstrad-rechner', lang)}?upe=${ms[0].preis_ab}`} class="text-accent-700 underline">Mit Ihrem Gehalt rechnen</a></p>
+      <p class="mt-2"><a href={`${route('dienstrad-rechner', lang)}?upe=${ms[0].preis_ab}`} class="knopf knopf-gold">Mit Ihrem Gehalt rechnen</a></p>
       <p class="mt-3"><a href={`${route('e-bike-vergleich', lang)}?a=${ms[0].id}&b=${ms[1].id}`} class="font-semibold text-accent-700 underline">Dieses Duell anpassen oder ein drittes Rad dazunehmen</a></p>
     </>) : <RadZahlen id={ms[0].id} lang={lang} />}
     <p class="mt-6 text-sm text-navy-700">Herausgeber: <a href={route('about', lang)} class="underline">{AUTHOR_NAME}</a>, unabhängig von Händlern, Herstellern und Leasinganbietern. · <a href={route('method', lang)} class="underline">{label('method', lang)}</a></p>
