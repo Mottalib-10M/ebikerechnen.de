@@ -27,6 +27,7 @@ describe('Duell', () => {
     for (const m of MODELLE) if (m.wh.length > 1) { expect(m.wh_ab === 0 || m.wh.includes(m.wh_ab!), m.id).toBe(true); expect(m.wh_info?.en, m.id).toBeTruthy(); }
     expect(akkuText(modell('tern-gsd')!, 'de')).toBe('500 Wh'); expect(akkuAb(modell('canyon-pathlite-on-7-suv')!)).toBe(0);
     expect(vorsprung([modell('canyon-pathlite-on-7-suv')!, modell('kalkhoff-image-3-advance')!], 'de').some((v) => v.id === 'akku')).toBe(false);
+    expect(vorsprung([modell('kalkhoff-entice-3')!, modell('diamant-suvea')!], 'de').some((v) => v.id === 'nm')).toBe(false);
   });
   it('Daten : Kennung eindeutig, Preis, Quelle, Foto und Lizenz vorhanden', () => {
     expect(new Set(MODELLE.map((m) => m.id)).size).toBe(MODELLE.length);

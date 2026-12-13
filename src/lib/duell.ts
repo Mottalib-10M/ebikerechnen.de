@@ -21,7 +21,7 @@ export const akkuText = (m: Modell, l: L) => (akkuAb(m) ? `${num(akkuAb(m), l)} 
 export function datenblatt(m: Modell, l: L): Array<[string, string]> {
   return [
     [T(l, 'Preisempfehlung', 'List price'), preisText(m, l)],
-    ['Motor', m.nm > 0 ? `${m.motor}, ${T(l, 'bis', 'up to')} ${num(m.nm, l)} Nm` : m.motor],
+    ['Motor', m.nm > 0 ? `${m.motor}, ${T(l, 'bis', 'up to')} ${num(m.nm, l)} Nm${m.nm_update ? T(l, `, per Update bis ${num(m.nm_update, l)} Nm`, `, up to ${num(m.nm_update, l)} Nm after an update`) : ''}` : m.motor],
     [T(l, 'Akku', 'Battery'), m.wh.length ? [akkuText(m, l), m.wh_info?.[l]].filter(Boolean).join('; ') : fehlt(l)],
     [T(l, 'Reichweite laut Hersteller bis', 'Maker’s range up to'), k(m.reichweite ?? 0, l, 'km')],
     [T(l, 'Gewicht', 'Weight'), k(m.gewicht, l, 'kg', 1)],
@@ -55,7 +55,7 @@ const KRIT: Krit[] = [
   { id: 'preis', wert: (m) => m.preis_ab, klein: true, u: '€', titel: ['Günstiger', 'Cheaper'], rat: () => ['der Preis zählt', 'price matters most'] },
   { id: 'akku', wert: akkuAb, klein: false, u: 'Wh', titel: ['Größerer Akku', 'Bigger battery'], rat: (m) => ((m.reichweite ?? 0) >= LANG_KM ? ['lange Strecken ohne Steckdose anstehen', 'you ride long distances between sockets'] : ['Sie seltener laden möchten', 'you want to charge less often']) },
   { id: 'gewicht', wert: (m) => m.gewicht, klein: true, d: 1, u: 'kg', titel: ['Leichter', 'Lighter'], rat: (m) => (m.gewicht < TRAGBAR_KG ? ['Sie das Rad oft tragen oder heben', 'you often carry or lift the bike'] : ['Ihnen leichteres Schieben und Rangieren wichtig ist', 'easier pushing and manoeuvring matters to you']) },
-  { id: 'nm', wert: (m) => m.nm, klein: false, u: 'Nm', titel: ['Stärkerer Motor', 'Stronger motor'], rat: (m) => (m.nm >= 75 ? ['Steigungen oder Last zum Alltag gehören', 'hills or loads are part of your day'] : null) },
+  { id: 'nm', wert: (m) => (m.nm_update ? 0 : m.nm), klein: false, u: 'Nm', titel: ['Stärkerer Motor', 'Stronger motor'], rat: (m) => (m.nm >= 75 ? ['Steigungen oder Last zum Alltag gehören', 'hills or loads are part of your day'] : null) },
   { id: 'frei', wert: frei, klein: false, u: 'kg', titel: ['Mehr Zuladung', 'More payload'], rat: (m) => (frei(m) >= 130 ? ['viel Gewicht mitfährt', 'you carry a lot of weight'] : null) },
 ];
 /** Vorsprung je Kriterium : das Modell vorn und der Abstand ; Gleichstand und fehlende Werte entfallen. */
