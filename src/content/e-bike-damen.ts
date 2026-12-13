@@ -8,7 +8,7 @@ const groessen = (H: Helpers) => { const de = H.lang === 'de';
     de ? 'Größentabellen der Hersteller; Überschneidungen sind normal, dann entscheidet die Probefahrt.' : 'Manufacturers’ size charts; overlaps are normal, a test ride then decides.', ['l', 'l']); };
 const tief = (H: Helpers) => { const alle = nFam(H); return { n: alle.filter((f) => f.tief === true).length, total: alle.length }; };
 export default defineGuide({
-  id: 'e-bike-damen', group: 'typen', order: 40, mini: 'rahmen',
+  id: 'e-bike-damen', group: 'typen', order: 40, mini: 'rahmen', liste: { tief: true, titel: ['E-Bikes mit tiefem Einstieg', 'E-bikes with a low step-through frame'] },
   sources: ['hersteller_kalkhoff_entice_3', 'hersteller_diamant_suvea', 'hersteller_tern_orox', 'marke_gazelle', 'marke_kalkhoff'],
   related: ['e-bike-herren', 'city-e-bike', 'trekking-e-bike', 'gazelle-e-bike'],
   de: {

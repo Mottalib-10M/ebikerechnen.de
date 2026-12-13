@@ -32,6 +32,10 @@ const de = lang === 'de';
 const path = route(page.id, lang);
 const H = helpers(lang);
 const liste = page.liste ? raeder(page.liste) : null;
+const n = liste?.ms.length ?? 0;
+const hinweis = liste && (de
+  ? `${n ? `Von ${liste.marke} ${n === 1 ? 'steht hier ein Rad' : `stehen hier ${n} Räder`} mit Foto` : `Für ${liste.marke} liegt kein frei nutzbares Foto vor`}; dazu vergleichbare Räder anderer Marken. Alle Reihen von ${liste.marke} mit Preis stehen darunter.`
+  : `${n ? `${n === 1 ? 'One bike' : `${n} bikes`} from ${liste.marke} with a photo` : `There is no freely usable photo for ${liste.marke}`}, plus comparable bikes from other brands. Every ${liste.marke} line with its price is listed below.`);
 const links = Object.fromEntries(MODELLE.map((m) => [m.id, radHref(m, lang)]));
 const brut = (s: string) => s.replace(/<[^>]+>/g, '');
 const intro = brut(typeof x.intro === 'function' ? x.intro(H) : x.intro);
@@ -46,16 +50,19 @@ const sources = page.sources.map((k) => ({ name: P.sources[k].label[lang], url: 
   <div slot="hero" id="outil" data-outil class="carte-outil scroll-mt-24">
     {page.modell ? <RadSeite id={page.modell} lang={lang} />
       : page.duell ? <EigenesDuell client:load lang={lang} start={['kalkhoff-entice-3', 'diamant-suvea']} links={links} geschrieben={geschrieben()} datum={H.date('2026-12-13')} />
-      : liste ? <>{liste.fremd && <p class="mb-4 mt-0 text-navy-800">{de ? `Für ${liste.marke} liegt kein frei nutzbares Foto vor, deshalb stehen hier vergleichbare Räder anderer Marken. Alle Reihen von ${liste.marke} mit Preis finden Sie darunter.` : `There is no freely usable photo for ${liste.marke}, so these are comparable bikes from other brands. Every ${liste.marke} line with its price is further down.`}</p>}<RadGitter ms={liste.ms} lang={lang} sortiere={page.liste!.sortiere} eager /></>
+      : liste && !page.liste!.titel ? (liste.vergleich.length
+        ? <><p class="mb-4 mt-0 text-navy-800">{hinweis}</p><RadGitter ms={[...liste.ms, ...liste.vergleich]} lang={lang} vorn={n ? liste.marke : undefined} eager /></>
+        : <RadGitter ms={liste.ms} lang={lang} sortiere={page.liste!.sortiere} eager />)
       : <MiniSim client:load kind={page.mini!} lang={lang} idPrefix="outil" defaults={page.outil} locked={page.locked} />}
   </div>
   <article>
     {page.modell && <RadZahlen id={page.modell} lang={lang} />}
     {x.vorab && <div class="prose prose-slate max-w-none"><Fragment set:html={x.vorab(H)} /></div>}
-    {page.mini && liste && <div id="rechner" class="carte-outil mb-6 border border-navy-200"><MiniSim client:visible kind={page.mini} lang={lang} idPrefix="outil" defaults={page.outil} locked={page.locked} /></div>}
+    {page.mini && liste && !page.liste!.titel && <div id="rechner" class="carte-outil mb-6 border border-navy-200"><MiniSim client:visible kind={page.mini} lang={lang} idPrefix="outil" defaults={page.outil} locked={page.locked} /></div>}
     <p class="mt-4 text-sm text-navy-700">{page.mini ? (de ? 'Berechnet auf Ihrem Handy oder Computer, nichts wird gesendet. Herausgeber:' : 'Calculated on your phone or computer, nothing is sent. Site published by') : (de ? 'Herausgeber:' : 'Published by')} <a href={route('about', lang)} class="underline">{AUTHOR_NAME}</a>{de ? ', unabhängig von Händlern, Herstellern und Leasinganbietern.' : ', independent of dealers, manufacturers and leasing companies.'} · <a href={route('method', lang)} class="underline">{label('method', lang)}</a> · <a href={route('editorial', lang)} class="underline">{ui.editorialPolicy}</a></p>
     {x.h2 && <h2 class="mt-6 border-b-[3px] border-accent-500 pb-1 text-xl font-bold text-navy-900">{x.h2}</h2>}
     <Clamp text={resume} lang={lang} id={`clamp-${page.id}`} sentences={2} class="mb-3 mt-5" />
+    {liste && page.liste!.titel && <section id="raeder" class="mt-8 scroll-mt-24"><h2 class="mb-4 text-xl font-bold text-navy-900">{page.liste!.titel[de ? 0 : 1]}</h2><RadGitter ms={liste.ms} lang={lang} sortiere={page.liste!.sortiere} schritt={12} /></section>}
   </article>
   <Fragment slot="fond"><Fragment set:html={x.body(H)} /></Fragment>
 </PageLayout>

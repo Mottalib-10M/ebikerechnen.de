@@ -11,7 +11,7 @@ const einstieg = (H: Helpers) => {
 };
 const ex = (H: Helpers) => { const V = H.P.exemple.valeurs; return H.M.gesamtkosten({ preis: V.upe, jahre: V.jahre, restwert: 0, wartung: V.wartung, kmJahr: V.km_jahr, wh: V.akku_wh, kmLadung: V.km_ladung }); };
 export default defineGuide({
-  id: 'e-bike-guenstig', group: 'kaufen', order: 20, mini: 'kosten',
+  id: 'e-bike-guenstig', group: 'kaufen', order: 20, mini: 'kosten', liste: { max: 3500, titel: ['E-Bikes bis 3.500 € Preisempfehlung', 'E-bikes up to a €3,500 list price'] },
   sources: ['destatis_strom', 'marke_gazelle', 'marke_cube', 'marke_kalkhoff'],
   related: ['e-bike-gebraucht', 'e-bike-kaufen', 'dienstrad-rechner', 'city-e-bike'],
   de: {

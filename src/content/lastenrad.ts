@@ -1,7 +1,7 @@
 import { defineGuide } from '../lib/guide-types';
 import { familien, modelle, spanneFam } from './_tabellen';
 export default defineGuide({
-  id: 'lastenrad', group: 'lastenrad', order: 10, mini: 'cargo',
+  id: 'lastenrad', group: 'lastenrad', order: 10, mini: 'cargo', liste: { kat: 'lastenrad', titel: ['Lastenräder mit Foto, Preis und Gewicht', 'Cargo bikes with photo, price and weight'] },
   sources: ['hersteller_urban_arrow_family', 'hersteller_tern_gsd', 'marke_rm', 'marke_cube', 'bafa_richtlinie'],
   related: ['lastenrad-foerderung', 'dienstrad-rechner', 'riese-und-mueller', 'e-bike-herren'],
   de: {

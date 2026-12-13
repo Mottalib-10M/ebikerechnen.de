@@ -7,7 +7,7 @@ const reserve = (H: Helpers) => { const de = H.lang === 'de', V = H.P.exemple.va
     de ? 'Werte laut Datenblatt; Modelle ohne Angabe zum zulässigen Gesamtgewicht fehlen hier.' : 'Figures per the data sheet; models without a stated permissible total weight are not listed.', ['l', 'r', 'r', 'r']); };
 const leicht = (H: Helpers) => [...H.M.MODELLE].filter((m) => m.zgg > 0 && m.gewicht > 0).sort((a, b) => (a.zgg - a.gewicht) - (b.zgg - b.gewicht));
 export default defineGuide({
-  id: 'e-bike-herren', group: 'typen', order: 50, mini: 'zuladung',
+  id: 'e-bike-herren', group: 'typen', order: 50, mini: 'zuladung', liste: { kat: 'trekking', auch: ['suv', 'emtb'], titel: ['Trekking-, SUV- und Geländeräder im Katalog', 'Trekking, SUV and trail bikes in the catalogue'] },
   sources: ['hersteller_kalkhoff_entice_3', 'hersteller_diamant_suvea', 'hersteller_tern_orox', 'hersteller_urban_arrow_family', 'hersteller_tern_gsd'],
   related: ['e-bike-damen', 'trekking-e-bike', 'e-mtb', 'e-bike-vergleich'],
   de: {
