@@ -119,7 +119,7 @@
     "trekking",
     "lastenrad"
    ],
-   "seite": "tern-orox",
+   "seite": "",
    "preis_ab": 6399,
    "preis_bis": 8499,
    "motor": "Bosch Performance Line CX",
@@ -297,7 +297,7 @@
     "trekking",
     "city"
    ],
-   "seite": "specialized-turbo-tero",
+   "seite": "",
    "preis_ab": 3499,
    "preis_bis": 4499,
    "motor": "Specialized 2.0",
@@ -394,7 +394,7 @@
     "suv",
     "trekking"
    ],
-   "seite": "diamant-suvea",
+   "seite": "",
    "preis_ab": 3999,
    "preis_bis": 4699,
    "motor": "Bosch Performance Line CX",
@@ -1302,7 +1302,7 @@
     "lastenrad",
     "kompakt"
    ],
-   "seite": "ca-go-cs150",
+   "seite": "",
    "preis_ab": 4890,
    "preis_bis": 4890,
    "motor": "Bosch Cargo Line",

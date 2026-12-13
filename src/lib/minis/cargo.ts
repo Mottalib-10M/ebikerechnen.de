@@ -18,7 +18,7 @@ export default (l: L): MiniSpec => ({
     const m = modellNr(v.modell);
     if (!m) return { vide: true, head: ['', ''], rows: [] };
     const z = zuladung(m, v.fahrer, v.kinderkg + v.einkauf);
-    if (z.ok === null) return { verdict: true, reponse: T(l, 'Nicht im Datenblatt', 'Not in the data sheet'), ton: 'attention', head: ['', ''], rows: [], ensuite: { texte: T(l, 'Fragen Sie den Hersteller nach dem zulässigen Gesamtgewicht.', 'Ask the manufacturer for the permissible total weight.'), lien: [`${m.name} →`, MODELL_LINK(l, m.seite)] } };
+    if (z.ok === null) return { verdict: true, reponse: T(l, 'Nicht im Datenblatt', 'Not in the data sheet'), ton: 'attention', head: ['', ''], rows: [], ensuite: { texte: T(l, 'Fragen Sie den Hersteller nach dem zulässigen Gesamtgewicht.', 'Ask the manufacturer for the permissible total weight.'), lien: [`${m.name} →`, MODELL_LINK(l, m)] } };
     return {
       verdict: true,
       head: [T(l, 'Reserve bis zum zulässigen Gesamtgewicht', 'Margin to the permissible total weight'), `${num(z.rest, l)} kg`],

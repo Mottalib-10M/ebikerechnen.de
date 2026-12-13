@@ -13,7 +13,204 @@
     "stuttgart_basis": 600,
     "stuttgart_bonus_autofrei": 500,
     "karlsruhe_keine_bis": 2027,
-    "bafa_urspruenglich_bis": "2027-06-30"
+    "bafa_urspruenglich_bis": "2027-06-30",
+    "programme": [
+      {
+        "id": "walldorf",
+        "ort": "Walldorf",
+        "land": 1,
+        "stand": "offen",
+        "nutzer": [
+          4
+        ],
+        "anteil": 40,
+        "max": 2500,
+        "bis": "2027-12-31",
+        "vor_kauf": false,
+        "quelle": "walldorf"
+      },
+      {
+        "id": "stuttgart",
+        "ort": "Stuttgart",
+        "land": 1,
+        "stand": "beendet",
+        "nutzer": [
+          4
+        ],
+        "anteil": 0,
+        "max": 1100,
+        "bis": "2025-12-31",
+        "quelle": "stuttgart"
+      },
+      {
+        "id": "neuburg",
+        "ort": "Neuburg an der Donau",
+        "land": 2,
+        "stand": "offen",
+        "nutzer": [
+          4
+        ],
+        "fest": 400,
+        "quelle": "neuburg"
+      },
+      {
+        "id": "neumarkt",
+        "ort": "Neumarkt in der Oberpfalz",
+        "land": 2,
+        "stand": "offen",
+        "nutzer": [
+          4
+        ],
+        "anteil": 25,
+        "max": 1000,
+        "netto": true,
+        "vor_kauf": true,
+        "quelle": "neumarkt"
+      },
+      {
+        "id": "puchheim",
+        "ort": "Puchheim",
+        "land": 2,
+        "stand": "offen",
+        "nutzer": [
+          4
+        ],
+        "anteil": 10,
+        "max": 500,
+        "vor_kauf": false,
+        "quelle": "puchheim"
+      },
+      {
+        "id": "straubing",
+        "ort": "Straubing",
+        "land": 2,
+        "stand": "offen",
+        "nutzer": [
+          1,
+          2,
+          4
+        ],
+        "anteil": 25,
+        "max": 750,
+        "quelle": "straubing"
+      },
+      {
+        "id": "unterfoehring",
+        "ort": "Unterföhring",
+        "land": 2,
+        "stand": "leer",
+        "nutzer": [
+          4
+        ],
+        "quelle": "unterfoehring"
+      },
+      {
+        "id": "braunschweig",
+        "ort": "Braunschweig",
+        "land": 9,
+        "stand": "leer",
+        "nutzer": [
+          4
+        ],
+        "quelle": "braunschweig"
+      },
+      {
+        "id": "hameln",
+        "ort": "Hameln",
+        "land": 9,
+        "stand": "leer",
+        "nutzer": [
+          4
+        ],
+        "quelle": "hameln"
+      },
+      {
+        "id": "lingen",
+        "ort": "Lingen (Ems)",
+        "land": 9,
+        "stand": "offen",
+        "nutzer": [
+          4
+        ],
+        "anteil": 25,
+        "max": 500,
+        "vor_kauf": true,
+        "quelle": "lingen"
+      },
+      {
+        "id": "verden",
+        "ort": "Verden (Aller)",
+        "land": 9,
+        "stand": "leer",
+        "nutzer": [
+          1,
+          4
+        ],
+        "anteil": 25,
+        "max": 1200,
+        "ab": "2027-01-01",
+        "quelle": "verden"
+      },
+      {
+        "id": "ahaus",
+        "ort": "Ahaus",
+        "land": 10,
+        "stand": "offen",
+        "nutzer": [
+          2,
+          4
+        ],
+        "anteil": 30,
+        "max": 1000,
+        "bis": "2026-12-31",
+        "quelle": "ahaus"
+      },
+      {
+        "id": "essen",
+        "ort": "Essen",
+        "land": 10,
+        "stand": "leer",
+        "nutzer": [
+          4
+        ],
+        "anteil": 30,
+        "max": 800,
+        "quelle": "essen"
+      },
+      {
+        "id": "herne",
+        "ort": "Herne",
+        "land": 10,
+        "stand": "offen",
+        "nutzer": [
+          4
+        ],
+        "anteil": 45,
+        "max": 2000,
+        "quelle": "herne"
+      }
+    ],
+    "laender": {
+      "1": {
+        "stand": "beendet",
+        "am": "2024-12-31",
+        "quelle": "lbank"
+      },
+      "9": {
+        "stand": "beendet",
+        "quelle": "nbank"
+      },
+      "13": {
+        "stand": "pausiert",
+        "quelle": "sachsen_lasuv"
+      },
+      "16": {
+        "stand": "beendet",
+        "am": "2023-07-06",
+        "quelle": "tab"
+      }
+    },
+    "gelesen": "2026-12-13"
   },
   "sources": {
     "bafa_richtlinie": {
@@ -59,6 +256,142 @@
         "en": "BAFA: e-cargo bike guideline, notice of early end on 16 January 2027"
       },
       "retrieved": "2026-12-12"
+    },
+    "sachsen_lasuv": {
+      "url": "https://www.lasuv.sachsen.de/foerderung-lastenfahrraeder-pedelecs-4581.html",
+      "label": {
+        "de": "Sachsen, Landesamt für Straßenbau und Verkehr: Förderung Lastenfahrräder (ausgesetzt)",
+        "en": "Saxony, state road and transport office: cargo bike grant (suspended)"
+      },
+      "retrieved": "2026-12-13"
+    },
+    "lbank": {
+      "url": "https://www.l-bank.de/produkte/finanzhilfen/elektrolastenrader.html",
+      "label": {
+        "de": "L-Bank Baden-Württemberg: Elektrolastenrad (ausgelaufen)",
+        "en": "L-Bank Baden-Württemberg: e-cargo bike grant (ended)"
+      },
+      "retrieved": "2026-12-13"
+    },
+    "nbank": {
+      "url": "https://www.nbank.de/F%C3%B6rderprogramme/Ausgelaufene-F%C3%B6rderungen/Lastenr%C3%A4der-Niedersachsen-f%C3%BCr-Privathaushalte-%28ausgelaufen%29.html",
+      "label": {
+        "de": "NBank Niedersachsen: Lastenräder für Privathaushalte (ausgelaufen)",
+        "en": "NBank Lower Saxony: cargo bikes for private households (ended)"
+      },
+      "retrieved": "2026-12-13"
+    },
+    "tab": {
+      "url": "https://www.aufbaubank.de/Foerderprogramme/Cargobike-Invest",
+      "label": {
+        "de": "Thüringer Aufbaubank: Cargobike Invest (ausgelaufen)",
+        "en": "Thuringia development bank: Cargobike Invest (ended)"
+      },
+      "retrieved": "2026-12-13"
+    },
+    "walldorf": {
+      "url": "https://www.walldorf.de/fileadmin/Wirtschaft/Wirtschaftsfoerderung/Foerderprogramme/Barrierefreie_Richtlinien_26.8.26/12._RL_Lastenrad_2026_aktualisiert.pdf",
+      "label": {
+        "de": "Stadt Walldorf: Lastenrad-Förderung",
+        "en": "Stadt Walldorf: cargo bike grant"
+      },
+      "retrieved": "2026-12-13"
+    },
+    "neuburg": {
+      "url": "https://www.neuburg-donau.de/rathaus/aufgaben-und-dienstleistungen/foerderung-lastenfahrraeder_id12665",
+      "label": {
+        "de": "Stadt Neuburg an der Donau: Lastenrad-Förderung",
+        "en": "Stadt Neuburg an der Donau: cargo bike grant"
+      },
+      "retrieved": "2026-12-13"
+    },
+    "neumarkt": {
+      "url": "https://www.neumarkt.de/leben-soziales/verkehr/radverkehr/foerderprojekt-lastenraeder/",
+      "label": {
+        "de": "Stadt Neumarkt in der Oberpfalz: Lastenrad-Förderung",
+        "en": "Stadt Neumarkt in der Oberpfalz: cargo bike grant"
+      },
+      "retrieved": "2026-12-13"
+    },
+    "puchheim": {
+      "url": "https://www.puchheim.de/lastenrad-foerderprogramm",
+      "label": {
+        "de": "Stadt Puchheim: Lastenrad-Förderung",
+        "en": "Stadt Puchheim: cargo bike grant"
+      },
+      "retrieved": "2026-12-13"
+    },
+    "straubing": {
+      "url": "https://gruenewege.straubing.de/aktuelle-projekte/frderung-von-lastenfahrrdern/index.html",
+      "label": {
+        "de": "Stadt Straubing: Lastenrad-Förderung",
+        "en": "Stadt Straubing: cargo bike grant"
+      },
+      "retrieved": "2026-12-13"
+    },
+    "unterfoehring": {
+      "url": "https://www.unterfoehring.de/mobilitaet-umwelt/mobilitaet/mobilitaetsfoerderprogramm.html",
+      "label": {
+        "de": "Gemeinde Unterföhring: Lastenrad-Förderung",
+        "en": "Gemeinde Unterföhring: cargo bike grant"
+      },
+      "retrieved": "2026-12-13"
+    },
+    "braunschweig": {
+      "url": "https://www.braunschweig.de/leben/stadtplan_verkehr/radverkehr/foerderprogramm-fuer-lastenraeder-und-lastenpedelecs.php",
+      "label": {
+        "de": "Stadt Braunschweig: Lastenrad-Förderung",
+        "en": "Stadt Braunschweig: cargo bike grant"
+      },
+      "retrieved": "2026-12-13"
+    },
+    "hameln": {
+      "url": "https://www.hameln.de/de/wirtschaft-stadt-umwelt/klimaschutz/klimaschutzprogramme",
+      "label": {
+        "de": "Stadt Hameln: Lastenrad-Förderung",
+        "en": "Stadt Hameln: cargo bike grant"
+      },
+      "retrieved": "2026-12-13"
+    },
+    "lingen": {
+      "url": "https://openrathaus.lingen.de/dienstleistungen/-/egov-bis-detail/dienstleistung/120955/show",
+      "label": {
+        "de": "Stadt Lingen (Ems): Lastenrad-Förderung",
+        "en": "Stadt Lingen (Ems): cargo bike grant"
+      },
+      "retrieved": "2026-12-13"
+    },
+    "verden": {
+      "url": "https://www.verden.de/portal/seiten/foerderprogramm-lastenrad-und-fahrradanhaenger-907002889-20680.html",
+      "label": {
+        "de": "Stadt Verden (Aller): Lastenrad-Förderung",
+        "en": "Stadt Verden (Aller): cargo bike grant"
+      },
+      "retrieved": "2026-12-13"
+    },
+    "ahaus": {
+      "url": "https://www.stadt-ahaus.de/de-wAssets/docs/leben-in-ahaus/klimaschutz/foerderung/2025-12-16-2026-Foerderrichtlinie_Klimafonds.pdf",
+      "label": {
+        "de": "Stadt Ahaus: Lastenrad-Förderung",
+        "en": "Stadt Ahaus: cargo bike grant"
+      },
+      "retrieved": "2026-12-13"
+    },
+    "essen": {
+      "url": "https://www.essen.de/leben/umwelt/nachhaltigkeit/lastenradfoerderung.de.html",
+      "label": {
+        "de": "Stadt Essen: Lastenrad-Förderung",
+        "en": "Stadt Essen: cargo bike grant"
+      },
+      "retrieved": "2026-12-13"
+    },
+    "herne": {
+      "url": "https://serviceportal.herne.de/detail/-/vr-bis-detail/dokument/1102951/download",
+      "label": {
+        "de": "Stadt Herne: Lastenrad-Förderung",
+        "en": "Stadt Herne: cargo bike grant"
+      },
+      "retrieved": "2026-12-13"
     }
   }
 }

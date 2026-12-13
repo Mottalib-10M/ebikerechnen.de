@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { tarif, svMonat, netto, steuerJahr } from './lohn';
 import { vorteil, dienstrad } from './dienstrad';
 import { einordnen, spedelecPflichten, naechsterKennzeichenwechsel } from './recht';
-import { bafa, sachsen } from './foerderung';
+import { bafa, stadt, PROGRAMME } from './foerderung';
 import { ladung, stromJahr, finanzierung, gebrauchtVergleich, zeitwert, gesamtkosten } from './kosten';
 import { P } from './params';
 
@@ -99,7 +99,17 @@ describe('Lastenrad-Förderung', () => {
     expect(bafa(1, 6000, 200, '2027-01-17').betrag).toBe(0); // fin anticipée annoncée par le BAFA (16/01/2027)
     expect(bafa(1, 6000, 200, '2027-01-16').betrag).toBe(1500);
   });
-  it('Sachsen : fester Betrag, nicht für Privatpersonen', () => { expect(sachsen(4, true)).toBe(0); expect(sachsen(2, true)).toBe(1500); expect(sachsen(1, false)).toBe(500); });
+  it('Städte : von Hand gerechnete Fälle', () => {
+    const p = (id: string) => PROGRAMME.find((x) => x.id === id)!, h = '2026-12-13';
+    expect(stadt(p('walldorf'), 4, 5000, h)).toBe(2000); // 40 % von 5 000
+    expect(stadt(p('walldorf'), 4, 8000, h)).toBe(2500); // gedeckelt
+    expect(stadt(p('walldorf'), 1, 5000, h)).toBe(0); // nur Privatpersonen
+    expect(stadt(p('neumarkt'), 4, 2380, h)).toBeCloseTo(500, 6); // 25 % von 2 000 netto
+    expect(stadt(p('herne'), 4, 4000, h)).toBe(1800); // 45 %
+    expect(stadt(p('neuburg'), 4, 5000, h)).toBe(400);
+    expect(stadt(p('ahaus'), 4, 3000, h)).toBe(900); expect(stadt(p('ahaus'), 4, 3000, '2027-01-01')).toBe(0);
+    for (const id of ['braunschweig', 'hameln', 'verden', 'essen', 'stuttgart']) expect(stadt(p(id), 4, 5000, h), id).toBe(0);
+  });
 });
 
 describe('Kosten', () => {

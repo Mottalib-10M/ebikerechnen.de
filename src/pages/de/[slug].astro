@@ -2,9 +2,10 @@
 /** Pages de contenu : un fichier de `src/content/` = une page ; duels et fiches en allemand seulement : DePage. */
 import ContentPage from '../../components/ContentPage.astro';
 import DePage from '../../components/DePage.astro';
+import MarkenDuell from '../../components/MarkenDuell.astro';
 import { PAGES, DE_PAGES } from '../../lib/guides';
 import type { PageDef, DePageDef } from '../../lib/guide-types';
 export function getStaticPaths() { return [...PAGES.map((page) => ({ params: { slug: page.de.slug }, props: { page, nurDe: null } })), ...DE_PAGES.map((p) => ({ params: { slug: p.id }, props: { page: null, nurDe: p } }))]; }
 const { page, nurDe } = Astro.props as { page: PageDef | null; nurDe: DePageDef | null };
 ---
-{page ? <ContentPage page={page} lang="de" /> : <DePage page={nurDe!} />}
+{page ? <ContentPage page={page} lang="de" /> : nurDe!.kind === 'marken' ? <MarkenDuell page={nurDe!} /> : <DePage page={nurDe!} />}

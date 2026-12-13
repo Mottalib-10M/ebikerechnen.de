@@ -2,7 +2,7 @@ import { defineDe } from '../../lib/guide-types';
 import { paar } from './_h';
 const A = 'ca-go-cs150', B = 'tern-quick-haul-long';
 export default defineDe({
-  id: 'ca-go-cs150-gegen-tern-quick-haul-long', kind: 'duell', modelle: [A, B], sources: ['bosch_drive_units'], related: ['lastenrad', 'ca-go-cs150', 'tern-gsd-gegen-tern-quick-haul-long', 'dienstrad-rechner'],
+  id: 'ca-go-cs150-gegen-tern-quick-haul-long', kind: 'duell', modelle: [A, B], sources: ['bosch_drive_units'], related: ['lastenrad', 'tern-gsd-gegen-tern-quick-haul-long', 'dienstrad-rechner'],
   de: {
     nav: 'Ca Go CS150 gegen Tern Quick Haul Long', card: 'Kompakte Lastenräder: Kiste im Rahmen oder langer Gepäckträger.',
     title: 'Ca Go CS150 oder Tern Quick Haul Long: kompakt im Duell',

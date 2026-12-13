@@ -2,7 +2,10 @@
  *  für die geschriebenen Duelle (Build) und « Ihr eigenes Duell » (Browser). Fehlt ein Wert bei einem Modell, wird das
  *  Kriterium nicht entschieden. */
 import { MODELLE, akkuAb, type Modell } from './engine/modelle';
-import { formatMoney, formatNumber, formatDecimal } from './format';
+import { formatMoney, formatNumber, formatDecimal, displayDate } from './format';
+import { bafa } from './engine/foerderung';
+import { P } from './engine/params';
+import { heute } from './today';
 
 export type L = 'de' | 'en';
 const T = (l: L, de: string, en: string) => (l === 'de' ? de : en);
@@ -17,10 +20,18 @@ export const frei = (m: Modell) => (m.zgg > 0 && m.gewicht > 0 ? m.zgg - m.gewic
 /** « 500 Wh » zum Preis « ab » ; ist er keinem Akku zugeordnet, « 600 oder 800 Wh » ; '' = nicht angegeben. */
 export const akkuText = (m: Modell, l: L) => (akkuAb(m) ? `${num(akkuAb(m), l)} Wh` : m.wh.length ? `${m.wh.map((w) => num(w, l)).join(T(l, ' oder ', ' or '))} Wh` : '');
 
+/** Preis für Unternehmen nach dem BAFA-Zuschuss : nur Lastenräder ab 170 kg zulässigem Gesamtgewicht und nur bis zum Ende der
+ *  Richtlinie ; 0 = entfällt. Ob das Modell auf der Positivliste steht, entscheidet das BAFA (« falls bewilligt »). */
+const BAFA_ENDE = P.foerderung.bafa_gueltig_bis;
+const FIRMEN = ['Für Firmen nach Bundeszuschuss', 'For businesses after the federal grant'] as const;
+const tag = (iso: string, l: L) => displayDate(iso, l === 'en' ? 'en-GB' : 'de-DE');
+export const nachBafa = (m: Modell) => { const z = m.kategorie[0] === 'lastenrad' ? bafa(1, m.preis_ab, m.zgg, heute()).betrag : 0; return z ? m.preis_ab - z : 0; };
+
 /** Datenblatt eines Modells : [Angabe, Wert]. */
 export function datenblatt(m: Modell, l: L): Array<[string, string]> {
   return [
     [T(l, 'Preisempfehlung', 'List price'), preisText(m, l)],
+    ...(nachBafa(m) ? [[FIRMEN[l === 'de' ? 0 : 1], T(l, `${eur(nachBafa(m), l)}, falls das BAFA bewilligt; Antrag vor dem Kauf, bis ${tag(BAFA_ENDE, l)}`, `${eur(nachBafa(m), l)} if BAFA approves; apply before buying, by ${tag(BAFA_ENDE, l)}`)] as [string, string]] : []),
     ['Motor', m.nm > 0 ? `${m.motor}, ${T(l, 'bis', 'up to')} ${num(m.nm, l)} Nm${m.nm_update ? T(l, `, per Update bis ${num(m.nm_update, l)} Nm`, `, up to ${num(m.nm_update, l)} Nm after an update`) : ''}` : m.motor],
     [T(l, 'Akku', 'Battery'), m.wh.length ? [akkuText(m, l), m.wh_info?.[l]].filter(Boolean).join('; ') : fehlt(l)],
     [T(l, 'Reichweite laut Hersteller bis', 'Maker’s range up to'), k(m.reichweite ?? 0, l, 'km')],
@@ -33,7 +44,9 @@ export function datenblatt(m: Modell, l: L): Array<[string, string]> {
   ];
 }
 export function zeilen(ms: Modell[], l: L): Array<[string, ...string[]]> {
-  const d = ms.map((m) => datenblatt(m, l));
+  const d = ms.map((m) => datenblatt(m, l)), i = d.findIndex((x) => x.some(([a]) => a === FIRMEN[l === 'de' ? 0 : 1]));
+  // Die Zeile « nach Bundeszuschuss » gibt es nur bei geeigneten Lastenrädern : bei den anderen einen Platzhalter, damit die Zeilen passen.
+  if (i >= 0) d.forEach((x) => { if (!x.some(([a]) => a === FIRMEN[l === 'de' ? 0 : 1])) x.splice(1, 0, [FIRMEN[l === 'de' ? 0 : 1], T(l, 'nicht bestätigt', 'not confirmed')]); });
   return d[0].map(([a], i) => [a, ...d.map((x) => x[i][1])]);
 }
 

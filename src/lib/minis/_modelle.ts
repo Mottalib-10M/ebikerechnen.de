@@ -1,8 +1,9 @@
 /** Champs et liens communs aux outils qui lisent les modèles (préfixe « _ » : ignoré par le registre). */
-import { MODELLE, type Kategorie } from '../engine';
+import { MODELLE, type Kategorie, type Modell } from '../engine';
 import { T, EX, type L } from './_kit';
 import type { MiniInput } from '../mini-types';
-export const MODELL_LINK = (l: L, seite: string) => `/${l}/${seite}/`;
+/** Eigene Seite (nur Deutsch), sonst das Datenfenster im Katalog. */
+export const MODELL_LINK = (l: L, m: Modell) => (l === 'de' && m.seite ? `/de/${m.seite}/` : `${T(l, '/de/e-bike-modelle/', '/en/e-bike-models-germany/')}#${m.id}`);
 export const KAT_LABEL: Record<Kategorie, [string, string]> = {
   trekking: ['Trekking', 'trekking'], city: ['City', 'city'], emtb: ['E-MTB', 'e-MTB'], lastenrad: ['Lastenrad', 'cargo bike'],
   spedelec: ['S-Pedelec', 'S-Pedelec'], klapprad: ['Klapprad', 'folding bike'], suv: ['SUV-E-Bike', 'SUV e-bike'], kompakt: ['Kompaktrad', 'compact bike'],

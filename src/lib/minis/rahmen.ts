@@ -18,7 +18,7 @@ export default (l: L): MiniSpec => ({
     if (!m.groessen.length) return {
       head: [T(l, 'Größentabelle', 'Size chart'), ''], reponse: T(l, 'Keine Tabelle im Datenblatt', 'No chart in the data sheet'), ton: 'attention', verdict: true,
       rows: [[T(l, 'Was tun', 'What to do'), T(l, 'beim Händler Probe fahren', 'test-ride at a dealer')]],
-      ensuite: { texte: T(l, 'Fragen Sie nach der Größentabelle des Herstellers oder fahren Sie Probe.', 'Ask for the manufacturer’s size chart or take a test ride.'), lien: [`${m.name} →`, MODELL_LINK(l, m.seite)] },
+      ensuite: { texte: T(l, 'Fragen Sie nach der Größentabelle des Herstellers oder fahren Sie Probe.', 'Ask for the manufacturer’s size chart or take a test ride.'), lien: [`${m.name} →`, MODELL_LINK(l, m)] },
     };
     const r = rahmen(m, v.koerper);
     const txt = r.passt.length ? r.passt.map((g) => g.name).join(T(l, ' oder ', ' or ')) : r.zuKlein ? T(l, 'kleiner als die kleinste Größe', 'smaller than the smallest size') : T(l, 'größer als die größte Größe', 'taller than the largest size');
@@ -28,7 +28,7 @@ export default (l: L): MiniSpec => ({
       reponse: txt, ton: r.passt.length ? 'favorable' : 'defavorable',
       rows: m.groessen.map((g) => [g.name, `${num(g.von, l)}–${num(g.bis, l)} cm`]),
       note: r.passt.length > 1 ? T(l, 'Zwei Größen möglich: die kleinere fährt sich wendiger, die größere gestreckter.', 'Two sizes possible: the smaller rides more nimbly, the larger more stretched out.') : undefined,
-      ensuite: r.passt.length ? { texte: T(l, 'Probefahrt in dieser Größe vereinbaren.', 'Book a test ride in this size.'), lien: [`${m.name} →`, MODELL_LINK(l, m.seite)] } : { texte: T(l, 'Ein anderes Modell könnte besser passen.', 'Another model may fit you better.'), lien: vers(l, 'home', 'Modelle vergleichen', 'Compare models') },
+      ensuite: r.passt.length ? { texte: T(l, 'Probefahrt in dieser Größe vereinbaren.', 'Book a test ride in this size.'), lien: [`${m.name} →`, MODELL_LINK(l, m)] } : { texte: T(l, 'Ein anderes Modell könnte besser passen.', 'Another model may fit you better.'), lien: vers(l, 'home', 'Modelle vergleichen', 'Compare models') },
     };
   },
 });

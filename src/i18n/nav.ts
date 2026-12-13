@@ -31,6 +31,6 @@ const rubriques = (lang: Locale): Array<NavCategory & { sub: string }> =>
 export const navCategories = (lang: Locale) => rubriques(lang);
 export const navDirect = (lang: Locale): NavLink[] => [link('e-bike-modelle', lang)];
 const modelle = (lang: Locale): NavCategory => ({ label: lang === 'de' ? 'Modelle' : 'Models', links: [link('e-bike-modelle', lang), ...PAGES.filter((p) => p.group === 'modelle').map((p) => link(p.id, lang)), ...(lang === 'de' ? DE_PAGES.filter((p) => p.kind === 'modell').map((p) => link(p.id, lang)) : [])] });
-const duelle = (lang: Locale): NavCategory => ({ label: 'Duelle', links: lang === 'de' ? DE_PAGES.filter((p) => p.kind === 'duell').map((p) => link(p.id, lang)) : [] });
+const duelle = (lang: Locale): NavCategory => ({ label: 'Duelle', links: lang === 'de' ? DE_PAGES.filter((p) => p.kind !== 'modell').map((p) => link(p.id, lang)) : [] });
 export const footerColumns = (lang: Locale): NavCategory[] => [...rubriques(lang), modelle(lang), duelle(lang), { label: lang === 'de' ? 'Die Website' : 'Site', links: ['home', 'method', 'about', 'contact', 'editorial', 'widget', 'terms', 'privacy', 'cookies'].map((i) => link(i, lang)) }].filter((c) => c.links.length);
 export const popularLinks = (_lang: Locale): NavLink[] => [];

@@ -1,10 +1,10 @@
-import { fiche } from './_fiche';
-import type { Helpers } from '../lib/guide-types';
+import { defineDe } from '../../lib/guide-types';
+import type { Helpers } from '../../lib/guide-types';
 const M = (H: Helpers) => H.M.modell('stromer-st5')!;
-export default fiche({
-  id: 'stromer-st5', order: 70, sources: ['hersteller_stromer_st5', 'fev_6', 'fzv_4', 'erlass_fahrrad_2020', 'estg_6'], related: ['s-pedelec', 'e-bike-versicherung', 'pedelec', 'riese-und-mueller'],
+export default defineDe({
+  id: 'stromer-st5', kind: 'modell', modelle: ['stromer-st5'], sources: ['hersteller_stromer_st5', 'fev_6', 'fzv_4', 'erlass_fahrrad_2020', 'estg_6'], related: ['s-pedelec', 'e-bike-versicherung', 'pedelec', 'riese-und-mueller'],
   de: {
-    slug: 'stromer-st5', nav: 'Stromer ST5', card: 'S-Pedelec bis 45 km/h: Preis, Motor, Akku, Pflichten und Dienstwagenregel.',
+    nav: 'Stromer ST5', card: 'S-Pedelec bis 45 km/h: Preis, Motor, Akku, Pflichten und Dienstwagenregel.',
     title: 'Stromer ST5 2026: Preis, Daten, Pflichten als S-Pedelec',
     description: 'Stromer ST5: Preis, Nabenmotor, Akku und Pinion-Getriebe laut Stromer, mit Foto, dazu Führerschein, Kennzeichen und Helm fürs S-Pedelec und die Besteuerung.',
     h1: 'Stromer ST5: das S-Pedelec für lange Pendelwege',
@@ -23,26 +23,5 @@ export default fiche({
 <p>Stromer setzt beim ST5 auf einen Nabenmotor im Hinterrad. Er belastet Getriebe und Riemen nicht und schiebt bei hohem Tempo gleichmäßig; am steilen Berg mit Last hat ein Mittelmotor Vorteile. Mit ${H.num(m.wh[0])} Wattstunden ist der Akku groß, weil schnelles Fahren viel Energie braucht.</p>
 <h2>Was die Website nicht nennt</h2>
 <p>Stromer gibt auf der Modellseite weder das Gewicht noch das zulässige Gesamtgewicht an. Beides ist für die Zuladung wichtig, besonders wenn Sie mit Rucksack oder Packtaschen pendeln. Fragen Sie beim Händler schriftlich nach, bevor Sie kaufen oder einen Leasingvertrag unterschreiben.</p>`; },
-  },
-  en: {
-    slug: 'stromer-st5', nav: 'Stromer ST5', card: 'S-Pedelec up to 45 km/h: price, motor, battery, obligations and company car rule.',
-    title: 'Stromer ST5 Germany 2026: Price, Specs, S-Pedelec Rules',
-    description: 'Stromer ST5 in Germany: price, hub motor, battery and Pinion gearbox per Stromer, with photo, plus licence, plate and helmet rules and how it is taxed at work.',
-    h1: 'Stromer ST5: the S-Pedelec for long commutes',
-    h2: 'The Stromer ST5: fast, expensive and legally a small motorcycle',
-    intro: 'The Stromer ST5 assists up to 45 km/h, which makes it an S-Pedelec. Price, battery and motor come first; for a company bike, note that the company car rule applies to S-Pedelecs.',
-    resume: (H) => { const m = M(H); return `The Stromer ST5 is an S-Pedelec from the Swiss maker Stromer: it assists up to ${H.num(m.kmh)} km/h and belongs to vehicle class L1e-B. On Stromer’s website it costs from ${H.eur(m.preis_ab)}. It is driven by a rear hub motor, the SYNO Sport, with ${H.num(m.nm)} newton metres; that is less torque than mid-drives offer, but a hub motor pushes evenly up to top speed. The battery holds ${H.num(m.wh[0])} Wh, gears come from a Pinion gearbox with a belt, and the brakes have ABS. The website states neither the weight nor the permissible total weight. To ride the ST5 you need licence class AM, which is part of a car licence, an insurance plate and a helmet, and you may not use cycle paths. As a company bike it is valued not under the bicycle rule but like a company car; this website’s company bike calculator therefore does not apply to this bike.`; },
-    faqs: (H) => [
-      { q: 'Why is the Stromer ST5 so expensive?', a: 'It is an S-Pedelec with a large battery, a Pinion gearbox with electronic shifting, belt drive and ABS. This equipment drives the price. For long daily commutes it can replace a car, which changes the sum. Whether it pays off shows when you compare it with a car on the same route.' },
-      { q: 'How is the ST5 taxed as a company bike?', a: 'Because the ST5 is a motor vehicle, the state decrees do not apply the bicycle rule. It is valued under the company car rule in section 6(1) no. 4 of the Income Tax Act, with a quarter of the base for a pure electric vehicle, plus trips between home and work. Ask your payroll department.' },
-      { q: 'How far does the Stromer ST5 go?', a: `Stromer states a range of up to ${H.num((M(H) as unknown as { reichweite_max: number }).reichweite_max)} kilometres on its website. That is a best case under favourable conditions; at high speed, in the cold and on climbs, range is much lower. For daily commuting, plan with your own consumption.` },
-      { q: 'May I ride the ST5 on cycle paths?', a: 'No. An S-Pedelec is a small motorcycle; the road traffic regulations’ exception for mopeds and e-bikes on cycle paths outside towns covers only vehicles up to 25 km/h. You ride on the road, even next to a cycle path, and follow additional signs on site.' },
-    ],
-    body: (H) => { const m = M(H); return `<h2>What you need before buying</h2>
-<p>An insurance plate from an insurer, changing every 1 March, licence class AM, which is part of class B, and a suitable helmet. When buying, ask for the manufacturer’s certificate of conformity, which you need for insurance. All obligations in detail are on the ${H.a('s-pedelec', 'S-Pedelec')} page.</p>
-<h2>Hub motor instead of mid-drive</h2>
-<p>For the ST5 Stromer uses a rear hub motor. It puts no strain on gearbox and belt and pushes evenly at high speed; on steep climbs with a load, a mid-drive has the edge. At ${H.num(m.wh[0])} Wh the battery is large, because riding fast takes a lot of energy.</p>
-<h2>What the website does not state</h2>
-<p>Stromer gives neither the weight nor the permissible total weight on the model page. Both matter for payload, especially if you commute with a backpack or panniers. Ask the dealer in writing before you buy or sign a lease.</p>`; },
   },
 });

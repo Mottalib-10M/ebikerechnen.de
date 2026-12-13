@@ -2,7 +2,7 @@ import { defineDe } from '../../lib/guide-types';
 import { paar } from './_h';
 const A = 'kalkhoff-entice-3', B = 'diamant-suvea';
 export default defineDe({
-  id: 'kalkhoff-entice-3-gegen-diamant-suvea', kind: 'duell', modelle: [A, B], sources: ['bosch_drive_units'], related: ['kalkhoff-entice-3', 'diamant-suvea', 'trekking-e-bike', 'dienstrad-rechner'],
+  id: 'kalkhoff-entice-3-gegen-diamant-suvea', kind: 'duell', modelle: [A, B], sources: ['bosch_drive_units'], related: ['kalkhoff-entice-3', 'trekking-e-bike', 'dienstrad-rechner'],
   de: {
     nav: 'Kalkhoff Entice 3 gegen Diamant Suvea', card: 'Zwei deutsche SUV-Räder mit Bosch-Motor: Preis, Akku, Zuladung.',
     title: 'Kalkhoff Entice 3 oder Diamant Suvea: SUV-Räder im Duell',

@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { MODELLE, modell, type Modell } from './engine/modelle';
 import { akkuAb } from './engine/modelle';
-import { akkuText, vorsprung, fuerWen, zeilen, frei, gleichauf } from './duell';
+import { datenblatt, nachBafa, akkuText, vorsprung, fuerWen, zeilen, frei, gleichauf } from './duell';
 const a = { ...MODELLE[0], id: 'a', preis_ab: 3000, preis_bis: 3000, wh: [500], gewicht: 20, nm: 60, zgg: 150 } as Modell;
 const b = { ...a, id: 'b', preis_ab: 4000, preis_bis: 4000, wh: [500], gewicht: 0, nm: 85 } as Modell;
 describe('Duell', () => {
@@ -28,6 +28,12 @@ describe('Duell', () => {
     expect(akkuText(modell('tern-gsd')!, 'de')).toBe('500 Wh'); expect(akkuAb(modell('canyon-pathlite-on-7-suv')!)).toBe(0);
     expect(vorsprung([modell('canyon-pathlite-on-7-suv')!, modell('kalkhoff-image-3-advance')!], 'de').some((v) => v.id === 'akku')).toBe(false);
     expect(vorsprung([modell('kalkhoff-entice-3')!, modell('diamant-suvea')!], 'de').some((v) => v.id === 'nm')).toBe(false);
+  });
+  it('Preis nach Bundeszuschuss nur bei geeigneten Lastenrädern, Zeilen bleiben passend', () => {
+    expect(nachBafa(modell('urban-arrow-family')!)).toBeCloseTo(4999 * 0.75, 2); expect(nachBafa(modell('kalkhoff-entice-3')!)).toBe(0);
+    const z = zeilen([modell('gazelle-makki-load')!, modell('urban-arrow-family')!], 'de');
+    expect(z[1]).toEqual(['Für Firmen nach Bundeszuschuss', 'nicht bestätigt', expect.stringContaining('BAFA')]); expect(z.find((x) => x[0] === 'Gewicht')![2]).toBe('50 kg');
+    expect(datenblatt(modell('kalkhoff-entice-3')!, 'de').some(([a]) => a.includes('Bundeszuschuss'))).toBe(false);
   });
   it('Daten : Kennung eindeutig, Preis, Quelle, Foto und Lizenz vorhanden', () => {
     expect(new Set(MODELLE.map((m) => m.id)).size).toBe(MODELLE.length);

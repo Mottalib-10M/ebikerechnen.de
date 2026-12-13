@@ -19,7 +19,7 @@ export default (l: L): MiniSpec => ({
     if (z.ok === null) return {
       verdict: true, reponse: T(l, 'Nicht im Datenblatt', 'Not in the data sheet'), ton: 'attention', head: [T(l, 'Zulässiges Gesamtgewicht', 'Permissible total weight'), ''],
       rows: [[T(l, 'Was tun', 'What to do'), T(l, 'beim Hersteller schriftlich erfragen', 'ask the manufacturer in writing')]],
-      ensuite: { texte: T(l, 'Ohne diesen Wert lässt sich die Zuladung nicht prüfen.', 'Without this figure the payload cannot be checked.'), lien: [`${m.name} →`, MODELL_LINK(l, m.seite)] },
+      ensuite: { texte: T(l, 'Ohne diesen Wert lässt sich die Zuladung nicht prüfen.', 'Without this figure the payload cannot be checked.'), lien: [`${m.name} →`, MODELL_LINK(l, m)] },
     };
     return {
       verdict: true,

@@ -40,7 +40,7 @@ describe('pages', () => {
     }
   });
   it('aucun nombre de 3 chiffres ou plus en dur dans les textes (les montants viennent de params)', () => {
-    for (const id of [...PAGES.map((p) => p.id), 'accueil', '_katalog', ...DE_PAGES.map((p) => `${p.kind === 'duell' ? 'duelle' : 'raeder'}/${p.id}`)]) {
+    for (const id of [...PAGES.map((p) => p.id), 'accueil', '_katalog', ...DE_PAGES.map((p) => `${{ duell: 'duelle', modell: 'raeder', marken: 'marken' }[p.kind]}/${p.id}`)]) {
       const src = readFileSync(new URL(`./${id}.ts`, import.meta.url), 'utf8')
         .replace(/^\s*(id|order|mini|related|sources|group|slug|outil)\b.*$/gm, '').replace(/^(import|const|export const) .*$/gm, '')
         .replace(/\$\{[^}]*\}/g, '').replace(/\b(19|20)\d\d\b/g, '').replace(/Game 160(\.7)?/g, '').replace(/100 ?%/g, '').replace(/H\.pct\(100, 0\)/g, '').replace(/\* 100\b/g, '');

@@ -12,8 +12,12 @@ export function bafa(nutzer: number, preis: number, zgg: number, heute: string) 
   return { berechtigt, offen, zggOk, betrag: berechtigt && offen && zggOk ? betrag : 0, theoretisch: betrag };
 }
 
-/** Sachsen (RL Lastenfahrrad) : fester Betrag je Rad, für KMU, gemeinnützige Vereine und Kommunen. */
-export function sachsen(nutzer: number, elektrisch: boolean) {
-  if (nutzer === 4 || nutzer === 5) return 0;
-  return elektrisch ? F.sachsen_lastenpedelec : F.sachsen_lastenrad;
+export type Programm = { id: string; ort: string; land: number; stand: 'offen' | 'leer' | 'beendet'; nutzer: number[]; anteil?: number; max?: number; fest?: number; netto?: boolean; vor_kauf?: boolean; bis?: string; ab?: string; quelle: string };
+export const PROGRAMME = (F.programme as unknown as Programm[]);
+/** Zuschuss einer Stadt für ein neues E-Lastenrad : 0, wenn beendet, abgelaufen, leer oder für diesen Käufer nicht vorgesehen.
+ *  Ein Betrag heißt nur « so viel höchstens » : ob noch Mittel da sind, sagt die Stadt. */
+export function stadt(p: Programm, nutzer: number, preis: number, heute: string) {
+  if (p.stand !== 'offen' || (p.bis && heute > p.bis) || !p.nutzer.includes(nutzer) || !(preis > 0)) return 0;
+  if (p.fest) return Math.min(p.fest, preis);
+  return Math.min(((p.netto ? preis / 1.19 : preis) * p.anteil!) / 100, p.max!);
 }

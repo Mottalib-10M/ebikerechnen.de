@@ -66,6 +66,6 @@ export interface PageDef {
   en: PageText;
 }
 /** Page en allemand seulement (plafond de 100 pages) : duel « A gegen B » ou fiche d'un modèle. */
-export interface DePageDef { id: string; kind: 'duell' | 'modell'; modelle: string[]; related: string[]; sources: SourceKey[]; de: Omit<PageText, 'slug'> }
+export interface DePageDef { id: string; kind: 'duell' | 'modell' | 'marken'; modelle: string[]; /** « Marke A oder Marke B » : Schlüssel in data/marken.json. */ marken?: [string, string]; related: string[]; sources: SourceKey[]; de: Omit<PageText, 'slug'> }
 export const defineDe = (g: DePageDef): DePageDef => g;
 export const defineGuide = (g: PageDef): PageDef => g;
